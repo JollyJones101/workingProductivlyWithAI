@@ -57,7 +57,7 @@ Uit één fictieve lesnotitie haal je vandaag drie resultaten:
 
 Kies **Open folder as vault** en open **lesnotities**.
 
-<!-- Open een eigen kopie van de startmap. Wacht tot elke student de bron ziet. Ga bij technische problemen verder met dezelfde map in een gewone teksteditor. Volg de docentenhandleiding voor de lokale voorbereiding. -->
+<!-- Volg stap 1 van Ch1/leerpad.md. Open een eigen kopie van de startmap. Wacht tot elke student de bron ziet. Ga bij technische problemen verder met dezelfde map in een gewone teksteditor. -->
 
 ---
 
@@ -107,7 +107,7 @@ Kies **Open folder as vault** en open **lesnotities**.
 
 Werk je met de voorbeeldantwoorden van de docent? **Vergelijk ze lokaal.**
 
-<!-- Wie geen toegang heeft of de aangewezen dienst niet kan gebruiken, noteert de prompts en werkt met de voorbeelden uit de docentenhandleiding. Toon het moment waarop de gekozen bron de lokale map verlaat. -->
+<!-- Wie de dienst niet kan gebruiken, werkt via stap 3 en 4 van Ch1/leerpad.md met oefenuitvoer uit de startbestanden. Toon het moment waarop de gekozen bron de lokale map verlaat. -->
 
 ---
 
