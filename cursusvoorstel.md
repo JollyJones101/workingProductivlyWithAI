@@ -35,11 +35,11 @@ Na de cursus kan de student:
 
 Per les werkt de docent in een referentievault en toont een korte handeling met een zichtbaar resultaat. Studenten doen ze meteen na, controleren hun uitkomst en krijgen vervolgens een kleine variant om zelfstandig op te lossen. Gebruik per les één controlepunt waarop studenten duidelijk kunnen zien of ze klaar zijn voor de volgende stap. Met een checkpoint kunnen ze vanaf dezelfde beginsituatie hervatten.
 
-Een les van vier uur kan bestaan uit 15 minuten terugblik, 105 minuten afwisselend demonstreren en bouwen, 15 minuten pauze, 75 minuten zelfstandig toepassen en 30 minuten controle en bespreking. In de eerste weken krijgen studenten concrete stappen. Later krijgen ze vooral het doel, de grenzen en de criteria. Het naslagwerk bevat begrippen, commando’s, platformvarianten en uitgewerkte voorbeelden om tijdens of na de oefening te raadplegen.
+Een les van vier uur kan bestaan uit 15 minuten terugblik, 105 minuten afwisselend demonstreren en bouwen, 15 minuten pauze, 75 minuten verder toepassen tijdens de les en 30 minuten controle en bespreking. In Ch1 staan ook de vervolgstappen in dezelfde begeleide live build. In de eerste weken krijgen studenten concrete stappen. Later krijgen ze vooral het doel, de grenzen en de criteria. Het naslagwerk bevat begrippen, commando’s, platformvarianten en uitgewerkte voorbeelden om tijdens of na de oefening te raadplegen.
 
 ### Life Organization Platform
 
-- **Start met een mini-vault.** Open een gewone map met een fictieve lesnotitie in Obsidian. Voeg in de eerste les de gecontroleerde studiefiche toe als Markdown-bestand. Breid de map uit zodra de volgende taak extra structuur vraagt.
+- **Start met een mini-vault.** Open een gewone map met fictieve notities over een groepspresentatie in Obsidian. Maak in de eerste les vanuit die bron een gecontroleerde samenvatting, takenlijst en agenda in Markdown.
 - **Gebruik tekst als werkmateriaal.** Markdown houdt notities leesbaar in de editor, de terminal en een Git-diff. Vergelijk in de eerste les dezelfde inhoud kort met HTML voor gestructureerde webpublicatie en Word voor een gevraagde documentoplevering.
 - **Laat de case meegroeien met de opdrachten.** Studenten bewaren samenvattingen, leggen controleerbare links tussen lesnotities en verwerken expliciet vermelde taken in een eenvoudig Kanban-bord. Het bord blijft bruikbaar als Markdown met kolommen en afvinkbare taken. Een Obsidian-plugin kan het bord visueel weergeven. Graph view, uitgebreide metadata en bijkomende plugins dienen als verdieping.
 - **Gebruik fictieve of gesaneerde les- en projectgegevens.** Studenten mogen de methode later op hun eigen notities toepassen. Voor demonstraties, agentopdrachten en beoordeling volstaat de oefenvault. Persoonlijke notities hoeven de oefenomgeving nooit in.
@@ -52,7 +52,7 @@ Bij een AI-opdracht noteert de student kort het gewenste resultaat, de prompt of
 
 | Week | Hoofdstuk | Live handeling en controlepunt |
 | --- | --- | --- |
-| 1 | Ch1 · Doelgericht werken met AI | Open de mini-vault, vergelijk twee prompts en controleer de studiefiche tegen de lesnotitie. |
+| 1 | Ch1 · Doelgericht werken met AI | Open de mini-vault, vergelijk twee prompts en controleer de samenvatting, takenlijst en agenda tegen de lesnotities. |
 | 2 | Ch2 · Basis CLI | Zoek de vault vanuit de terminal. Toon het huidige pad en open de juiste notitie via een relatief pad. |
 | 3 | Ch2 · Basis CLI | Maak, kopieer en verplaats oefenbestanden. Zoek een passage en controleer de bron- en doelmap. |
 | 4 | Ch3 · Basis Git | Zet de vault onder lokaal versiebeheer. Toon een eerste commit en verklaar wat staged is. |
@@ -69,9 +69,9 @@ Bij een AI-opdracht noteert de student kort het gewenste resultaat, de prompt of
 
 ### Ch1 — Doelgericht werken met AI
 
-**Live demo.** Open de mini-vault met een fictieve lesnotitie. Vraag aan een assistent eerst «Vat deze les samen» en daarna bijvoorbeeld «Maak voor een afwezige eerstejaars een Markdown-studiefiche met drie kernbegrippen en twee controlevragen. Baseer je op deze lesnotitie en markeer informatie die ontbreekt.» Open de tweede uitkomst in Obsidian. Controleer de begrippen, de antwoorden en een eventuele onbewezen bewering tegen de bron.
+**Live demo.** Open de mini-vault met fictieve notities over een groepspresentatie. Vergelijk «Vat deze les samen» met een precieze opdracht voor drie bestanden: `samenvatting.md`, `To-do.md` en `agenda.md`. Controleer in de bron de kernbegrippen, expliciete taken en het afgesproken overleg. Laat zien hoe je een onbevestigde presentatiedatum herkent, corrigeert en buiten de agenda houdt.
 
-**Student doet en toont.** Kies bij drie korte taken of AI nuttig is. Herschrijf voor één taak de opdracht met doel, publiek, context, formaat en acceptatiecriteria. Bewaar de gecontroleerde studiefiche. Wijs aan welke tekst, bijlagen en via tools opgehaalde gegevens een clouddienst voor deze taak kan verwerken. Zoek in de instellingen en voorwaarden van de gekozen dienst op of en waarvoor die gegevens kunnen worden bewaard of hergebruikt. Gebruik alleen het fictieve voorbeeld voor de demo.
+**Student doet en toont.** Voer de stappen meteen uit terwijl de docent ze voordoet. Kies bij drie korte taken of AI nuttig is en bouw samen een opdracht met doel, publiek, context, formaat en acceptatiecriteria. Sla de drie gecontroleerde Markdown-bestanden lokaal op. Wijs aan welke tekst, bijlagen en via tools opgehaalde gegevens een clouddienst kan verwerken. Zoek samen in de voorwaarden van de gekozen dienst op of en waarvoor die gegevens kunnen worden bewaard of hergebruikt.
 
 **Naslag.** Promptopbouw, iteratie, broncontrole, dataminimalisatie, account- en aanbiederinstellingen, academische integriteit en formaatkeuze. Voeg een korte vergelijking van Markdown, HTML en Word toe met hetzelfde bronfragment.
 
@@ -189,7 +189,9 @@ De student krijgt een fictieve lesnotitie met taken en verwijzingen naar enkele 
 
 ## 10. Lesmaterialen en verdere uitwerking
 
-Maak na akkoord op het voorstel een mini-vault, een referentievault voor de docent en checkpoints voor de tussenstappen. Voorzie fictieve lessen, een eenvoudig Markdown-bord en een tweede set lesmateriaal voor de integratieproef. Werk per hoofdstuk een kort draaiboek uit met live stappen, studentopdracht, controlepunten en naslag. Voorzie gescheiden docent- en studentmateriaal volgens de cursusstructuur. Publiceer opdrachten, rubric en naslag via Toledo zodra het materiaal is beproefd.
+Voorzie een mini-vault, een referentievault voor de docent en checkpoints voor de tussenstappen. Gebruik fictieve lessen, een eenvoudig Markdown-bord en een tweede set lesmateriaal voor de integratieproef. Werk per hoofdstuk een draaiboek uit met de stappen voor de docent, wat studenten meteen uitvoeren en hoe de docent hun resultaat controleert. Zet de startbestanden en het naslagwerk voor studenten apart. Publiceer het beproefde studentenmateriaal en de rubric via Toledo.
+
+Voor Ch1 staat de volledige lesroute in de [docentenhandleiding](Ch1/docent/handleiding.md). De stappen voor studenten zitten in dezelfde live sessie. Studenten gebruiken de startnotitie en kunnen de uitleg achteraf nalezen in het naslaghoofdstuk.
 
 Begin met een proef van Ch1 en Ch2 op de drie platformroutes. Test daarna de Codex-route voor Ch5–Ch6 met de beoogde accounts. Werk vanuit die controles de overige hoofdstukken uit en beproef het volledige leerpad met een pilot.
 
