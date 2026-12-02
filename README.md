@@ -10,3 +10,10 @@ Start met het [leerpad](Ch1/leerpad.md). Je kunt alle stappen zelfstandig doorlo
 - [Ondersteunende Marp-slides](Ch1/cursus/slides.md)
 
 Studenten bouwen tijdens de demonstratie mee. Ze gebruiken één fictieve lesnotitie over een groepspresentatie om `samenvatting.md`, `To-do.md` en `agenda.md` te vullen. Bewaar de map. Ch2 gebruikt dezelfde bestanden om terminalnavigatie te oefenen.
+
+## Ch2 — Werken met de terminal
+
+Volg het [leerpad](Ch2/leerpad.md) in twee lessen of zelfstandig. Maak een oefenkopie van je Ch1-vault. In week 2 vind je via de terminal een passage in de lesnotities. In week 3 maak je een voorbereiding voor het feedbackoverleg en verplaats je een kopie naar het archief.
+
+- [Referentievault als je Ch1-vault nog niet klaar is](Ch1/referentie/)
+- [Ondersteunende Marp-slides voor beide weken](Ch2/cursus/slides.md)

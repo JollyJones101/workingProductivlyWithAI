@@ -171,7 +171,7 @@ Maak in dezelfde map `procesbewijs.md` of open het bestaande voorbeeld als je me
 
 Een concreet controlebewijs is bijvoorbeeld «De bron noemt B204 alleen voor het feedbackoverleg. Ik verwijderde de presentatierij en liet de datum, tijd en plaats van de presentatie open.» Noteer wat jij in jouw versie werkelijk deed.
 
-**Eindcontrole.** Open de map en wijs de vijf bestanden uit de begintabel aan. Kun je één bevestigde deadline, één taak zonder opgegeven deadline en één open agendadetail aanwijzen? Bewaar de map op dezelfde plaats. In Ch2 zoek je de bestanden via de terminal.
+**Eindcontrole.** Open de map en wijs de vijf bestanden uit de begintabel aan. Kun je één bevestigde deadline, één taak zonder opgegeven deadline en één open agendadetail aanwijzen? Bewaar de map op dezelfde plaats. In [Ch2](../Ch2/leerpad.md) zoek je de bestanden via de terminal.
 
 ## Tijdens de live les
 
