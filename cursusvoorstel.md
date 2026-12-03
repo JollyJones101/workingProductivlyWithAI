@@ -191,9 +191,9 @@ De student krijgt een fictieve lesnotitie met taken en verwijzingen naar enkele 
 
 Voorzie een mini-vault en checkpoints voor de tussenstappen. Gebruik fictieve lessen, een eenvoudig Markdown-bord en een tweede set lesmateriaal voor de integratieproef. Werk per hoofdstuk een stapsgewijs leerpad uit met beknopte uitleg, handelingen en controlepunten. Studenten kunnen zelfstandig werken en de docent volgt dezelfde stappen live. Publiceer het beproefde studentenmateriaal en de rubric via Toledo.
 
-Het [leerpad van Ch1](Ch1/leerpad.md) bevat de volledige route van startnotitie tot gecontroleerde vault. Het [leerpad van Ch2](Ch2/leerpad.md) bouwt hier in twee weken op voort met de terminal. Beide leerpaden kunnen zelfstandig worden doorlopen en hebben Marp-slides voor de live les.
+De leerpaden van [Ch1](Ch1/leerpad.md) tot en met [Ch7](Ch7/leerpad.md) bouwen op elkaar voort. Elk leerpad kan zelfstandig worden doorlopen en heeft Marp-slides voor de live les. Ch3, Ch5 en Ch6 beslaan twee lesweken; Ch4 en Ch7 één week. De bijhorende startbestanden en referentiebestanden staan per hoofdstuk in dezelfde map.
 
-Begin met een proef van Ch1 en Ch2 op de drie platformroutes. Test daarna de Codex-route voor Ch5–Ch6 met de beoogde accounts. Werk vanuit die controles de overige hoofdstukken uit en beproef het volledige leerpad met een pilot.
+Begin met een proef van Ch1–Ch3 op de drie platformroutes. Test daarna de Codex-route voor Ch4–Ch7 met de beoogde accounts. Beproef daarna het volledige leerpad met een pilot.
 
 De semesterkeuze, de schoolaccounts en het definitieve evaluatiegewicht en examenformat blijven open voor afstemming met de opleiding. Stem ook de overlap met Git en projectwerk af.
 
