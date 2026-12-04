@@ -8,6 +8,12 @@ Je groepsgenoten vragen je waar het feedbackoverleg doorgaat. In Ch1 zette je de
 
 Na dit hoofdstuk kun je zien waar een commando werkt, een bestand bereiken via een relatief pad en aantonen wat er na een bestandsbewerking is veranderd. Je gebruikt alleen lokale bestanden. Zodra je de startbestanden hebt, kun je offline verder.
 
+## Wat heb je hieraan?
+
+Je moet snel iets opzoeken of een bestand verplaatsen, maar je editor opent traag of je zit op een machine zonder grafische interface. Je weet niet eens in welke map je commando straks terechtkomt.
+
+In dit hoofdstuk leer je met absolute en relatieve paden werken, bestanden lezen en verplaatsen, en voorzichtig omgaan met commando's die iets wijzigen of verwijderen.
+
 ## Begin met een oefenkopie
 
 1. Maak via je bestandsbeheerder in een lokale werkmap een map met de naam `Vault Terminal`. De spatie helpt je straks oefenen met aanhalingstekens.

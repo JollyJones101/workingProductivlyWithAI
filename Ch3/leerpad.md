@@ -10,6 +10,12 @@ In dit hoofdstuk leg je vast welke toestand je wilt bewaren. Je maakt een **chec
 
 Na dit hoofdstuk kun je een checkpoint maken, uitleggen wat de werkmap, de staging en een commit van elkaar onderscheiden, een diff lezen en een gerichte wijziging herstellen. Je gebruikt daarvoor `git status`, `git add`, `git commit`, `git log`, `git diff` en `git restore`.
 
+## Wat heb je hieraan?
+
+Je hebt een notitie aangepast, maar je weet niet meer wat je precies veranderde. Een medestudent vraagt je vorige versie terug, of je hebt per ongeluk iets overschreven. Zonder geschiedenis begin je van nul.
+
+In dit hoofdstuk leer je checkpoints maken, een diff lezen en één fout herstellen zonder je andere werk te verliezen. Zo kun je altijd terug naar een toestand die werkte.
+
 ## Week 4 — Een lokaal checkpoint
 
 ### 1. Controleer je beginsituatie

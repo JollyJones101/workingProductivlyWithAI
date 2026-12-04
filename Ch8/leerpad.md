@@ -13,6 +13,12 @@ Je volgt de stappen tijdens de les of zelfstandig. Na elk controlepunt beslis je
 | `mijnAgentsRepo/prompts/samenvatten.md` | buiten de vault | Eén herbruikbare opdracht |
 | `miniVaultOefening/AGENTS.md` | in de vault | Gedeelde en lokale afspraken voor deze vault |
 
+## Wat heb je hieraan?
+
+Elke keer dat je een agent start, typ je opnieuw dezelfde afspraken: geen verzonnen datums, gebruik dat bord, hou het kort. Soms vergeet je er één, en dan gaat het net mis.
+
+In dit hoofdstuk leg je die afspraken één keer vast in een persoonlijke repo en een `AGENTS.md`, en je test of de agent ze in een nieuwe sessie toepast. De afspraken en de controle blijven van jou.
+
 ## 1. Controleer je vertrekpunt
 
 Je werkt verder in de oefenvault `miniVaultOefening` uit Ch2 en Ch3. Daar staan sinds Ch6 ook `bord.md` en `lesnotitiesPresentatie.md`. Open de hoofdmap van de vault in VS Code of Zed. Open de geïntegreerde terminal en controleer de toestand.

@@ -4,6 +4,12 @@ Na de [integratieproef in de vault](../cursusvoorstel.md#integratieproef-in-week
 
 Reken op **20–25 minuten**. Gebruik VS Code of Zed en lokaal Git zoals in [Ch2](../Ch2/leerpad.md) en [Ch3](../Ch3/leerpad.md). Deze korte toepassing gebruikt hetzelfde procesbewijs als de integratieproef.
 
+## Wat heb je hieraan?
+
+Je krijgt een projectmap met een oude afspraak, een bevestigd besluit en een persoonlijk klad die elkaar tegenspreken. Je moet de stand bijwerken, maar welke bron telt nu?
+
+In deze korte toepassing pas je alle vaardigheden samen toe: je kiest de juiste bron, laat de agent een voorstel doen, controleert de diff en onderbouwt je keuze.
+
 ## 1. Maak het vertrekpunt zichtbaar · 4 min
 
 Kopieer alleen de map [projectLogboek](startbestanden/projectLogboek/) naar een eigen lokale werkmap buiten je vault en bestaande repositories. Open die kopie als map in je editor. De vier Markdown-bestanden staan direct in die map. Open een nieuwe geïntegreerde terminal en controleer met `Get-Location` op Windows PowerShell of `pwd` op macOS en Linux dat je in de kopie staat.

@@ -12,6 +12,12 @@ Je kunt de stappen tijdens de les meedoen of zelfstandig doorlopen. Begin bij st
 | `agenda.md` | Waar en wanneer het feedbackoverleg plaatsvindt |
 | `procesbewijs.md` | Welke keuzes en controles je zelf maakte |
 
+## Wat heb je hieraan?
+
+Je hebt een les gemist en een medestudent stuurt je een rommelige notitie door. Je plakt ze in een chat, typt «vat samen» en krijgt een nette tekst. Maar staat die deadline er wel juist in? Je durft het antwoord niet blind over te nemen, en zelf alles uitzoeken kost tijd.
+
+In dit hoofdstuk leer je de opdracht zo stellen dat je het antwoord achteraf kunt controleren, en je leert het tegen de bron checken. Zo win je tijd zonder met verzonnen data verder te werken. De AI kan de samenvatting sneller maken dan jij, maar jij moet kunnen beoordelen of ze klopt.
+
 ## 1. Open je lokale werkmap
 
 Een **vault** is een map met notities die je in Obsidian opent. De notities zijn gewone Markdown-bestanden. Markdown gebruikt tekens om structuur aan te geven: `#` met een spatie begint een titel, `- [ ]` met een spatie maakt een afvinktaak. Een teksteditor toont de tekens. Obsidian kan de titel en het afvinkvakje weergeven.

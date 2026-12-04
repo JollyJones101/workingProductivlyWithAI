@@ -18,6 +18,12 @@ Je werkt in `miniVaultOefening`, de oefenvault die je in Ch2 aanmaakte en in Ch3
 | `reviewVerslag.md` | Het verslag van de onafhankelijke reviewer |
 | `procesbewijs.md` | Je eigen controles en beslissingen |
 
+## Wat heb je hieraan?
+
+Je agent levert een nette studiefiche en een bijgewerkt bord, maar je hebt geen idee of alles klopt. Zelf alles nalezen is veel werk, en een tweede agent zomaar vertrouwen voelt ook niet veilig.
+
+In dit hoofdstuk splits je de opdracht op, zet je een onafhankelijke reviewer in en verifieer je elke bevinding zelf. Zo houd jij de beslissing. Een reviewer klinkt overtuigend, ook als hij fout zit.
+
 ## Begin met een checkpoint
 
 Een **checkpoint** is een commit waarvan je later de diff kunt bekijken. De reviewer heeft een vaste baseline nodig. Zonder checkpoint weet je niet welke regels de agent heeft toegevoegd en welke al in de vault stonden.

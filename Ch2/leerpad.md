@@ -8,6 +8,12 @@ Je ziet dezelfde handelingen in **VS Code** en **Zed**. Gebruik één editor voo
 - [Week 3 · Bewerken, organiseren en hervatten](#week-3--bewerken-organiseren-en-hervatten)
 - [Tijdsindeling voor de live lessen](#tijdens-de-live-lessen)
 
+## Wat heb je hieraan?
+
+Je notities staan verspreid over losse bestanden. Je zoekt je suf naar die ene afspraak, opent bestanden één voor één en verliest je aanpassingen zodra je het venster sluit. Je weet niet meer waar je gebleven was.
+
+In dit hoofdstuk open je je hele vault als één project, zoek je in alle bestanden tegelijk en leer je mappen en kopieën beheren. Zo vind je alles terug en werk je verder waar je stopte.
+
 ## Week 2 — Projectmap openen, zoeken en lezen
 
 ### 1. Zet je editor en de oefenmap klaar

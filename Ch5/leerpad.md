@@ -8,6 +8,12 @@ Je gebruikt dezelfde stappen in de les en bij zelfstudie. Kies de route voor je 
 - [Week 8 · Voorstel uitvoeren en herstellen](#week-8--voorstel-uitvoeren-en-herstellen)
 - [Tijdens de live lessen](#tijdens-de-live-lessen)
 
+## Wat heb je hieraan?
+
+Je laat een agent je bestanden aanpassen, maar hij wijzigt meer dan je vroeg. Je durft niet goed te kijken wat er veranderd is, en blind vertrouwen voelt riskant. Alles zelf doen kost dan weer te veel tijd.
+
+In dit hoofdstuk leer je de agent begrenzen, één wijziging vrijgeven en de diff controleren en herstellen. Zo gebruik je de agent zonder de controle uit handen te geven. De agent mag sneller werken, maar jij blijft verantwoordelijk voor wat er in je bestanden staat.
+
 ## Week 7 — Koppelen en lezen
 
 ### 1. Open je oefenvault en controleer het vertrekpunt

@@ -16,6 +16,7 @@ Je werkt met fictieve opgaven uit elektronica en ICT, van hetzelfde niveau als i
 | 6 | Grote taak | ICT/netwerken | Ontwerpkeuzes en trade-offs |
 
 - [Waarom «los dit op» niet werkt](#waarom-los-dit-op-niet-werkt)
+- [Waarom zelf leren als de AI het al kan?](#waarom-zelf-leren-als-de-ai-het-al-kan)
 - [Het leergesprek in vijf stappen](#het-leergesprek-in-vijf-stappen)
 - [1 · Theorievraag elektronica](#1--theorievraag-elektronica)
 - [2 · Theorievraag ICT/netwerken](#2--theorievraag-ictnetwerken)
@@ -25,6 +26,12 @@ Je werkt met fictieve opgaven uit elektronica en ICT, van hetzelfde niveau als i
 - [6 · Grote taak ICT/netwerken](#6--grote-taak-ictnetwerken)
 - [Herbruikbare prompt](#herbruikbare-prompt)
 - [Afronden](#afronden)
+
+## Wat heb je hieraan?
+
+Je loopt vast op een oefening. Je typt «los dit op», krijgt een volledige uitwerking, kopieert ze en denkt dat je het snapt. Op het examen sta je opnieuw vast, want je hebt de redenering nooit zelf gezet.
+
+In dit hoofdstuk leer je de AI als privéleraar gebruiken: eerst zelf denken, om hints vragen, je denkfout zoeken en het op het einde zelf uitleggen. Zo blijft de kennis bij jou en niet in de chat.
 
 ## Waarom «los dit op» niet werkt
 
@@ -48,6 +55,25 @@ Een **privéleraar** werkt anders. Die stelt eerst vragen, laat jou proberen, wi
 | Je kunt het niet zonder de AI. | Je kunt het uitleggen zonder de AI. |
 
 **Controlepunt.** Je kunt in eigen woorden uitleggen waarom «los dit op» en «maak geen fouten» allebei te weinig informatie geven om iets van te leren.
+
+## Waarom zelf leren als de AI het al kan?
+
+Een eerlijke vaststelling: voor veel oefeningen lost een AI-agent het sneller en vaak correcter op dan jij. Dat is geen reden om het niet te leren. Het is de reden om jezelf een andere vraag te stellen: **wat moet jij kunnen wanneer de AI niet naast je zit?**
+
+- **Je moet de uitvoer kunnen beoordelen.** Een agent klinkt zelfzeker, ook wanneer hij fout zit. Zonder eigen kennis kun je een fout niet onderscheiden van een juist antwoord. Je controleert dan alleen of het antwoord mooi geformuleerd is.
+- **Je moet kunnen bijsturen en toepassen.** Een examen of lab geeft je een variant die niet in je chatgeschiedenis staat. Je moet de regel herkennen in een nieuwe situatie, niet alleen het voorbeeld van de agent herkennen.
+- **De verantwoordelijkheid blijft bij jou.** In het lab, op stage en later in je job onderteken jij de beslissing. Je moet kunnen uitleggen waarom een ontwerp of een meting klopt, ook als de AI het voorstel deed.
+
+| De AI kan… | Jij moet kunnen… |
+| --- | --- |
+| een uitwerking geven | beoordelen of ze klopt |
+| een standaardantwoord geven | een variant herkennen en aanpassen |
+| overtuigend klinken | een fout herkennen |
+| het werk doen | de verantwoordelijkheid dragen |
+
+Daarom is de agent hier een **privéleraar** en geen antwoordenmachine. Hij weet veel meer dan jij, maar de kennis moet op het einde bij jou zitten. Het examen, het lab en je job meten jou, niet de AI. Gebruik de AI dus om sneller te leren, niet om het leren te vervangen.
+
+**Controlepunt.** Je kunt één situatie noemen waarin een juist AI-antwoord je toch niet helpt, omdat jij het niet kunt beoordelen of toepassen.
 
 ## Het leergesprek in vijf stappen
 
@@ -624,7 +650,7 @@ De docent doorloopt route 1 en route 2 van de theorievraag elektronica en van de
 
 | Verstreken tijd | Stappen |
 | --- | --- |
-| 0–30 min | 1 · Waarom «los dit op» niet werkt |
+| 0–30 min | 1 · Waarom «los dit op» niet werkt en waarom je zelf leert |
 | 30–60 min | 2 · Het leergesprek in vijf stappen |
 | 60–120 min | 3 · Route 1 en route 2 naast elkaar |
 | 120–135 min | Pauze |

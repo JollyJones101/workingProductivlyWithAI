@@ -16,6 +16,12 @@ Je labelt elk onderdeel in een voorbereid spoor en verklaart waarom het antwoord
 | `referentie/uitvoeringsspoor-ingevuld.md` | Dezelfde sessie met de labels en het waarom |
 | `referentie/begrippen.md` | Definities, tokens, contextvenster, agentlus en verdieping |
 
+## Wat heb je hieraan?
+
+Dezelfde vraag geeft de ene keer een juist antwoord en de andere keer iets fout. Je snapt niet waarom, en je weet niet of je de agent kunt vertrouwen of waar je moet ingrijpen.
+
+In dit hoofdstuk ontleed je wat er tussen je vraag en het antwoord gebeurt: model, context, agent, harnas, tool en skill. Zo zie je waar een fout vandaan komt en waar je moet bijsturen. Je hoeft geen model te bouwen, maar je moet wel begrijpen waarom het misloopt.
+
 ## 1. Hervat bij je Git-checkpoint
 
 Je vertrekt van de vault zoals je die in Ch3 hebt bewaard. Open `miniVaultOefening` in je editor en controleer de toestand in de geïntegreerde terminal zoals in [Ch3](../Ch3/leerpad.md).
