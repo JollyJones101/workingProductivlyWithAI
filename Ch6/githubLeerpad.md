@@ -75,6 +75,8 @@ Verwacht `agent/open-punten` en alleen een wijziging aan `openPunten.md`. Lees h
 
 ## 3. Geef push en concept-pull-request apart vrij · 12 min
 
+Wil je demonstreren hoe de agent met een eigen tijdelijk token GitHub-verzoeken doet, gebruik dan de [tokenroute met bescherming van `main`](githubToegang.md). Bereid die GitHub-instellingen vóór de les voor. De stappen hieronder gebruiken je gewone GitHub CLI-aanmelding.
+
 Controleer in je eigen terminal opnieuw de actieve GitHub-gebruiker, `git remote -v`, `git branch --show-current` en `git diff main...HEAD`. Vraag de agent eerst de voorgestelde PR-titel, beschrijving en publicatiecommando’s te tonen. In de beschrijving staan het issuenummer, het gewijzigde bestand en je echte broncontrole. Laat de agent wachten. Je kunt onderstaande commando’s als maatstaf gebruiken. Vervang `EIGENAAR/REPO` en `ISSUENUMMER` vóór gebruik.
 
 ```text

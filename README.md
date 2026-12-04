@@ -46,6 +46,7 @@ Volg het [leerpad](Ch6/leerpad.md) in twee lessen of zelfstandig. Een uitvoerend
 - [Ondersteunende Marp-slides](Ch6/cursus/slides.md)
 - [Tweede les, bord en reviewtemplate](Ch6/startbestanden/) en [voorbeeldreview](Ch6/referentie/voorbeeldReview.md)
 - [Verdieping · Met een lokale agent naar een GitHub-pull-request](Ch6/githubLeerpad.md)
+- [Naslag · Tijdelijk GitHub-token en bescherming van main](Ch6/githubToegang.md)
 
 ## Ch7 — Een persoonlijke AGENTS-repo
 

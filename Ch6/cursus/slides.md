@@ -385,6 +385,16 @@ Je laat uitvoeren, laat onafhankelijk controleren en beslist zelf met bewijs.
 
 ---
 
+## Geef toegang en bescherm `main`
+
+- Een tijdelijk GitHub-token geeft `gh` toegang tot de oefenrepo.
+- GitHub laat wijzigingen naar `main` via een pull request gaan.
+- De agent pusht naar de werkbranch. Hij mag `main` als doel van de PR kiezen.
+
+<!-- Gebruik githubToegang.md als verdieping. Toon de GitHub-regel en de gekozen tokenrechten. Toon nooit de tokenwaarde. -->
+
+---
+
 ## Review en controleer opnieuw
 
 - Een medestudent toetst de diff aan het issue en de bron.
