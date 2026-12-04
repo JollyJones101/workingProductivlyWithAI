@@ -327,11 +327,11 @@ git commit -m 'Deadline van de derde taak in de samenvatting'
 
 ---
 
-## Een remote is een tweede kopie
+## Koppel je werk aan een remote
 
 | Begrip | Wat het doet |
 | --- | --- |
-| Remote | Een gekoppelde kopie op een server |
+| Remote | Een gekoppelde repository op een andere locatie |
 | `origin` | De gebruikelijke naam voor die remote |
 | `push` | Lokale commits versturen |
 | `pull` | Nieuwe commits ophalen |
@@ -343,18 +343,43 @@ git commit -m 'Deadline van de derde taak in de samenvatting'
 
 ---
 
-## Push, pull en clone
+## Zet de oefencommits op GitHub
 
 ```text
 git remote add origin 'https://github.com/<oefenaccount>/miniVaultOefening.git'
 git push -u origin main
-git pull
-git clone 'https://github.com/<oefenaccount>/miniVaultOefening.git' ../miniVaultOefeningKopie
 ```
 
 **Alleen oefengegevens. Nooit een token in een bestand of commit.**
 
-<!-- Toon de remote met git remote -v. Vergelijk daarna git log --oneline in de clone met de lokale repo. -->
+<!-- De docent gebruikt een aparte oefenkopie. Toon de remote met git remote -v. Studenten houden hun eigen checkpoint lokaal. -->
+
+---
+
+## Bekijk een branch en een pull request
+
+| Plaats | Wat je ziet |
+| --- | --- |
+| `main` | De afgesproken toestand |
+| `verduidelijkVersieafspraak` | Eén verduidelijking in `samenvatting.md` |
+| Pull request | Voorstel om die wijziging in `main` op te nemen |
+
+**Wijs de wijziging aan in Files changed.**
+
+<!-- Open op GitHub de branchkiezer en laat base en compare aanwijzen. Open een voorbereide PR of gebruik de uitgewerkte diff in Ch3/referentie/naslagGit.md als GitHub niet beschikbaar is. Studenten hoeven geen account. In Ch6/githubLeerpad.md voeren ze dit zelf uit. -->
+
+---
+
+## Haal de samengevoegde wijziging op
+
+```text
+git pull --ff-only
+git clone 'https://github.com/<oefenaccount>/miniVaultOefening.git' ../miniVaultOefeningKopie
+```
+
+**Toon de bijgewerkte hoofdbranch in beide lokale kopieën.**
+
+<!-- Gebruik de lokale hoofdbranch van de docent nadat de PR is gemerged. Vergelijk git log --oneline in de clone met de lokale oefenrepo. -->
 
 ---
 

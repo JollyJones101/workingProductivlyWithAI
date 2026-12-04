@@ -116,24 +116,35 @@ Een commit bevat de toestand van de staging op het moment van committen. Wat all
 git remote add origin 'https://github.com/<oefenaccount>/miniVaultOefening.git'
 git remote -v
 git push -u origin main
-git pull
+git pull --ff-only
 git clone 'https://github.com/<oefenaccount>/miniVaultOefening.git' ../miniVaultOefeningKopie
 ```
 
 - `push` stuurt je lokale commits naar de remote.
-- `pull` haalt nieuwe commits op en voegt ze samen met je lokale werk.
+- `pull --ff-only` haalt nieuwe commits op en werkt je branch alleen bij als Git er rechtstreeks op kan voortbouwen.
 - `clone` maakt een nieuwe map met de volledige geschiedenis.
 
 Gebruik voor oefenremotes uitsluitend fictieve gegevens. Een publieke repository is voor iedereen leesbaar, inclusief de geschiedenis. Bewaar nooit wachtwoorden of tokens in een bestand in de vault.
 
 ## Branches, merge en pull requests
 
-Deze begrippen komen kort aan bod en sluiten aan op het projectvak.
+Gebruik dit voorbeeld als je de docentdemo zonder GitHub wilt volgen:
+
+1. De hoofdbranch `main` bevat het afgesproken checkpoint.
+2. Op de branch `verduidelijkVersieafspraak` staat één extra commit in `samenvatting.md`.
+3. De pull request heeft `main` als **base** en `verduidelijkVersieafspraak` als **compare**. Onder **Files changed** lees je bijvoorbeeld deze diff:
+
+```diff
+- Werk in één gedeeld groepsdocument.
++ Gebruik het gedeelde groepsdocument om de voorstellen te lezen en te vergelijken.
+```
+
+Wijs de oude en de nieuwe regel aan. Zolang de PR openstaat, staat de nieuwe regel in de wijzigingsbranch. Een merge neemt de wijziging over in de hoofdbranch. In [Ch6 · GitHub](../../Ch6/githubLeerpad.md) voer je de stappen zelf uit.
 
 | Begrip | Betekenis |
 | --- | --- |
 | Branch | Een aftakking van de geschiedenis waarin je apart werkt |
-| Merge | Twee branches samenvoegen |
+| Merge | Wijzigingen uit de ene branch opnemen in een andere |
 | Mergeconflict | Twee wijzigingen aan dezelfde regels die je zelf moet oplossen |
 | Issue | Een taak of melding die je in een project bijhoudt |
 | Pull request | Een voorstel om wijzigingen uit een branch over te nemen, met review |

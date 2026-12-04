@@ -357,6 +357,40 @@ git commit -m "Ch6: eerste agentresultaat"
 
 Je laat uitvoeren, laat onafhankelijk controleren en beslist zelf met bewijs.
 
-**Volgende week: je bord en je afspraken in een persoonlijke AGENTS-repo.**
+**Pas dezelfde werkwijze toe bij een pull request.**
 
 <!-- Keer terug naar de openingsvraag. Laat iemand één moment tonen waarop de review iets vond dat de eigen controle miste, en één moment waarop de student een suggestie terecht afwees. -->
+
+---
+
+## Van issue naar lokale commit
+
+- Eigen oefenrepo met fictieve bestanden
+- Eén issue met één afgebakende wijziging
+- Codex CLI of Claude Code werkt op `agent/open-punten`
+- Jij controleert bron, branch en diff vóór de commit
+
+<!-- Open het GitHub-leerpad, stap 1 en 2. Laat iedereen in de eigen terminal de branch en de diff aanwijzen. -->
+
+---
+
+## Van werkbranch naar concept-PR
+
+1. Bekijk de remote en de PR-beschrijving.
+2. Geef de push naar de werkbranch vrij.
+3. Geef de concept-PR naar `main` apart vrij.
+4. Controleer **Files changed** op GitHub.
+
+<!-- Stap 3. Toon eerst de commando’s. Gebruik de eigen terminal als de agentsessie een publicatie niet afzonderlijk laat beoordelen. -->
+
+---
+
+## Review en controleer opnieuw
+
+- Een medestudent toetst de diff aan het issue en de bron.
+- De correctie komt als tweede commit op dezelfde branch.
+- Controleer de nieuwe diff en neem een besluit over de PR.
+
+**Open daarna opnieuw je vault voor Ch7.**
+
+<!-- Stappen 4 en 5. Laat een duo het verschil tussen de commit, de push en het samenvoegen aanwijzen. -->

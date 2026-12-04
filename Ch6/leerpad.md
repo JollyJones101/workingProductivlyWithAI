@@ -321,6 +321,10 @@ git commit -m "Ch6: review verwerken"
 
 **Eindcontrole.** Je kunt de uitvoeringsprompt, de reviewprompt, het reviewverslag en de einddiff tonen. Je kunt één bevinding aanwijzen die je zelf hebt geverifieerd en uitleggen waarom je ze wel of niet hebt verwerkt. De vault bevat `bord.md` met de kolommen Te doen, Bezig en Klaar. In [Ch7](../Ch7/leerpad.md) gebruik je dat bord als vaste afspraak in je persoonlijke AGENTS-repo.
 
+## Verdieping · Van lokale agent naar pull request
+
+Volg in het laatste uur van week 10 het [GitHub-leerpad](githubLeerpad.md). Je gebruikt Codex CLI of Claude Code in een aparte oefenrepo. Je laat de agent op een eigen branch werken, controleert de diff en geeft apart toestemming voor de push en de concept-pull-request. Daarna review je de wijziging in duo’s. Doe de voorbereiding uit dat leerpad vóór de les. Zonder live toegang kun je de workflow lokaal oefenen.
+
 ## Als een opdracht anders loopt
 
 | Situatie | Wat controleer je? |
@@ -339,13 +343,13 @@ git commit -m "Ch6: review verwerken"
 
 Volg dezelfde stappen en wacht na elk controlepunt. De [Marp-slides](cursus/slides.md) ondersteunen de demo.
 
-| Verstreken tijd | Week 9 | Week 10 |
-| --- | --- | --- |
-| 0–30 min | Checkpoint en startbestanden toevoegen | Hervatten en het agentresultaat bekijken |
-| 30–60 min | Stap 1 · Les lezen en deelresultaten benoemen | Stap 7 · Reviewprompt aanvullen |
-| 60–90 min | Stap 2 · Rollen en bestanden afbakenen | Stap 8 · Subagent starten |
-| 90–120 min | Stap 3 · Uitvoeringsprompt schrijven | Stap 8 · Reviewverslag lezen |
-| 120–135 min | Pauze | Pauze |
-| 135–180 min | Stap 4 · Plan controleren en uitvoeren | Stap 9 · Bevindingen verifiëren |
-| 180–215 min | Stap 5 · Eerste resultaat tegen de bron controleren | Stap 10 · Beslissen en corrigeren |
-| 215–240 min | Stap 6 · Agentresultaat als checkpoint vastleggen | Stap 11 · Eindresultaat en procesbewijs |
+| Week 9 | Week 10 |
+| --- | --- |
+| 0–30 min · Checkpoint en startbestanden toevoegen | 0–30 min · Hervatten en reviewprompt aanvullen |
+| 30–60 min · Stap 1 · Les lezen en deelresultaten benoemen | 30–60 min · Stap 8 · Subagent starten en review lezen |
+| 60–90 min · Stap 2 · Rollen en bestanden afbakenen | 60–90 min · Stap 9 · Bevindingen verifiëren |
+| 90–120 min · Stap 3 · Uitvoeringsprompt schrijven | 90–120 min · Stap 10 · Beslissen en corrigeren |
+| 120–135 min · Pauze | 120–135 min · Pauze |
+| 135–180 min · Stap 4 · Plan controleren en uitvoeren | 135–180 min · Stap 11 · Eindresultaat en procesbewijs |
+| 180–215 min · Stap 5 · Eerste resultaat tegen de bron controleren | 180–217 min · GitHub · Issue, lokale branch en eerste publicatie |
+| 215–240 min · Stap 6 · Agentresultaat als checkpoint vastleggen | 217–240 min · GitHub · Peerreview, tweede commit en besluit |

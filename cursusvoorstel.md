@@ -56,12 +56,12 @@ Bij een AI-opdracht noteert de student kort het gewenste resultaat, de prompt of
 | 2 | Ch2 · VS Code en Zed | Open de vault als projectmap. Zoek een bronregel en bekijk kort hoe een agent diezelfde afspraak opzoekt en de bron aanwijst. |
 | 3 | Ch2 · VS Code en Zed | Maak een voorbereidingsnotitie, archiveer een kopie en controleer het pad in de geïntegreerde terminal. |
 | 4 | Ch3 · Basis Git | Zet de vault onder lokaal versiebeheer. Toon een eerste commit en verklaar wat staged is. |
-| 5 | Ch3 · Basis Git | Bekijk en herstel een ongewenste wijziging. Bekijk vervolgens hoe een GitHub-remote zich verhoudt tot de lokale repo. |
+| 5 | Ch3 · Basis Git | Bekijk en herstel een ongewenste wijziging. Bekijk vervolgens de GitHub-remote, een aparte branch en een pull request. |
 | 6 | Ch4 · Onderdelen van een AI-systeem | Neem de zoekdemo uit Ch2 opnieuw op. Volg de taak van opdracht tot toolresultaat en wijs de onderdelen aan. |
 | 7 | Ch5 · Codex in de editor | Koppel Codex in VS Code of Zed. Controleer de werkmap en leesmodus en laat één bron verifiëren. |
 | 8 | Ch5 · Codex in de editor | Laat één bestand wijzigen, controleer de diff en herstel het checkpoint. Vergelijk ook hoeveel werk de editor- en agentroute kosten. |
 | 9 | Ch6 · Geavanceerd prompten en review organiseren | Laat een agent een les samenvatten, taken in het bord verwerken en links voorstellen. Controleer een eerste resultaat tegen de bron. |
-| 10 | Ch6 · Geavanceerd prompten en review organiseren | Geef een subagent een onafhankelijke reviewopdracht. Verifieer de bevindingen en beslis welke wijzigingen meegaan. |
+| 10 | Ch6 · Geavanceerd prompten en review organiseren | Verifieer de bevindingen van een subagent en neem een besluit. Oefen daarna hoe een lokale agent een branch en concept-pull-request oplevert voor peerreview. |
 | 11 | Ch7 · Een persoonlijke AGENTS-repo | Activeer gedeelde afspraken in de oefenvault en check of de agent een concrete afspraak in een nieuwe sessie toepast. |
 | 12 | Integratieproef | Werk met nieuw fictief lesmateriaal en pas dezelfde werkwijze kort toe op een projectlogboek buiten Obsidian. |
 
@@ -87,9 +87,9 @@ Bij een AI-opdracht noteert de student kort het gewenste resultaat, de prompt of
 
 **Live demo.** Initialiseer de oefenvault en leg met `git status`, `git add` en `git commit` een checkpoint vast. Bekijk geschiedenis en verschillen met `git log` en `git diff`. Breng een gewenste en een ongewenste wijziging aan in twee verschillende oefenbestanden. Bekijk de diff en herstel alleen het ongewenst gewijzigde bestand met `git restore`. Toon hoe `.gitignore` lokale werkbestanden buiten volgende commits houdt en waarom je vóór een commit de inhoud controleert.
 
-**Student doet en toont.** Maak lokaal een checkpoint, leg uit wat de werkmap, staging en commit van elkaar onderscheidt en laat met een diff zien dat de gewenste wijziging behouden bleef. De docent toont daarna op GitHub hoe een remote werkt met push, pull en clone, met uitsluitend oefengegevens. De lokale kernopdracht is zelfstandig uitvoerbaar zonder GitHub-account.
+**Student doet en toont.** Maak lokaal een checkpoint, leg uit wat de werkmap, staging en commit van elkaar onderscheidt en laat met een diff zien dat de gewenste wijziging behouden bleef. De docent toont daarna op GitHub hoe een remote werkt met push, pull en clone, en hoe een wijzigingsbranch via een pull request nagekeken kan worden. De lokale kernopdracht is zelfstandig uitvoerbaar zonder GitHub-account.
 
-**Naslag.** Git en GitHub, staging, geschiedenis, diff, herstel, ignore-regels en remotes. Branches, mergeconflicten, issues en pull requests kunnen kort aan bod komen als aansluiting op het projectvak.
+**Naslag.** Git en GitHub, staging, geschiedenis, diff, herstel, ignore-regels, remotes, branches en pull requests. Mergeconflicten kunnen kort aan bod komen als aansluiting op het projectvak.
 
 ### Ch4 — Onderdelen van een AI-systeem
 
@@ -114,6 +114,8 @@ Bij een AI-opdracht noteert de student kort het gewenste resultaat, de prompt of
 **Live demo.** Geef een uitvoerende agent een fictieve lesnotitie met expliciete taken en enkele verwante notities. Laat hem een studiefiche maken, de taken aan het Kanban-bord toevoegen en mogelijke links voorstellen. Leg vooraf vast welke bestanden hij mag wijzigen en aan welke criteria elk resultaat voldoet. Laat een subagent vervolgens in een aparte, leesgerichte review de bron en de wijzigingen beoordelen. Geef die reviewer het doel en de controlecriteria en laat hem per bevinding de vindplaats en een herstelvoorstel geven.
 
 **Student doet en toont.** Schrijf een uitvoeringsprompt en een reviewprompt. Laat de reviewer controleren of de samenvatting de bron volgt, de taken werkelijk in de lesnotitie staan, het bord geen dubbels heeft en de links naar bestaande, relevante notities wijzen. Verifieer een bevinding zelf aan de hand van bron, bord en diff. Beslis onderbouwd welke correcties je verwerkt en bekijk de uiteindelijke wijziging.
+
+**GitHub-verdieping.** Trek het laatste lesuur uit voor het [leerpad met een lokale GitHub-workflow](Ch6/githubLeerpad.md). In een aparte fictieve oefenrepo werkt Codex CLI of Claude Code aan een issue op een eigen branch. De student controleert de lokale diff en geeft de push en de concept-pull-request apart vrij. Een medestudent reviewt, waarna de auteur een tweede commit naar dezelfde branch pusht en het team over opname beslist. De werkrepo en GitHub CLI staan vóór de les klaar. Met een lokale uitwijkroute blijven de Git-diff en het reviewbesluit oefenbaar.
 
 **Naslag.** Taakdecompositie, rolafbakening, subagents, onafhankelijke review, voorbeelden in prompts, contextselectie en criteria per deelresultaat.
 

@@ -2,7 +2,7 @@
 
 In Ch2 opende je `miniVaultOefening` in VS Code of Zed. Je zocht een passage en maakte een voorbereiding met een archiefkopie. Nu wil je precies kunnen vergelijken wat er in een bestand verandert.
 
-In dit hoofdstuk leg je vast welke toestand je wilt bewaren. Je maakt een **checkpoint**, bekijkt wat er sindsdien veranderde en herstelt één bestand zonder je andere werk te verliezen. Dat gebeurt volledig lokaal. De docent toont daarna hoe een **remote** op GitHub zich verhoudt tot je lokale repository. Een GitHub-account is voor de kernopdracht niet nodig.
+In dit hoofdstuk leg je vast welke toestand je wilt bewaren. Je maakt een **checkpoint**, bekijkt wat er sindsdien veranderde en herstelt één bestand zonder je andere werk te verliezen. Dat gebeurt volledig lokaal. De docent toont daarna hoe je met een remote, een branch en een pull request een wijziging kunt delen en laten nakijken. Een GitHub-account is voor de kernopdracht niet nodig.
 
 - [Week 4 · Een lokaal checkpoint](#week-4--een-lokaal-checkpoint)
 - [Week 5 · Wijzigingen bekijken en herstellen](#week-5--wijzigingen-bekijken-en-herstellen)
@@ -281,19 +281,19 @@ Je ziet nu twee commits. De werkmap is opnieuw schoon.
 
 **Controlepunt.** `git log --oneline` toont twee commits, met je nieuwe commit bovenaan. `git status` meldt een schone werkmap. Je kunt aanwijzen welke wijziging in welke commit zit en waarom je vóór het committen de staging bekeek.
 
-### 14. Bekijk hoe een remote zich verhoudt tot je lokale repository
+### 14. Bekijk de docentdemo over een remote, branch en pull request
 
-Een **remote** is een tweede kopie van je repository op een andere plaats, bijvoorbeeld bij GitHub. Je lokale repository blijft de plaats waar je werkt. De remote krijgt de naam **origin**, de gebruikelijke naam voor de hoofdkopie.
+Een **remote** is een gekoppelde repository op een andere locatie, bijvoorbeeld bij GitHub. `origin` is de gebruikelijke naam voor die koppeling. Je bepaalt zelf wanneer je lokale commits ernaartoe stuurt of commits ophaalt.
 
 | Begrip | Wat het doet |
 | --- | --- |
-| Remote | Een gekoppelde kopie van de repository op een server |
+| Remote | Een gekoppelde repository op een andere locatie |
 | `origin` | De standaardnaam voor die remote |
 | `push` | Je lokale commits naar de remote sturen |
 | `pull` | Nieuwe commits van de remote ophalen en samenvoegen |
 | `clone` | Een volledige kopie van een remote lokaal aanmaken |
 
-De docent toont deze route met een eigen oefenaccount en uitsluitend fictieve gegevens. Je hebt geen GitHub-account nodig om de rest van dit hoofdstuk af te werken.
+De docent gebruikt een aparte oefenkopie en een vooraf klaargezette GitHub-repository met uitsluitend fictieve gegevens. Kijk mee of lees het [voorbeeld in de naslag](referentie/naslagGit.md#branches-merge-en-pull-requests). Je hoeft zelf geen account of remote in te stellen.
 
 ```bash
 git remote add origin 'https://github.com/<oefenaccount>/miniVaultOefening.git'
@@ -301,20 +301,24 @@ git remote -v
 git push -u origin main
 ```
 
-Vervang `<oefenaccount>` door de oefenaccount van de docent en gebruik je eigen branchnaam als die `master` is. Bij de eerste push vraagt GitHub om aanmelding. Voer nooit een wachtwoord of token in een bestand in de vault in, en plak er geen in een commit-boodschap.
+De docent vervangt `<oefenaccount>` door het eigen oefenaccount en gebruikt de werkelijke naam van de hoofdbranch als die afwijkt van `main`. Zo staan de lokale oefencommits ook op GitHub.
 
-De docent brengt op GitHub één kleine wijziging aan. Haal die daarna op en maak een tweede lokale kopie:
+Een **branch** is een aparte lijn van commits. Een **pull request** (PR) is op GitHub een voorstel om de wijzigingen uit een branch in een andere branch op te nemen. In de PR zie je de diff en kun je bespreken wat er verandert.
+
+1. De docent opent op GitHub de branchkiezer bij `main` en maakt de branch `verduidelijkVersieafspraak`. Op die branch past de docent in `samenvatting.md` één zin aan over waarvoor het gedeelde document dient. Controleer in de branchkiezer dat `main` de nieuwe zin nog niet bevat.
+2. De docent opent via **Compare & pull request** een PR met **base** `main` en **compare** `verduidelijkVersieafspraak`. In **Files changed** wijst de klas het gewijzigde bestand en de gewijzigde regel aan. Pas na die controle kan de docent de PR samenvoegen, ofwel *mergen*.
+3. Na de merge haalt de docent de wijziging op in de lokale hoofdbranch en maakt een tweede lokale kopie naast de oefenvault:
 
 ```bash
-git pull
+git pull --ff-only
 git clone 'https://github.com/<oefenaccount>/miniVaultOefening.git' ../miniVaultOefeningKopie
 ```
 
-`git clone` maakt hier een nieuwe map naast de vault. Open de kopie en vergelijk `git log --oneline` met je eigen repository. Je ziet dezelfde commits.
+`git pull --ff-only` kan op de lokale hoofdbranch voortbouwen wanneer daar sinds de push geen extra commits bijkwamen. Na het klonen vergelijkt de docent `git log --oneline` in beide lokale kopieën. Beide tonen de bijgewerkte hoofdbranch.
 
-Gebruik voor een remote alleen oefengegevens. Een publieke repository is voor iedereen leesbaar, ook de geschiedenis. Branches, mergeconflicten, issues en pull requests komen terug in het projectvak; je hoeft ze hier nog niet te gebruiken.
+Gebruik voor een remote alleen oefengegevens. Een publieke repository is voor iedereen leesbaar, ook de geschiedenis. In [Ch6 · GitHub](../Ch6/githubLeerpad.md) ga je zelf verder met branches en pull requests. [GitHub · Branches beheren](https://docs.github.com/en/pull-requests/how-tos/commit-changes/managing-branches-within-your-repository) · [GitHub · Een pull request maken](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request)
 
-**Controlepunt.** Je kunt uitleggen wat lokaal blijft en wat naar de remote gaat. Je kunt aanwijzen wat `push`, `pull` en `clone` elk doen. Je eigen checkpoint en herstel zijn al klaar zonder dat je iets naar GitHub stuurde.
+**Controlepunt.** Wijs aan op welke branch de wijziging staat, welke branch de PR wil bijwerken en waar je de diff ziet. Je kunt uitleggen wat `push`, `pull` en `clone` elk doen. Je eigen checkpoint en herstel zijn al klaar zonder dat je iets naar GitHub stuurde.
 
 ### 15. Laat je resultaat zien
 
@@ -363,4 +367,5 @@ Volg dezelfde stappen als in het leerpad. Laat na elk controlepunt een student d
 | 120–135 min | Pauze | Pauze |
 | 135–180 min | Stap 4–5 · Staging en eerste commit | Stap 11–12 · Herstellen en ignore controleren |
 | 180–215 min | Stap 6 · Geschiedenis lezen | Stap 13 · Staging controleren en committen |
-| 215–240 min | Werkmap, staging en commit toelichten | Stap 14–15 · Remote demonstreren en eindcontrole |
+| 215–235 min | Werkmap, staging en commit toelichten | Stap 14 · Remote, branch en PR demonstreren |
+| 235–240 min | Hervatpunt controleren | Stap 15 · Lokale eindcontrole |
