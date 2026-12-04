@@ -48,12 +48,16 @@ Volg het [leerpad](Ch6/leerpad.md) in twee lessen of zelfstandig. Een uitvoerend
 - [Verdieping · Met een lokale agent naar een GitHub-pull-request](Ch6/githubLeerpad.md)
 - [Naslag · Tijdelijk GitHub-token en bescherming van main](Ch6/githubToegang.md)
 
-## Ch7 — Een persoonlijke AGENTS-repo
+## Ch7 — AI als privéleraar
 
-Volg het [leerpad](Ch7/leerpad.md) in één les of zelfstandig. Je maakt buiten de vault een persoonlijke repo met `AGENTS.md`, een append-only journal en een herbruikbare prompt. In de vault voeg je lokale afspraken toe en je controleert in een nieuwe sessie of de agent ze toepast.
+Volg het [leerpad](Ch7/leerpad.md) in één les of zelfstandig. Je oefent met zes fictieve opgaven uit elektronica en ICT hoe je een AI-agent als privéleraar gebruikt: eerst zelf denken, om hints vragen, je denkfout zoeken en het op het einde zelf uitleggen. Elk voorbeeld toont een slechte en een goede route, met schema's en netwerkdiagrammen.
 
-- [Ondersteunende Marp-slides](Ch7/cursus/slides.md)
-- [Templates voor de persoonlijke repo en de vault](Ch7/startbestanden/)
+## Ch8 — Een persoonlijke AGENTS-repo
+
+Volg het [leerpad](Ch8/leerpad.md) in één les of zelfstandig. Je maakt buiten de vault een persoonlijke repo met `AGENTS.md`, een append-only journal en een herbruikbare prompt. In de vault voeg je lokale afspraken toe en je controleert in een nieuwe sessie of de agent ze toepast.
+
+- [Ondersteunende Marp-slides](Ch8/cursus/slides.md)
+- [Templates voor de persoonlijke repo en de vault](Ch8/startbestanden/)
 
 ## Week 12 — Integratieproef
 

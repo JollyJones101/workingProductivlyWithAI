@@ -103,7 +103,7 @@ gh pr create --repo EIGENAAR/REPO --base main --head agent/open-punten --draft -
 
 ## 5. Noteer je bewijs · 5 min
 
-Bewaar je GitHub-procesbewijs in een apart lokaal bestand buiten de oefenrepo en de vault. Noteer je issue of voorbeeldissue, de bron- en basisbranch, de PR-link als de beoordelaar toegang heeft of een kort fragment van de diff, de reviewopmerking en je besluit. Noteer welke externe actie de agent uitvoerde en welke je zelf uitvoerde. Laat accountdetails uit `gh auth status` weg. Open voor [Ch7](../Ch7/leerpad.md) opnieuw de oefenvault en controleer met `git status --short` of die schoon is.
+Bewaar je GitHub-procesbewijs in een apart lokaal bestand buiten de oefenrepo en de vault. Noteer je issue of voorbeeldissue, de bron- en basisbranch, de PR-link als de beoordelaar toegang heeft of een kort fragment van de diff, de reviewopmerking en je besluit. Noteer welke externe actie de agent uitvoerde en welke je zelf uitvoerde. Laat accountdetails uit `gh auth status` weg. Open voor [Ch8](../Ch8/leerpad.md) opnieuw de oefenvault en controleer met `git status --short` of die schoon is.
 
 ## Oefenen zonder live toegang
 

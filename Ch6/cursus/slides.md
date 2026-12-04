@@ -401,6 +401,6 @@ Je laat uitvoeren, laat onafhankelijk controleren en beslist zelf met bewijs.
 - De correctie komt als tweede commit op dezelfde branch.
 - Controleer de nieuwe diff en neem een besluit over de PR.
 
-**Open daarna opnieuw je vault voor Ch7.**
+**Open daarna opnieuw je vault voor Ch8.**
 
 <!-- Stappen 4 en 5. Laat een duo het verschil tussen de commit, de push en het samenvoegen aanwijzen. -->

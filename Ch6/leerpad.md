@@ -319,7 +319,7 @@ git add -A
 git commit -m "Ch6: review verwerken"
 ```
 
-**Eindcontrole.** Je kunt de uitvoeringsprompt, de reviewprompt, het reviewverslag en de einddiff tonen. Je kunt één bevinding aanwijzen die je zelf hebt geverifieerd en uitleggen waarom je ze wel of niet hebt verwerkt. De vault bevat `bord.md` met de kolommen Te doen, Bezig en Klaar. In [Ch7](../Ch7/leerpad.md) gebruik je dat bord als vaste afspraak in je persoonlijke AGENTS-repo.
+**Eindcontrole.** Je kunt de uitvoeringsprompt, de reviewprompt, het reviewverslag en de einddiff tonen. Je kunt één bevinding aanwijzen die je zelf hebt geverifieerd en uitleggen waarom je ze wel of niet hebt verwerkt. De vault bevat `bord.md` met de kolommen Te doen, Bezig en Klaar. In [Ch7](../Ch7/leerpad.md) pas je dezelfde controle toe op je eigen vakken. In [Ch8](../Ch8/leerpad.md) gebruik je dat bord als vaste afspraak in je persoonlijke AGENTS-repo.
 
 ## Verdieping · Van lokale agent naar pull request
 

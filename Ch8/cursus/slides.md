@@ -113,7 +113,7 @@ mijnAgentsRepo/
 
 **Drie bestanden, elk met één taak.**
 
-<!-- Volg stap 3 van Ch7/leerpad.md. Laat de map buiten miniVaultOefening aanwijzen voor iemand iets aanmaakt. -->
+<!-- Volg stap 3 van Ch8/leerpad.md. Laat de map buiten miniVaultOefening aanwijzen voor iemand iets aanmaakt. -->
 
 ---
 

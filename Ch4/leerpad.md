@@ -167,7 +167,7 @@ Beantwoord de drie vragen onderaan het uitvoeringsspoor schriftelijk.
 | Welk onderdeel bewaakt de leesgrens in dit spoor? | Het harnas past de ingestelde rechten toe |
 | Waarom kan spoor B de afspraak niet bevestigen? | De context bevat alleen een taakdeadline, zonder de gevraagde bronzin |
 
-Instructies kunnen komen uit de systeeminstructie, een skill, jouw opdracht en vanaf Ch7 een projectinstructie zoals `AGENTS.md`. Een toolresultaat zoals de gevonden lesnotitie levert in deze oefening bronmateriaal voor het antwoord.
+Instructies kunnen komen uit de systeeminstructie, een skill, jouw opdracht en vanaf Ch8 een projectinstructie zoals `AGENTS.md`. Een toolresultaat zoals de gevonden lesnotitie levert in deze oefening bronmateriaal voor het antwoord.
 
 **Controlepunt.** Je kunt voor elk van de drie vragen een bron of onderdeel aanwijzen, niet alleen een vermoeden.
 

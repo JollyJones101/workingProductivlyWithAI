@@ -1,355 +1,633 @@
-# Ch7 — Een persoonlijke AGENTS-repo
+# Ch7 — AI als privéleraar: je eigen kennis versterken
 
-In Ch6 gaf je een agent een les om samen te vatten, vulde hij het bord aan en stelde hij links voor. Je controleerde dat met een review. Wat je toen in de prompt zette, zou je volgende week opnieuw moeten typen. In dit leerpad leg je die afspraken vast op een plek die de agent zelf leest.
+In Ch1 leerde je een vage opdracht omzetten in een precieze prompt en het antwoord tegen de bron controleren. In Ch6 leerde je een grotere opdracht opsplitsen en laten reviewen. Die vaardigheden gebruik je hier voor iets anders dan een vault bouwen: je eigen vakken leren.
 
-Je maakt buiten de vault een persoonlijke repo `mijnAgentsRepo` met gedeelde werkafspraken, een werkjournal en één herbruikbare prompt. Daarna plaats je een `AGENTS.md` in de hoofdmap van `miniVaultOefening` met de afspraken die alleen daar gelden. Ten slotte start je een nieuwe sessie en controleer je of de agent het juiste doelbestand gebruikt.
+Een AI-agent weet veel meer dan jij en kan je bijna alles uitleggen. Dat maakt hem gevaarlijk handig. Je kunt een antwoord kopiëren zonder er iets van te begrijpen. Het examen leg je dan alleen af met wat je zelf hebt opgestoken. Dit hoofdstuk toont het verschil tussen AI als **antwoordenmachine** en AI als **privéleraar**. Bij de tweede blijft de kennis uiteindelijk bij jou.
 
-Je volgt de stappen tijdens de les of zelfstandig. Na elk controlepunt beslis je of je verder kunt.
+Je werkt met fictieve opgaven uit elektronica en ICT, van hetzelfde niveau als in je lessen. Je hebt geen account nodig: elk voorbeeld bevat een slechte en een goede route, en je kunt de gesprekken ook op papier of in de oefenuitvoer volgen.
 
-| Bestand of map | Waar | Wat vind je erin? |
-| --- | --- | --- |
-| `mijnAgentsRepo/AGENTS.md` | buiten de vault | Gedeelde afspraken voor elke opdracht |
-| `mijnAgentsRepo/journal/2026-12.md` | buiten de vault | Genomen werkbesluiten, alleen aanvullen |
-| `mijnAgentsRepo/prompts/samenvatten.md` | buiten de vault | Eén herbruikbare opdracht |
-| `miniVaultOefening/AGENTS.md` | in de vault | Gedeelde en lokale afspraken voor deze vault |
-
-## 1. Controleer je vertrekpunt
-
-Je werkt verder in de oefenvault `miniVaultOefening` uit Ch2 en Ch3. Daar staan sinds Ch6 ook `bord.md` en `lesnotitiesPresentatie.md`. Open de hoofdmap van de vault in VS Code of Zed. Open de geïntegreerde terminal en controleer de toestand.
-
-**Windows PowerShell**
-
-```powershell
-Get-Location
-Get-ChildItem -Name
-git status
-```
-
-**macOS en Linux**
-
-```bash
-pwd
-ls
-git status
-```
-
-`git status` hoort een schone werkmap te melden. Zijn er nog wijzigingen van Ch6, maak dan eerst een checkpoint met `git add -A` en `git commit -m "Einde Ch6"`. Een checkpoint is je herstelpunt als de agent straks iets onverwachts doet.
-
-**Controlepunt.** Je ziet `bord.md`, `lesnotities.md`, `lesnotitiesPresentatie.md` en `To-do.md` in dezelfde map. `git status` meldt geen ongecommitte wijzigingen. Ontbreekt `bord.md`, maak dan eerst de Ch6-oefening af of vraag de startbestanden van Ch6 aan je docent.
-
-## 2. Zie waar een agent zijn instructies zoekt
-
-Een agent leest niet alleen je prompt. Het **harnas** dat de agent start, zoekt ook naar instructiebestanden in de map en in je account. Een **instructiebron** is een bestand of bericht waaruit de agent regels haalt. De volgorde verschilt per harnas.
-
-| Niveau | Codex | Claude Code | Wat het regelt |
+| # | Type | Vak | Wat je oefent |
 | --- | --- | --- | --- |
-| Globaal, jouw account | `~/.codex/AGENTS.md` | `~/.claude/CLAUDE.md` | Afspraken voor al je projecten |
-| Project | Instructies van de Git-hoofdmap tot de map waarin Codex start | `CLAUDE.md` voor het project | Afspraken voor dit project |
-| Sessie | je prompt | je prompt | Deze ene opdracht |
+| 1 | Theorievraag | Elektronica | Je eigen denkfout vinden bij een concept |
+| 2 | Theorievraag | ICT/netwerken | Begrip toetsen met «wat als…?» |
+| 3 | Kleine oefening | Elektronica | Tussenstappen zelf zetten |
+| 4 | Kleine oefening | ICT/netwerken | Een procedure zelf uitleggen |
+| 5 | Grote taak | Elektronica | Eisen, plan en review per stap |
+| 6 | Grote taak | ICT/netwerken | Ontwerpkeuzes en trade-offs |
 
-Codex zoekt globale instructies en daarna projectinstructies. Per map kan `AGENTS.override.md` voorrang hebben op `AGENTS.md`. Binnen de instructieketen krijgt een meer lokale regel voorrang op een eerdere projectregel. Een aparte repo naast de vault valt buiten het automatische zoekpad. [OpenAI · Instructies vinden met AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md#how-codex-discovers-guidance)
+- [Waarom «los dit op» niet werkt](#waarom-los-dit-op-niet-werkt)
+- [Het leergesprek in vijf stappen](#het-leergesprek-in-vijf-stappen)
+- [1 · Theorievraag elektronica](#1--theorievraag-elektronica)
+- [2 · Theorievraag ICT/netwerken](#2--theorievraag-ictnetwerken)
+- [3 · Kleine oefening elektronica](#3--kleine-oefening-elektronica)
+- [4 · Kleine oefening ICT/netwerken](#4--kleine-oefening-ictnetwerken)
+- [5 · Grote taak elektronica](#5--grote-taak-elektronica)
+- [6 · Grote taak ICT/netwerken](#6--grote-taak-ictnetwerken)
+- [Herbruikbare prompt](#herbruikbare-prompt)
+- [Afronden](#afronden)
 
-Verdeel je afspraken over drie soorten:
+## Waarom «los dit op» niet werkt
 
-| Soort | Voorbeeld | Waar staat het? |
+De meeste studenten sturen één van deze drie dingen:
+
+| Wat je typt | Wat je terugkrijgt | Waarom je er weinig van leert |
 | --- | --- | --- |
-| Gedeeld | «Verzin geen datums.» | `mijnAgentsRepo/AGENTS.md` |
-| Lokaal | «Het bord is `bord.md`.» | `miniVaultOefening/AGENTS.md` |
-| Eenmalig | «Vat deze les samen.» | In je prompt |
+| «Los dit op.» | Een volledige uitwerking. | Je leest het resultaat, niet de redenering. Je eigen denkfout blijft verborgen. |
+| «Maak geen fouten.» | Een antwoord dat zelfzeker klinkt. | De agent weet niet waar jij twijfelt. «Geen fouten» is geen opdracht die je achteraf kunt controleren. |
+| «Is dit juist? Ja of nee.» | «Ja.» of «Nee.» | Je leert niet waarom. Bij «nee» weet je nog niet welke stap fout liep. |
 
-**Controlepunt.** Je kunt uitleggen waarom dezelfde afspraak in twee bestanden kan staan en welk bestand wint als ze elkaar tegenspreken. Je weet ook welk bestand je moet openen als je de agent vanuit een andere map start.
+Daar komt een tweede gewoonte bij: de oplossing niet nalezen en niet doorvragen. Je krijgt een antwoord, je knikt, je sluit het venster. De agent heeft dan gewerkt; jij niet.
 
-## 3. Maak de repo buiten de vault
+Een **privéleraar** werkt anders. Die stelt eerst vragen, laat jou proberen, wijst je denkfout aan en vraagt je op het einde om het zelf uit te leggen. De agent kan dat ook. Je moet hem alleen zo opdracht geven.
 
-De repo staat naast je werk, niet erin. Zo blijven de afspraken bruikbaar voor elk project en blijft de vault een gewone oefenvault met lesmateriaal.
+| Antwoordenmachine | Privéleraar |
+| --- | --- |
+| Jij vraagt, hij antwoordt. | Hij vraagt, jij denkt, hij reageert. |
+| Het antwoord is het eindpunt. | Jouw begrip is het eindpunt. |
+| Je controleert niets. | Je controleert de uitleg tegen je cursus. |
+| Je kunt het niet zonder de AI. | Je kunt het uitleggen zonder de AI. |
 
-Kies een lokale map buiten `miniVaultOefening`, bijvoorbeeld dezelfde werkmap die ook `Vault Ch2` bevat. Open die werkmap in een apart editorvenster. Start de geïntegreerde terminal, controleer met `Get-Location` of `pwd` dat je in die werkmap staat en maak de persoonlijke repo aan.
+**Controlepunt.** Je kunt in eigen woorden uitleggen waarom «los dit op» en «maak geen fouten» allebei te weinig informatie geven om iets van te leren.
 
-**Windows PowerShell**
+## Het leergesprek in vijf stappen
 
-```powershell
-New-Item -ItemType Directory -Path '.\mijnAgentsRepo\journal', '.\mijnAgentsRepo\prompts'
-Set-Location -LiteralPath '.\mijnAgentsRepo'
-git init
-```
+Elk voorbeeld in dit hoofdstuk volgt dezelfde vijf stappen. Je hoeft ze niet allemaal in één bericht te stoppen; het is een gesprek.
 
-**macOS en Linux**
+| Stap | Wat je doet | Voorbeeldvraag |
+| --- | --- | --- |
+| 1 · Activeer wat je al weet | Zeg eerst zelf wat je denkt. Zo ziet de agent je vertrekpunt. | «Ik denk dat de stroom overal gelijk blijft omdat… Klopt mijn redenering?» |
+| 2 · Vraag om hints, niet om de oplossing | Laat je stap voor stap bijsturen. | «Geef me nog geen uitwerking. Welke wet moet ik hier als eerste gebruiken?» |
+| 3 · Los zelf op of formuleer zelf | Jij doet het denkwerk, de agent wacht. | «Ik reken nu zelf verder. Zeg alleen of mijn tussenstap klopt.» |
+| 4 · Vraag naar de fout en het waarom | Niet «is dit juist», maar «waar zit de denkfout». | «Waar zit de fout in mijn redenering, en waarom is die stap fout?» |
+| 5 · Leg terug uit en laat je toetsen | Bewijs dat de kennis bij jou zit. | «Ik leg het nu in eigen woorden uit. Beoordeel mijn uitleg en stel één examenvraag.» |
 
-```bash
-mkdir -p mijnAgentsRepo/journal mijnAgentsRepo/prompts
-cd mijnAgentsRepo
-git init
-```
+Twee doorvragen gebruik je bijna altijd, ongeacht het vak:
 
-Maak nu de drie bestanden in je teksteditor. Je kunt de templates uit de startbestanden kopiëren:
+- **«Waarom?»** — laat de agent de redenering achter een formule of regel tonen.
+- **«Wat als…?»** — laat je zien of je de regel ook in een nieuwe situatie herkent. Dat is precies wat een examen vraagt.
 
-- [`AGENTS.md`](startbestanden/mijnAgentsRepo/AGENTS.md)
-- [`journal/2026-12.md`](startbestanden/mijnAgentsRepo/journal/2026-12.md)
-- [`prompts/samenvatten.md`](startbestanden/mijnAgentsRepo/prompts/samenvatten.md)
+**Controlepunt.** Je kunt de vijf stappen in volgorde noemen en bij elke stap één vraag formuleren die je zelf zou stellen.
 
-Controleer daarna de structuur.
+## 1 · Theorievraag elektronica
+
+### De opgave
+
+> Een spanningsdeler met R1 en R2 levert onbelast 5 V over R2. Je sluit een lamp op de uitgang aan. De spanning over R2 zakt naar 4,2 V. Verklaar waarom de spanning daalt.
+
+Dit is een **theorievraag**: je moet een verschijnsel uitleggen, niet alleen een getal berekenen. De valkuil is dat een net antwoord over «inwendige weerstand» of «Thevenin» overtuigend klinkt, terwijl je zelf nog steeds niet weet waarom de belasting de deler verandert.
+
+### Route 1 · de slechte vraag
 
 ```text
-mijnAgentsRepo/
-├── AGENTS.md
-├── journal/
-│   └── 2026-12.md
-└── prompts/
-    └── samenvatten.md
+Leg uit waarom de spanning van een spanningsdeler daalt bij belasting.
 ```
 
-**Controlepunt.** `git status` toont de drie bestanden als untracked. Het pad van `Get-Location` of `pwd` eindigt op `mijnAgentsRepo` en ligt niet binnen `miniVaultOefening`. Staat de repo toch in de vault, verplaats de map dan voor je verder werkt.
+Je krijgt waarschijnlijk een alinea zoals: «De belasting staat parallel aan R2, waardoor de vervangingsweerstand daalt. Daardoor verandert de verhouding van de deler en daalt de uitgangsspanning. Dit kun je modelleren met de inwendige weerstand of de Thevenin-vervangschakeling.»
 
-Open `mijnAgentsRepo` zelf als map in dit aparte editorvenster. Gebruik de geïntegreerde terminal van dat venster voor het persoonlijke journal en de prompts. Laat het venster met de oefenvault beschikbaar voor stap 7.
+Dat antwoord is niet fout. Toch leert het je weinig:
 
-## 4. Schrijf korte, testbare afspraken
+- Je ziet niet **waar jouw eigen denkfout** zat, want je hebt niets over je eigen redenering verteld.
+- Je leest «vervangingsweerstand daalt» en denkt dat je het snapt, maar je kunt het waarschijnlijk niet opnieuw uitleggen.
+- Je hebt geen idee of je dit op het examen in een **andere** schakeling herkent.
+- Je hebt de uitleg niet tegen je cursus gecontroleerd.
 
-Een afspraak werkt pas als je achteraf kunt controleren of de agent ze volgde. Schrijf één regel per afspraak, in de gebiedende wijs, met een concreet doel.
+### Route 2 · het leergesprek
 
-| Vaag | Testbaar |
-| --- | --- |
-| Wees voorzichtig met bestanden. | Wijzig alleen bestanden die de opdracht noemt. |
-| Hou het kort. | Geef hoogstens drie alinea's per sectie. |
-| Gebruik geen verzonnen data. | Schrijf `niet vermeld` als de bron datum, uur of plaats niet geeft. |
-| Denk aan de bron. | Zet onder elk resultaat de link `[Lesnotities](lesnotities.md)`. |
+**Prompt 1 · rol en vertrekpunt**
 
-Open `AGENTS.md` en lees de drie secties: **Afspraken voor elke opdracht**, **Werkbesluiten** en **Prompts**. Voeg één eigen afspraak toe die bij jouw werk past, bijvoorbeeld over de taal van het antwoord of over de maximale lengte van een samenvatting. Houd de regel even concreet als de voorbeelden.
+```text
+Je bent mijn privéleraar elektronica voor een eerstejaars. Ik leer voor een
+examen. Geef me nog geen uitleg en geen oplossing.
 
-**Controlepunt.** Je kunt elke regel in `AGENTS.md` toetsen aan een resultaat. Je kunt ook aanwijzen welke regel een agent zou moeten overtreden om een fout te maken die jij in Ch6 zag.
-
-## 5. Leg een werkbesluit vast in het journal
-
-Het journal is een **append-only** log: je voegt onderaan toe en wijzigt nooit een oudere regel. Zo blijft zichtbaar wat je wanneer besliste, ook als je later van gedacht verandert. Een correctie komt er als nieuwe notitie bij.
-
-Open `journal/2026-12.md`. Het voorbeeld bevat al het besluit over het bord. Voeg een tweede besluit toe over deze oefening, bijvoorbeeld waarom de repo buiten de vault staat. Gebruik per besluit een kop met datum en project en daarna **Probleem**, **Oplossing** en **Reden**.
-
-**Windows PowerShell**
-
-```powershell
-Add-Content -LiteralPath '.\journal\2026-12.md' -Encoding UTF8 -Value @(
-    ''
-    '## 2026-12-02 · Ch7 · Repo buiten de vault'
-    ''
-    '- **Probleem.** De afspraken golden alleen in de oefenvault.'
-    '- **Oplossing.** Ik bewaar de gedeelde afspraken in een aparte repo buiten de vault.'
-    '- **Reden.** Dezelfde regels gelden dan ook in een volgend project, zonder de vault te vervuilen.'
-)
-Get-Content -LiteralPath '.\journal\2026-12.md' -Encoding UTF8
+Stel me eerst drie korte vragen om te peilen wat ik al weet over
+spanningsdelers en over wat er gebeurt als je een belasting aansluit.
+Wacht daarna op mijn antwoorden.
 ```
 
-**macOS en Linux**
+*De agent stelt vragen zoals: «Wat is de formule voor de uitgangsspanning van een onbelaste deler?», «Wat betekent het dat de lamp parallel aan R2 staat?» en «Wat gebeurt er met de totale weerstand als je twee weerstanden parallel zet?»*
 
-```bash
-cat >> journal/2026-12.md <<'EINDE'
+Je antwoordt zelf, ook als je twijfelt. Twijfel is hier nuttig: dat is precies wat de agent moet zien.
 
-## 2026-12-02 · Ch7 · Repo buiten de vault
+**Prompt 2 · laat je denkfout zoeken**
 
-- **Probleem.** De afspraken golden alleen in de oefenvault.
-- **Oplossing.** Ik bewaar de gedeelde afspraken in een aparte repo buiten de vault.
-- **Reden.** Dezelfde regels gelden dan ook in een volgend project, zonder de vault te vervuilen.
-EINDE
-cat journal/2026-12.md
+```text
+Dit zijn mijn antwoorden: [plak je eigen antwoorden].
+Waar zit mijn denkfout of mijn ontbrekende stap? Stel één gerichte tegenvraag
+die me zelf laat inzien wat er met de weerstand gebeurt als de lamp
+parallel aan R2 komt. Geef nog steeds geen volledige uitleg.
 ```
 
-`>>` voegt tekst achteraan toe; één `>` zou het bestand vervangen. `Add-Content` doet hetzelfde als `>>`. Lees het bestand daarna terug en controleer dat de eerste notitie nog volledig aanwezig is.
+*De agent wijst bijvoorbeeld aan dat je de lamp als een extra weerstand naast R2 vergat, en vraagt: «Als de lamp een weerstand heeft, wordt de totale weerstand tussen de uitgangsklemmen groter of kleiner dan R2 alleen?»*
 
-**Controlepunt.** Het bestand bevat twee notities in chronologische volgorde. De eerste staat ongewijzigd bovenaan. Je kunt uitleggen waarom een correctie een nieuwe notitie wordt en geen bewerkte regel.
+**Prompt 3 · jij redeneert, de agent controleert**
 
-## 6. Maak één prompt herbruikbaar
+```text
+Ik denk nu: de lamp staat parallel aan R2, dus de vervangingsweerstand van dat
+deel wordt kleiner dan R2. Daardoor krijgt dat deel een kleiner aandeel van de
+totale spanning. Klopt deze tussenstap? Geef alleen een hint als ik fout zit.
+```
 
-Een prompt die je vaker nodig hebt, hoort niet in je chatgeschiedenis. Bewaar hem als bestand met vaste secties, zodat je alleen de bron nog moet aanvullen.
+*De agent bevestigt of corrigeert alleen die ene stap. Jij gaat zelf verder.*
 
-Open `prompts/samenvatten.md` en lees de opbouw: **Doel**, **Context**, **Formaat**, **Acceptatiecriteria** en een kopieerbare opdracht. Die volgorde komt uit Ch1 en Ch6. De kopieerbare opdracht is het deel dat je in een sessie plakt.
+**Prompt 4 · vraag naar het waarom en de grens**
 
-Pas één criterium aan naar jouw smaak, bijvoorbeeld het maximum aantal taken of de taal van het antwoord. Houd de rest van de opdracht intact, zodat je hem later opnieuw kunt gebruiken.
+```text
+Waarom daalt de spanning juist, en niet gewoon de stroom? En wat als de lamp
+een veel grotere weerstand had dan R2 — zou de daling dan groot of klein zijn?
+```
 
-**Controlepunt.** Je kunt de prompt openen, de bron invullen en plakken zonder de opdracht zelf te herschrijven. Elk criterium is achteraf aan het resultaat te toetsen.
+*De agent legt de spanningsverhouding uit en laat je zien dat een «lichte» belasting (grote weerstand) de deler bijna niet verstoort. Dit is de «wat als»-vraag waarmee je de regel leert toepassen.*
 
-## 7. Plaats een AGENTS.md in de vault
+**Prompt 5 · leg terug uit en laat je toetsen**
 
-De gedeelde repo geldt voor je werk in het algemeen. De vault heeft daarnaast eigen afspraken, zoals het pad naar het bord. Die horen in een `AGENTS.md` in de hoofdmap van `miniVaultOefening`, want daar start de agent.
+```text
+Ik leg het nu in eigen woorden uit: [jouw uitleg].
+Beoordeel mijn uitleg: wat is juist, wat ontbreekt, en welke zin zou een
+examinator te vaag vinden? Stel daarna één examenvraag over een andere
+belasting, zonder het antwoord te geven.
+```
 
-Maak het bestand in de hoofdmap van de vault en neem twee secties op:
+*De agent beoordeelt je uitleg en geeft je een nieuwe oefening. Jij lost die eerst zelf op.*
 
-1. **Gedeelde afspraken.** Kopieer de relevante regels uit `mijnAgentsRepo/AGENTS.md`. Codex ontdekt de instructies in die aparte repo niet automatisch wanneer je de vault opent.
-2. **Lokale afspraken.** Voeg toe wat alleen voor deze vault geldt, met het juiste pad.
+### Verificatie en controlepunt
 
-Gebruik de template [`vaultAgents.md`](startbestanden/vaultAgents.md). De belangrijkste lokale regel:
+Een agent kan ook in de elektronica zelfzeker fout zitten. Controleer de kern altijd tegen je cursus of handboek: de formule van de deler, de regel voor parallelle weerstanden en de conclusie over de spanningsverhouding. Klopt de uitleg van de agent niet met je bron, dan geldt je bron. Noteer het verschil.
+
+**Controlepunt.** Je kunt zonder de AI in drie zinnen uitleggen waarom de spanning daalt, en je kunt één situatie noemen waarin de daling klein blijft. Je hebt minstens één bewering van de agent tegen je cursus gecontroleerd.
+
+## 2 · Theorievraag ICT/netwerken
+
+### De opgave
+
+> Een schoolnetwerk heeft twee switches die aan elkaar hangen. Op switch 1 staan pc1, pc2 en pc4. Op switch 2 staan pc3 en pc5. pc1 stuurt een ARP-broadcast. Verklaar waarom pc5 die broadcast ontvangt, en waarom je een router nodig hebt om het broadcast-domein te splitsen.
+
+```text
+   pc1 ─┐
+   pc2 ─┼── switch 1 ────── switch 2 ─┬── pc3
+   pc4 ─┘                              └── pc5
+```
+
+Dit is opnieuw een **theorievraag**, maar nu over een netwerk. Veel studenten denken dat een switch broadcasts tegenhoudt. De vraag test precies dat misverstand.
+
+### Route 1 · de slechte vraag
+
+```text
+Leg het verschil uit tussen een switch en een router.
+```
+
+Je krijgt een algemeen antwoord over OSI-lagen: «Een switch werkt op laag 2 met MAC-adressen, een router op laag 3 met IP-adressen.» Dat is juist, maar het zegt niets over de broadcast in **jouw** tekening. Je leert niet waarom pc5 het bericht ziet, en je ontdekt je eigen misvatting niet.
+
+### Route 2 · het leergesprek
+
+**Prompt 1 · rol en vertrekpunt**
+
+```text
+Je bent mijn privéleraar netwerken voor een eerstejaars. Ik leer over
+broadcast- en collision-domeinen. Geef nog geen uitleg.
+
+Stel me eerst drie vragen: wat een switch met een broadcast doet, wat een
+router met een broadcast doet, en wat er gebeurt als twee switches aan
+elkaar hangen. Wacht op mijn antwoorden.
+```
+
+*De agent vraagt bijvoorbeeld: «Naar welke poorten stuurt een switch een broadcast?», «Wat doet een router standaard met een broadcast?» en «Wat is het broadcast-domein van switch 1 als switch 2 eraan hangt?»*
+
+**Prompt 2 · laat je denkfout zoeken**
+
+```text
+Mijn antwoorden: [plak je antwoorden].
+Waar zit mijn denkfout? Stel één tegenvraag over wat er gebeurt als ik twee
+switches zonder router verbind. Geef nog geen volledige uitleg.
+```
+
+*De agent merkt bijvoorbeeld op dat je dacht dat switch 2 de broadcast tegenhoudt, en vraagt: «Als switch 2 geen router is, weet hij dan welke pc's achter hem zitten voordat hij een broadcast verstuurt?»*
+
+**Prompt 3 · jij redeneert, de agent controleert**
+
+```text
+Ik denk nu: een switch stuurt een broadcast naar alle poorten behalve de
+inkomende, dus ook naar de uplink naar switch 2. Switch 2 doet hetzelfde naar
+pc3 en pc5. Klopt deze tussenstap? Geef alleen een hint als ik fout zit.
+```
+
+*De agent bevestigt of corrigeert alleen die stap.*
+
+**Prompt 4 · vraag naar het waarom en de grens**
+
+```text
+Waarom splitst een router het broadcast-domein wel en een switch niet?
+En wat als ik de twee switches met een VLAN verbind in plaats van met een
+router?
+```
+
+*De agent legt uit dat een router op laag 3 een broadcast standaard niet doorstuurt, en dat een VLAN een logische scheiding maakt zonder extra router. Dit is de «wat als»-vraag.*
+
+**Prompt 5 · leg terug uit en laat je toetsen**
+
+```text
+Ik leg het uit in eigen woorden: [jouw uitleg].
+Beoordeel mijn uitleg en stel daarna één examenvraag over een netwerk met
+drie switches en één router, zonder het antwoord te geven.
+```
+
+### Verificatie en controlepunt
+
+Controleer tegen je cursus: een switch werkt op laag 2 en **floodt** een broadcast naar alle poorten behalve de inkomende. Een router werkt op laag 3 en stuurt broadcasts standaard niet door. Een VLAN splitst logisch. Noteer het verschil als de agent iets anders beweert.
+
+**Controlepunt.** Je kunt in eigen woorden uitleggen waarom pc5 de broadcast ontvangt, en je kunt twee manieren noemen om het broadcast-domein te splitsen.
+
+## 3 · Kleine oefening elektronica
+
+### De opgave
+
+> Bereken de totale stroom en de stroom door R3 in de schakeling hieronder. De bron levert 12 V.
+
+```text
+          R1 = 220 Ω
+   ┌──────/\/\/──────┬────────────┐
+   │                 │            │
+   │               R2 = 470 Ω   R3 = 1 kΩ
+   │                 │            │
+   │                 └─────┬──────┘
+   │                       │
+  (+)                      │
+ 12 V                      │
+  (−)                      │
+   └───────────────────────┘
+```
+
+Dit is een **kleine oefening**: R1 staat in serie met de parallelschakeling van R2 en R3. Je moet zelf de stappen zetten: vervangingsweerstand, totale stroom, spanning over de parallelgroep, stroom per tak.
+
+### Route 1 · de slechte vraag
+
+```text
+Los op: bereken de stroom door R3.
+```
+
+Je krijgt meteen de volledige uitwerking: `R2 || R3`, dan `R_tot`, dan `I_tot`, dan de stroomdeler. Je kopieert het resultaat en leert niet waar de fout zit als je zelf rekent. Op het examen moet je die stappen alleen zetten.
+
+### Route 2 · het leergesprek
+
+**Prompt 1 · rol en vertrekpunt**
+
+```text
+Je bent mijn privéleraar elektronica. Geef me geen oplossing.
+Vraag me eerst welke wet of welke stap ik als eerste moet gebruiken om de
+stroom door R3 te vinden, en waarom. Wacht op mijn antwoord.
+```
+
+*De agent vraagt: «Welke weerstanden staan in serie en welke parallel?» en «Wat moet je eerst vervangen voordat je de totale stroom kent?»*
+
+**Prompt 2 · jij zet de eerste stap**
+
+```text
+Ik denk: eerst R2 en R3 parallel vervangen, dan die vervangingsweerstand
+optellen bij R1. Klopt de volgorde? Geef alleen een hint als ik fout zit.
+```
+
+*De agent bevestigt de volgorde of wijst op een fout.*
+
+**Prompt 3 · jij rekent, de agent controleert**
+
+```text
+Mijn berekening: R2 || R3 = (470 · 1000) / (470 + 1000) = 319,7 Ω.
+R_tot = 220 + 319,7 = 539,7 Ω. I_tot = 12 / 539,7 = 22,2 mA.
+Controleer alleen mijn tussenstappen.
+```
+
+*De agent controleert de tussenstappen en laat jou de rest doen: de spanning over de parallelgroep en de stroomdeler.*
+
+**Prompt 4 · vraag naar het waarom en de grens**
+
+```text
+Waarom is de stroom door R3 kleiner dan door R2? En wat als R3 veel groter
+wordt — wat gebeurt er dan met de stroom door R2?
+```
+
+*De agent laat je de stroomdeler uitleggen: de grootste weerstand krijgt de kleinste stroom. Bij een veel grotere R3 gaat bijna alle stroom door R2.*
+
+**Prompt 5 · leg terug uit en laat je toetsen**
+
+```text
+Ik leg mijn volledige oplossing stap voor stap uit: [jouw uitwerking].
+Beoordeel mijn redenering en stel één variant met andere weerstanden,
+zonder het antwoord te geven.
+```
+
+### Verificatie en controlepunt
+
+Controleer je rekenwerk tegen de formules uit je cursus: `R_parallel = (R2·R3)/(R2+R3)`, `I = U/R` en de stroomdeler. Een rekenfout van de agent zie je alleen als je zelf de tussenstappen kent.
+
+**Controlepunt.** Je kunt de vier stappen (vervangingsweerstand, totale stroom, spanning over de groep, stroomdeler) zelf uitleggen en je hebt je eigen tussenstappen gecontroleerd.
+
+## 4 · Kleine oefening ICT/netwerken
+
+### De opgave
+
+> Je krijgt het netwerk 192.168.10.0/24. Je moet vier subnetten maken voor vier afdelingen met elk maximaal 50 hosts. Bepaal het subnetmasker, de netwerkadressen, de bruikbare hostrange en het broadcastadres van elk subnet.
+
+Dit is een **kleine oefening** met een vaste procedure. De valkuil is dat je de tabel van de agent overneemt zonder de stappen te begrijpen. Op het examen krijg je een ander masker.
+
+### Route 1 · de slechte vraag
+
+```text
+Bereken de subnetten voor 192.168.10.0/24 met vier afdelingen van 50 hosts.
+```
+
+Je krijgt een kant-en-klare tabel. Je leert niet waarom je 6 bits kiest, waarom er twee adressen per subnet wegvallen, of hoe je dit met een ander masker aanpakt.
+
+### Route 2 · het leergesprek
+
+**Prompt 1 · rol en vertrekpunt**
+
+```text
+Je bent mijn privéleraar netwerken. Geef me geen tabel of oplossing.
+Vraag me eerst hoeveel hostbits ik nodig heb voor 50 hosts en waarom.
+Wacht op mijn antwoord.
+```
+
+*De agent vraagt: «Hoeveel hosts moet een subnet aankunnen?» en «Welke macht van 2 past daarbij, en waarom trek je er twee af?»*
+
+**Prompt 2 · jij onderbouwt de keuze**
+
+```text
+Ik denk 6 hostbits, want 2^6 = 64 en 64 − 2 = 62 bruikbare hosts.
+Klopt dat? Geef alleen een hint als ik fout zit.
+```
+
+*De agent bevestigt of corrigeert. Daarna leid je zelf het masker af: /26 = 255.255.255.192.*
+
+**Prompt 3 · jij rekent, de agent controleert**
+
+```text
+Ik reken nu zelf de vier netwerkadressen uit: .0, .64, .128, .192.
+Mijn eerste hostrange is .1 tot .62 en mijn broadcast is .63.
+Controleer alleen mijn tussenstappen.
+```
+
+*De agent controleert de stappen en laat jou de resterende subnetten afwerken.*
+
+**Prompt 4 · vraag naar het waarom en de grens**
+
+```text
+Waarom blijven er twee adressen per subnet onbruikbaar? En wat als ik 60
+hosts per afdeling nodig had — verandert mijn masker dan?
+```
+
+*De agent laat je uitleggen dat het netwerkadres en het broadcastadres niet aan een host gegeven worden, en dat 60 hosts nog steeds in /26 past (62 bruikbaar).*
+
+**Prompt 5 · leg terug uit en laat je toetsen**
+
+```text
+Ik leg mijn IP-plan uit: [jouw tabel en redenering].
+Beoordeel mijn plan en geef één examenvraag met een ander masker,
+zonder het antwoord te geven.
+```
+
+### Verificatie en controlepunt
+
+Controleer tegen je cursus: /26 geeft 64 adressen per subnet, 62 bruikbaar. De vier subnetten zijn .0, .64, .128 en .192, met broadcast .63, .127, .191 en .255. Reken één subnet volledig na.
+
+**Controlepunt.** Je kunt uitleggen waarom je 6 hostbits koos, en je kunt met een ander masker opnieuw beginnen zonder de tabel te kopiëren.
+
+## 5 · Grote taak elektronica
+
+### De opgave
+
+> Ontwerp een eenvoudige 5 V-voeding die maximaal 500 mA levert, gevoed uit 230 V AC. Kies de transformator, de bruggelijkrichter, de afvlakcondensator en de regelaar. Onderbouw elke keuze met een berekening.
+
+```text
+┌───────────┐   ┌──────────────┐   ┌───────────────┐   ┌──────────────┐   ┌───────────┐
+│ 230 V AC  │──▶│ transformator│──▶│ bruggelijk-   │──▶│ afvlak-      │──▶│ 7805      │──▶ 5 V DC
+│           │   │ 230/9 V~     │   │ richter       │   │ condensator  │   │ regelaar  │
+└───────────┘   └──────────────┘   └───────────────┘   └──────────────┘   └───────────┘
+```
+
+De uitgangstrap met de regelaar ziet er zo uit:
+
+```text
+  V_in ──┬────────┐
+         │      ┌─┴─┐
+        === C1  │IN │
+         │      │   ├──┬──── 5 V
+        GND     │GND│  │
+                └─┬─┘ === C2
+                  │    │
+                 GND   GND
+```
+
+Dit is een **grote taak**: je moet eisen vertalen naar deelstappen, keuzes onderbouwen en het geheel controleren. De agent mag je niet het hele ontwerp geven. Jij maakt het plan en de berekeningen; hij controleert per stap.
+
+### Route 1 · de slechte vraag
+
+```text
+Maak dit ontwerp.
+```
+
+Je krijgt een volledig schema met waarden. Je kunt het overtekenen, maar je weet niet waarom de transformator 9 V is, waarom de condensator die waarde heeft, of waarom de 7805 minstens 2 V meer nodig heeft aan de ingang. Bij een vraag op het examen of in het lab sta je vast.
+
+### Route 2 · het leergesprek
+
+**Prompt 1 · rol en vertrekpunt**
+
+```text
+Je bent mijn privéleraar elektronica. Ik moet een 5 V-voeding ontwerpen voor
+maximaal 500 mA uit 230 V AC. Geef nog geen ontwerp.
+
+Stel me eerst vragen over de eisen en over de deelstappen die ik nodig heb.
+Wacht op mijn antwoorden.
+```
+
+*De agent vraagt: «Welke uitgangsspanning en stroom heb je nodig?», «Welke blokken heb je minimaal?» en «Welke marge moet je regelaar hebben?»*
+
+**Prompt 2 · jij maakt het plan**
+
+```text
+Mijn plan: transformator 230/9 V, bruggelijkrichter, afvlakcondensator,
+7805. Waar zit een risico of een ontbrekende stap? Stel één vraag, geen
+volledig ontwerp.
+```
+
+*De agent wijst bijvoorbeeld op de spanningsval over de diodes en de dropout van de 7805, en vraagt of je die hebt meegerekend.*
+
+**Prompt 3 · jij rekent, de agent controleert**
+
+```text
+Mijn berekening: 9 V RMS geeft ongeveer 12,7 V piek. Na twee diodes
+ongeveer 11,3 V. De 7805 heeft minstens 7 V nodig. Klopt mijn tussenstap?
+Controleer alleen wat ik schrijf.
+```
+
+*De agent controleert de tussenstappen en laat jou de condensator en de dissipatie berekenen.*
+
+**Prompt 4 · vraag naar het waarom en de grens**
+
+```text
+Waarom heeft de 7805 minstens 2 V meer nodig aan de ingang? En wat als de
+stroom 1 A wordt — welke onderdelen moet ik dan opnieuw bekijken?
+```
+
+*De agent laat je de dropout en de dissipatie uitleggen, en wijst op de warmte en de transformator bij 1 A.*
+
+**Prompt 5 · leg terug uit en laat je toetsen**
+
+```text
+Ik verdedig mijn ontwerp: [jouw blokken, waarden en berekeningen].
+Beoordeel mijn onderbouwing en stel één ontwerpvraag, zonder het antwoord
+te geven.
+```
+
+### Verificatie en controlepunt
+
+Controleer tegen je cursus: de 7805 heeft ongeveer 2 V dropout, dus de ingang moet minstens 7 V zijn. Een 9 V-transformator geeft na gelijkrichting en afvlakking genoeg marge bij 500 mA. Controleer ook de dissipatie: `P = (V_in − 5 V) · I`. Bij 1 A wordt die warmte een echt ontwerpprobleem.
+
+**Controlepunt.** Je kunt elke gekozen waarde aan een berekening of eis koppelen, en je kunt één risico noemen dat je zelf hebt gecontroleerd.
+
+## 6 · Grote taak ICT/netwerken
+
+### De opgave
+
+> Ontwerp het netwerk voor een kleine school met drie lokalen (elk 20 pc's), een serverlokaal en wifi. Je krijgt 192.168.20.0/24 en één internetrouter. Teken de topologie, maak een IP-plan en onderbouw je keuzes.
+
+```text
+                     ┌──────────────┐
+                     │   Internet   │
+                     └──────┬───────┘
+                            │
+                     ┌──────┴───────┐
+                     │    Router    │
+                     └──────┬───────┘
+                            │
+                     ┌──────┴───────┐
+                     │ Core switch  │
+                     └─┬──┬──┬──┬──┘
+        ┌──────────────┘  │  │  └───────────────┐
+  ┌─────┴─────┐  ┌────────┴──┐  ┌──────┴─────┐  ┌──────┴───────┐
+  │ Lokaal 1  │  │ Lokaal 2  │  │ Lokaal 3   │  │ Serverlokaal │
+  │ switch    │  │ switch    │  │ switch     │  │ switch       │
+  └─────┬─────┘  └─────┬─────┘  └─────┬──────┘  └──────┬───────┘
+    20 pc's        20 pc's        20 pc's         servers + AP
+```
+
+Dit is een **grote taak**: je moet eisen verzamelen, een topologie kiezen, een IP-plan maken en je keuzes verdedigen. De agent stelt vragen en reviewt per onderdeel; jij ontwerpt.
+
+### Route 1 · de slechte vraag
+
+```text
+Ontwerp een netwerk voor een school met drie lokalen en een serverlokaal.
+```
+
+Je krijgt een compleet ontwerp met VLAN's en adressen. Je kunt het overnemen, maar je weet niet waarom je die VLAN's koos, waarom je /27 gebruikt, of wat er gebeurt als er een lokaal bij komt. Op het examen of in een lab moet je die keuzes zelf kunnen verdedigen.
+
+### Route 2 · het leergesprek
+
+**Prompt 1 · rol en vertrekpunt**
+
+```text
+Je bent mijn privéleraar netwerken. Ik ontwerp een schoolnetwerk met drie
+lokalen van 20 pc's, een serverlokaal en wifi, op 192.168.20.0/24 met één
+router. Geef nog geen ontwerp.
+
+Stel me eerst vragen over de eisen: hoeveel hosts per lokaal, welke diensten
+de servers leveren en of de lokalen elkaar mogen bereiken.
+```
+
+*De agent vraagt naar het aantal hosts, de servers, de wifi en of de afdelingen gescheiden moeten blijven.*
+
+**Prompt 2 · jij maakt het plan**
+
+```text
+Mijn plan: een core switch, drie access switches, een switch in het
+serverlokaal en een accesspoint. Per lokaal een eigen VLAN.
+Waar zit een risico of een ontbrekende stap? Stel één vraag, geen ontwerp.
+```
+
+*De agent wijst bijvoorbeeld op de uplink-capaciteit, de plaats van de router of het beheer-VLAN, en vraagt hoe je dat aanpakt.*
+
+**Prompt 3 · jij maakt het IP-plan, de agent controleert**
+
+```text
+Ik maak nu zelf het IP-plan. Lokaal 1: 192.168.20.0/27, lokaal 2:
+192.168.20.32/27, lokaal 3: 192.168.20.64/27, servers: 192.168.20.96/28.
+Controleer alleen mijn tussenstappen.
+```
+
+*De agent controleert of elk subnet genoeg hosts heeft (20 pc's passen in /27 met 30 bruikbare adressen) en of de ranges niet overlappen.*
+
+**Prompt 4 · vraag naar het waarom en de grens**
+
+```text
+Waarom een VLAN per lokaal in plaats van één groot netwerk? En wat als de
+school een vierde lokaal krijgt — past dat nog in mijn plan?
+```
+
+*De agent laat je de voordelen uitleggen (broadcast-domeinen, beheer, veiligheid) en laat je zien hoeveel ruimte er nog is in 192.168.20.0/24.*
+
+**Prompt 5 · leg terug uit en laat je toetsen**
+
+```text
+Ik verdedig mijn ontwerp: [jouw topologie, IP-plan en keuzes].
+Beoordeel mijn onderbouwing en stel één ontwerpvraag, zonder het antwoord
+te geven.
+```
+
+### Verificatie en controlepunt
+
+Controleer tegen je cursus: een /27 geeft 32 adressen en 30 bruikbare hosts, genoeg voor 20 pc's. Een /28 geeft 14 bruikbare adressen voor de servers. Controleer dat de subnetten niet overlappen en dat elk VLAN een eigen broadcast-domein is. Reken één subnet volledig na.
+
+**Controlepunt.** Je kunt elke VLAN- en subnetkeuze aan een eis koppelen, en je kunt uitleggen wat er verandert als de school groeit.
+
+## Herbruikbare prompt
+
+Bewaar deze opdracht als startpunt. Vervang de delen tussen vierkante haken.
+
+```text
+Je bent mijn privéleraar [vak] voor een eerstejaars. Ik leer voor een examen.
+Mijn doel is dat ik het op het einde zelf kan uitleggen en toepassen, niet dat
+ik een antwoord kopieer.
+
+Regels:
+- Geef nog geen volledige oplossing of uitwerking.
+- Stel me eerst vragen om te peilen wat ik al weet.
+- Geef hints en tegenvragen in plaats van het antwoord.
+- Wijs mijn denkfout aan en leg uit waarom die stap fout is.
+- Laat mij zelf rekenen of redeneren en controleer alleen mijn tussenstappen.
+- Sluit af met één examenvraag of variant, zonder het antwoord te geven.
+
+Mijn opgave: [plak hier de opgave of je vraag].
+Mijn eigen eerste idee: [wat je zelf al denkt].
+```
+
+**Controlepunt.** Je kunt deze prompt invullen zonder de agent als antwoordenmachine te gebruiken, en je weet welke twee doorvragen («waarom?» en «wat als…?») je daarna zeker stelt.
+
+## Afronden
+
+Noteer in je procesbewijs kort:
 
 ```markdown
-- Het Kanban-bord staat in `bord.md` in de hoofdmap van deze vault.
-  Gebruik altijd dat bestand en maak geen tweede bord of takenlijst aan.
+# Procesbewijs · AI als privéleraar
+
+- Vak en type opgave:
+- Mijn eigen eerste idee vóór de uitleg:
+- De denkfout die de agent mij liet vinden:
+- Eén bewering die ik tegen mijn cursus controleerde:
+- Mijn uitleg in eigen woorden, en de examenvraag die ik kreeg:
 ```
 
-Leg eerst de drie persoonlijke bestanden vast in de terminal van `mijnAgentsRepo`. Controleer met `git rev-parse --show-toplevel` dat die terminal bij je persoonlijke repo hoort.
+**Eindcontrole.** Je kunt één voorbeeld tonen waarin je eerst zelf dacht, daarna een hint kreeg, je fout vond en het op het einde zelf uitlegde. Je kunt ook één bewering van de agent aan je cursus koppelen. Lukt dat niet, dan heb je vooral een antwoord gekopieerd en nog niet geleerd.
 
-```text
-git config --local user.name 'Noor Voorbeeld'
-git config --local user.email 'noor@example.invalid'
-git add -- AGENTS.md journal/2026-12.md prompts/samenvatten.md
-git diff --cached --name-only
-git commit -m "Ch7: persoonlijke werkafspraken"
-git status --short
-```
-
-Wissel terug naar het editorvenster met `miniVaultOefening` en open daar een nieuwe geïntegreerde terminal. Controleer met het eerste commando hieronder dat de Git-hoofdmap de oefenvault is. Controleer de plaats van het lokale instructiebestand en leg een checkpoint vast.
-
-**Windows PowerShell**
-
-```powershell
-git rev-parse --show-toplevel
-Get-ChildItem -Name 'AGENTS.md'
-git add 'AGENTS.md'
-git commit -m "Werkafspraken voor de oefenvault"
-git status
-```
-
-**macOS en Linux**
-
-```bash
-git rev-parse --show-toplevel
-ls 'AGENTS.md'
-git add 'AGENTS.md'
-git commit -m "Werkafspraken voor de oefenvault"
-git status
-```
-
-**Controlepunt.** `AGENTS.md` staat in dezelfde map als `lesnotities.md` en `bord.md`. De commit is gemaakt en `git status` is schoon. Je kunt aanwijzen welke regel uit de persoonlijke repo komt en welke alleen hier geldt.
-
-## 8. Test de afspraak in een nieuwe sessie
-
-Start de nieuwe Codex-sessie in het editorvenster dat `miniVaultOefening` als projectmap toont. Codex verzamelt bij de start de instructies opnieuw. Dezelfde oefening kan via de [CLI-route van Ch5](../Ch5/startbestanden/leesMij.md#codex-cli-in-de-geïntegreerde-terminal), vanuit de geïntegreerde terminal van de vault.
-
-Voor deze test begin je van een verse bordtoestand. Open het [startbord uit Ch6](../Ch6/startbestanden/bord.md). Kopieer de Markdown-brontekst en vervang daarmee de inhoud van `bord.md` in je oefenvault. Je Ch6-resultaat blijft beschikbaar in de Git-geschiedenis. Controleer in de geïntegreerde terminal met `git status --short` en `git diff -- bord.md` dat alleen het bord is gewijzigd. Staat er al exact dit startbord, gebruik het bestaande checkpoint. Zet een gewijzigde starttoestand afzonderlijk vast:
-
-```text
-git add -- bord.md
-git diff --cached --name-only
-git commit -m "Ch7: vers bord voor de test"
-git status --short
-```
-
-1. Open een nieuwe lokale Codex-chat in de VS Code-zijbalk of een nieuwe **External Agent**-thread met Codex in Zed. Kies de leesmodus zoals in [Ch5](../Ch5/leerpad.md#3-stel-de-leesgrens-in-vóór-je-de-opdracht-verstuurt).
-2. Vraag eerst om de afspraken te noemen die voor deze map gelden. Zo zie je of het juiste bestand gelezen is.
-3. Vraag daarna een plan voor de kleine opdracht hieronder. Controleer welke kop op het bord de agent noemt en welk bestand hij wil wijzigen.
-
-```text
-Noem eerst de lokale afspraken die in deze map gelden.
-Controleer daarna of de drie taken uit lesnotitiesPresentatie.md in het bord staan.
-Stel voor om uitsluitend ontbrekende taken toe te voegen, zonder dubbels.
-Noem het doelbestand en de kop. Wijzig nog niets.
-```
-
-Kies pas na je controle een modus die binnen de workspace mag schrijven. Geef in een nieuw bericht alleen de afgesproken toevoegingen in `bord.md` vrij. Laat de bron en andere bestanden ongemoeid. Gebruik voor onduidelijke rechten de CLI-route uit Ch5. Werk je zonder agent, voer de broncontrole en de Git-diff zelf uit, en noteer dat je het automatisch inladen van de afspraken nog niet kon testen.
-
-Beoordeel het resultaat met Git en met de bron. Je hoeft de agent niet te vertrouwen; je controleert zijn uitvoer.
-
-| Controle | Verwacht resultaat |
-| --- | --- |
-| Gewijzigde bestanden in `git status` | Alleen `bord.md` |
-| Nieuwe bestanden | Geen tweede bord of takenlijst |
-| Taak 1 · spreeknotitie per dia | Vrijdag 11 december 2026, 17.00 uur |
-| Taak 2 · feedback lezen | Woensdag 9 december 2026, 12.00 uur; staat al in het bord en wordt niet gedupliceerd |
-| Taak 3 · oefenen met timer | `deadline niet vermeld` |
-| Definitieve presentatie | Datum, tijd en plaats blijven open |
-
-**Controlepunt.** De diff wijzigt alleen `bord.md`. De twee nieuwe taken staan in het bord en de bestaande taak staat er één keer. De agent noemde de lokale afspraak over het bord. Maakte hij een tweede bestand aan, dupliceerde hij een taak of verzon hij een presentatiemoment, dan is de afspraak nog niet duidelijk genoeg.
-
-## 9. Herstel of behoud, en leg je beslissing vast
-
-Loopt de test goed, behoud dan de wijziging en bewaar de diff. Loopt hij fout, bekijk eerst alle gewijzigde paden en herstel alleen de ongewenste wijzigingen. De onderstaande herstelstap geldt voor `bord.md`. Controleer andere paden afzonderlijk. Een nieuw, niet-gevolgd oefenbestand dat de agent ten onrechte aanmaakte, kun je na inspectie gericht verwijderen.
-
-**Windows PowerShell**
-
-```powershell
-git status --short
-git diff HEAD
-git restore --source=HEAD --staged --worktree -- 'bord.md'
-git status
-```
-
-**macOS en Linux**
-
-```bash
-git status --short
-git diff HEAD
-git restore --source=HEAD --staged --worktree -- 'bord.md'
-git status
-```
-
-Bekijk welke aanwijzing kan helpen. Pas zo nodig één regel in `AGENTS.md` aan, bijvoorbeeld «Gebruik het bestaande doelbestand uit de opdracht.» Leg die aanpassing afzonderlijk vast zoals in stap 7. Start daarna een nieuwe sessie en herhaal stap 8. Voeg je beslissing onderaan het persoonlijke journal toe.
-
-**Controlepunt.** Je hebt een beslissing genomen op basis van de diff en de bron, niet op basis van de uitleg van de agent. Het journal bevat die beslissing. Kun je na een geslaagde herhaling aanwijzen welke regel het gedrag veranderde?
-
-## 10. Uitbreiding · curated memory en symlinks
-
-Deze twee onderdelen zijn optioneel. Ze helpen je werkwijze te delen, maar ze hebben eigen gedrag dat je eerst moet testen.
-
-**Curated memory.** Een klein bestand met bevestigde voorkeuren, bijvoorbeeld `memory/voorkeuren.md`. Je vult het alleen aan wanneer je daar zelf om vraagt. Het verschilt van de andere bestanden:
-
-| Bestand | Doel | Wijzigen |
-| --- | --- | --- |
-| `AGENTS.md` | Regels die elke opdracht volgt | Bewust, per regel |
-| `journal/` | Wat je deed en besliste | Alleen onderaan toevoegen |
-| `memory/` | Bevestigde voorkeuren en kennis | Alleen op je eigen verzoek |
-
-**Symlink.** Een symlink is een verwijzing naar een bestand op een andere plaats. Je kunt zo één gedeelde `AGENTS.md` in meerdere repo's gebruiken. Maak voor de oefening een tijdelijke map `anderProject` naast `mijnAgentsRepo` en open die als aparte projectmap. Open daar een nieuwe geïntegreerde terminal en controleer de werkmap voordat je de verwijzing maakt.
-
-**Windows PowerShell · vereist Developer Mode of beheerdersrechten**
-
-```powershell
-Get-Location
-New-Item -ItemType SymbolicLink -Path '.\AGENTS.md' -Target (Resolve-Path '..\mijnAgentsRepo\AGENTS.md').Path
-Get-Content -LiteralPath '.\AGENTS.md'
-```
-
-**macOS en Linux**
-
-```bash
-pwd
-ln -s ../mijnAgentsRepo/AGENTS.md ./AGENTS.md
-cat './AGENTS.md'
-```
-
-Test daarna wat je harnas ermee doet. Een sandbox kan het doel buiten de werkmap blokkeren, en Git bewaart de verwijzing, niet de inhoud. Vraag de agent één regel uit `AGENTS.md` te citeren. Lukt dat niet, gebruik dan een gewone kopie; die werkt altijd.
-
-**Controlepunt.** Je kunt uitleggen waarom een kopie veiliger is tijdens een test en wanneer een symlink toch handig is. Je hebt gecontroleerd of je harnas de verwijzing volgt.
-
-## 11. Rond af en toon je resultaat
-
-Open beide repo's en toon vier dingen:
-
-1. Eén gedeelde afspraak uit `mijnAgentsRepo/AGENTS.md`.
-2. Eén lokale afspraak uit `miniVaultOefening/AGENTS.md`, met het pad naar `bord.md`.
-3. Eén werkbesluit uit `journal/2026-12.md`.
-4. De diff van de nieuwe sessie, met alleen `bord.md` als gewijzigd bestand.
-
-**Eindcontrole.** Je kunt aantonen dat de agent in een nieuwe sessie de afspraak volgde en dat je het resultaat zelf tegen de bron controleerde. Bewaar beide repo's. In week 12 activeer je dezelfde afspraken in de integratieproef en verdedig je je controle. Zie de [weekplanning en de integratieproef](../cursusvoorstel.md#5-weekplanning).
-
-## Als een opdracht anders loopt
-
-| Situatie | Wat controleer je? |
-| --- | --- |
-| De agent noemt de lokale afspraken niet. | Controleer of je in de hoofdmap van `miniVaultOefening` startte en of `AGENTS.md` daar direct staat. Start een nieuwe sessie na de wijziging. |
-| De agent maakt een tweede bord aan. | Maak de regel over `bord.md` concreter en noem de bestandsnaam voluit. Herstel het checkpoint en herhaal de test. |
-| De agent vult een presentatiedatum in. | Voeg de regel over `niet vermeld` toe aan de lokale afspraken. Controleer daarna de bron en de diff opnieuw. |
-| `git status` toont wijzigingen vóór de test. | Herstel of commit eerst. Anders kun je niet zien wat de agent wijzigde. |
-| De repo staat per ongeluk in de vault. | Verplaats de map naar buiten en controleer met `pwd` of `Get-Location` dat het pad klopt. |
-| Een symlink werkt niet. | Gebruik een gewone kopie van `AGENTS.md`. Controleer of je harnas of sandbox het doel buiten de werkmap toelaat. |
-| Je harnas leest `AGENTS.md` niet. | Controleer de bestandsnaam en de volgorde in de documentatie van je harnas. Claude Code gebruikt bijvoorbeeld `CLAUDE.md`. |
+In [Ch8](../Ch8/leerpad.md) leg je je terugkerende studieprompts vast in een persoonlijke repo, zodat je ze niet elke keer opnieuw hoeft te typen.
 
 ## Tijdens de live les
 
-Volg dezelfde stappen en wacht na elk controlepunt tot iedereen verder kan. De [Marp-slides](cursus/slides.md) ondersteunen de demo.
+De docent doorloopt route 1 en route 2 van de theorievraag elektronica en van de kleine oefening elektronica. Studenten kiezen daarna één opgave uit hun eigen vak, schrijven de vijf prompts uit en testen die in een toegelaten chatdienst of met de oefenuitvoer.
 
 | Verstreken tijd | Stappen |
 | --- | --- |
-| 0–30 min | 1–2 · Vertrekpunt en instructiebronnen |
-| 30–80 min | 3–4 · Repo aanmaken en afspraken schrijven |
-| 80–110 min | 5–6 · Journal en herbruikbare prompt |
-| 110–125 min | Pauze |
-| 125–165 min | 7 · `AGENTS.md` in de vault en checkpoint |
-| 165–210 min | 8–9 · Nieuwe sessie, beoordeling en herstel |
-| 210–240 min | 10–11 · Uitbreidingen en eindcontrole |
-
-In week 12 pas je dezelfde werkwijze toe op nieuw lesmateriaal: je activeert de afspraken, laat de agent werken en verdedigt je controle. Zie de [integratieproef en de rubric](../cursusvoorstel.md#integratieproef-in-week-12).
+| 0–30 min | 1 · Waarom «los dit op» niet werkt |
+| 30–60 min | 2 · Het leergesprek in vijf stappen |
+| 60–120 min | 3 · Route 1 en route 2 naast elkaar |
+| 120–135 min | Pauze |
+| 135–180 min | 4 · Zelf een opgave uitwerken met de vijf stappen |
+| 180–210 min | 5 · Uitleg teruggeven en examenvraag beantwoorden |
+| 210–240 min | 6 · Procesbewijs en nabespreking |

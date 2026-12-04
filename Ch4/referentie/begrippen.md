@@ -49,7 +49,7 @@ Instructies komen uit verschillende lagen. De volgorde en het gewicht verschille
 | Systeeminstructie van het harnas | «Je mag alleen lezen.» |
 | Skill | `afspraak-bron-controle` met de aanpak om een afspraak te vinden en de bronzin te citeren |
 | Opdracht van de gebruiker | De vraag om een overzicht van drie taken |
-| Projectinstructie | Een `AGENTS.md` in de vault, vanaf Ch7 |
+| Projectinstructie | Een `AGENTS.md` in de vault, vanaf Ch8 |
 
 Een bestandsinstructie kan dus uit een skill komen, uit een projectinstructie of uit de opdracht zelf. Het toolresultaat met de inhoud van `lesnotities.md` is in deze oefening bronmateriaal voor het antwoord. Wijs bij een resultaat aan welke bron de aanpak bepaalde.
 
