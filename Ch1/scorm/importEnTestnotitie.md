@@ -46,6 +46,8 @@ Open `package/index.html` rechtstreeks in een browser. Zonder LMS-API verschijnt
 
 - **Manifest:** XML is welgevormd; één organisatie, één SCO en acht bestandsverwijzingen. Er is geen XSD-validator beschikbaar in de werkomgeving, dus de XSD-validatie zelf is niet uitgevoerd.
 - **Startpagina en scripts:** `index.html` laadt zonder JavaScript-fouten in een DOM-test (jsdom).
+- **Schema's:** elf inline SVG-diagrammen (route, vault, keuze, twee routes, promptonderdelen, vergelijking, tijdlijn, bronlinks, gegevensstroom, formaten en eindcontrole). Elk diagram heeft een `title` en `desc` voor schermlezers en werkt zonder externe afbeeldingen.
+- **Volledig scherm:** knop in de topbalk om volledig scherm te openen en te sluiten. Het label en `aria-pressed` wisselen mee. In een LMS-venster kan de browser fullscreen blokkeren; de knop meldt dan kort “Geblokkeerd”.
 - **Beide leerroutes:** de chatroute en de offline oefenroute zijn volledig doorlopen tot en met de eindcontrole en de voltooiing.
 - **Controlepunten:** een fout antwoord geeft bruikbare feedback en laat een herkansing toe; een juist antwoord na herkansing wordt aanvaard.
 - **Voltooiing:** `lesson_status` wordt pas `completed` na de eindcontrole. Tussentijds afsluiten en hervatten op de opgeslagen stap werkt, met behoud van afgeronde controlepunten.

@@ -78,6 +78,26 @@ body {
   transition: width .3s ease;
 }
 
+.topbar-actions { display: flex; align-items: center; gap: .5rem; }
+.btn-fs {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+  color: #eaf5f4;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 8px;
+  padding: .45rem .75rem;
+  cursor: pointer;
+}
+.btn-fs:hover { background: rgba(255,255,255,.22); }
+.btn-fs:focus-visible { outline: 3px solid #6fe0cf; outline-offset: 2px; }
+.btn-fs[aria-pressed="true"] { background: #6fe0cf; color: #0d2b33; border-color: #6fe0cf; }
+.fs-icon { font-size: 1rem; line-height: 1; }
+
 .preview-banner {
   background: var(--warn-soft);
   color: var(--warn);
@@ -208,6 +228,23 @@ textarea:focus-visible, select:focus-visible, summary:focus-visible {
 .block.warn { background: var(--warn-soft); border-color: #f0d9b5; }
 .block.warn h3 { color: var(--warn); }
 .block.note { background: #eef3f6; }
+
+/* ---------- Diagrammen ---------- */
+.diagram-figure { margin: 1.2rem 0; }
+.diagram-figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.diagram-figure svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.diagram-figure figcaption {
+  font-size: .88rem;
+  color: var(--muted);
+  margin-top: .4rem;
+}
 
 /* ---------- Tables ---------- */
 table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }

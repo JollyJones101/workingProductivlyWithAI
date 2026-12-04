@@ -113,6 +113,305 @@
     );
   }
 
+  function fig(svg, caption) {
+    return (
+      '<figure class="diagram-figure">' + svg +
+      (caption ? "<figcaption>" + caption + "</figcaption>" : "") +
+      "</figure>"
+    );
+  }
+
+  var SVG_ROADMAP = `
+<svg viewBox="0 0 760 180" role="img" aria-labelledby="rmTitle rmDesc">
+  <title id="rmTitle">Route van het leerpad in vier fasen</title>
+  <desc id="rmDesc">Vier fasen: stap 1 tot 2 start, stap 3 tot 5 prompts, stap 6 tot 7 controle, stap 8 tot 10 afronden.</desc>
+  <defs><marker id="rmArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/></marker></defs>
+  <rect x="10" y="20" width="170" height="130" rx="12" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="95" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">Start</text>
+  <text x="95" y="74" text-anchor="middle" font-size="13" fill="#4a5c66">Stap 1–2</text>
+  <text x="95" y="104" text-anchor="middle" font-size="13" fill="#14232b">Werkmap openen</text>
+  <text x="95" y="124" text-anchor="middle" font-size="13" fill="#14232b">en AI-keuze</text>
+  <rect x="200" y="20" width="170" height="130" rx="12" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="285" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">Prompts</text>
+  <text x="285" y="74" text-anchor="middle" font-size="13" fill="#4a5c66">Stap 3–5</text>
+  <text x="285" y="104" text-anchor="middle" font-size="13" fill="#14232b">Twee opdrachten</text>
+  <text x="285" y="124" text-anchor="middle" font-size="13" fill="#14232b">en vergelijken</text>
+  <rect x="390" y="20" width="170" height="130" rx="12" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="475" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">Controle</text>
+  <text x="475" y="74" text-anchor="middle" font-size="13" fill="#4a5c66">Stap 6–7</text>
+  <text x="475" y="104" text-anchor="middle" font-size="13" fill="#14232b">Bron nakijken</text>
+  <text x="475" y="124" text-anchor="middle" font-size="13" fill="#14232b">en opslaan</text>
+  <rect x="580" y="20" width="170" height="130" rx="12" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="665" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">Afronden</text>
+  <text x="665" y="74" text-anchor="middle" font-size="13" fill="#4a5c66">Stap 8–10</text>
+  <text x="665" y="104" text-anchor="middle" font-size="13" fill="#14232b">Datastroom,</text>
+  <text x="665" y="124" text-anchor="middle" font-size="13" fill="#14232b">formaat, bewijs</text>
+  <line x1="180" y1="85" x2="198" y2="85" stroke="#0f766e" stroke-width="2" marker-end="url(#rmArrow)"/>
+  <line x1="370" y1="85" x2="388" y2="85" stroke="#0f766e" stroke-width="2" marker-end="url(#rmArrow)"/>
+  <line x1="560" y1="85" x2="578" y2="85" stroke="#0f766e" stroke-width="2" marker-end="url(#rmArrow)"/>
+</svg>`;
+
+  var SVG_VAULT = `
+<svg viewBox="0 0 760 260" role="img" aria-labelledby="vtTitle vtDesc">
+  <title id="vtTitle">Structuur van de mini-vault</title>
+  <desc id="vtDesc">De map miniVault bevat de bron lesnotities.md. Vier andere bestanden maak je later zelf.</desc>
+  <rect x="30" y="95" width="90" height="24" rx="8" fill="#e3f4f1" stroke="#0f766e" stroke-width="2"/>
+  <rect x="30" y="110" width="200" height="80" rx="10" fill="#e3f4f1" stroke="#0f766e" stroke-width="2"/>
+  <text x="130" y="150" text-anchor="middle" font-size="15" font-weight="700" fill="#0b5a54">miniVault</text>
+  <text x="130" y="170" text-anchor="middle" font-size="12" fill="#4a5c66">map</text>
+  <line x1="230" y1="150" x2="270" y2="150" stroke="#0f766e" stroke-width="2"/>
+  <line x1="270" y1="36" x2="270" y2="196" stroke="#0f766e" stroke-width="2"/>
+  <line x1="270" y1="36" x2="310" y2="36" stroke="#0f766e" stroke-width="2"/>
+  <line x1="270" y1="76" x2="310" y2="76" stroke="#0f766e" stroke-width="2"/>
+  <line x1="270" y1="116" x2="310" y2="116" stroke="#0f766e" stroke-width="2"/>
+  <line x1="270" y1="156" x2="310" y2="156" stroke="#0f766e" stroke-width="2"/>
+  <line x1="270" y1="196" x2="310" y2="196" stroke="#0f766e" stroke-width="2"/>
+  <rect x="310" y="20" width="380" height="32" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+  <text x="326" y="41" font-size="14" font-weight="700" fill="#14232b">lesnotities.md</text>
+  <text x="674" y="41" text-anchor="end" font-size="12" fill="#0b5a54">bron</text>
+  <rect x="310" y="60" width="380" height="32" rx="6" fill="#f8fafb" stroke="#93a4ac" stroke-dasharray="5 4"/>
+  <text x="326" y="81" font-size="14" fill="#4a5c66">samenvatting.md</text>
+  <text x="674" y="81" text-anchor="end" font-size="12" fill="#93a4ac">komt later</text>
+  <rect x="310" y="100" width="380" height="32" rx="6" fill="#f8fafb" stroke="#93a4ac" stroke-dasharray="5 4"/>
+  <text x="326" y="121" font-size="14" fill="#4a5c66">To-do.md</text>
+  <text x="674" y="121" text-anchor="end" font-size="12" fill="#93a4ac">komt later</text>
+  <rect x="310" y="140" width="380" height="32" rx="6" fill="#f8fafb" stroke="#93a4ac" stroke-dasharray="5 4"/>
+  <text x="326" y="161" font-size="14" fill="#4a5c66">agenda.md</text>
+  <text x="674" y="161" text-anchor="end" font-size="12" fill="#93a4ac">komt later</text>
+  <rect x="310" y="180" width="380" height="32" rx="6" fill="#f8fafb" stroke="#93a4ac" stroke-dasharray="5 4"/>
+  <text x="326" y="201" font-size="14" fill="#4a5c66">procesbewijs.md</text>
+  <text x="674" y="201" text-anchor="end" font-size="12" fill="#93a4ac">komt later</text>
+  <text x="380" y="245" text-anchor="middle" font-size="13" fill="#4a5c66">De bron blijft ongewijzigd; de vier andere bestanden maak je zelf.</text>
+</svg>`;
+
+  var SVG_ROUTES = `
+<svg viewBox="0 0 760 300" role="img" aria-labelledby="rtTitle rtDesc">
+  <title id="rtTitle">Twee routes naar dezelfde eindbestanden</title>
+  <desc id="rtDesc">Met een chatdienst of zonder chatdienst. Beide routes leiden tot dezelfde leerdoelen en eindbestanden.</desc>
+  <defs><marker id="rtArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/></marker></defs>
+  <rect x="280" y="10" width="200" height="40" rx="10" fill="#e3f4f1" stroke="#0f766e" stroke-width="2"/>
+  <text x="380" y="35" text-anchor="middle" font-size="15" font-weight="700" fill="#0b5a54">Kies je route</text>
+  <path d="M340,50 L195,68" stroke="#0f766e" stroke-width="2" fill="none" marker-end="url(#rtArrow)"/>
+  <path d="M420,50 L565,68" stroke="#0f766e" stroke-width="2" fill="none" marker-end="url(#rtArrow)"/>
+  <rect x="30" y="70" width="330" height="34" rx="8" fill="#0f766e"/>
+  <text x="195" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Met een toegelaten chatdienst</text>
+  <rect x="400" y="70" width="330" height="34" rx="8" fill="#0b5a54"/>
+  <text x="565" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Zonder chatdienst (oefenroute)</text>
+  <rect x="30" y="115" width="330" height="34" rx="8" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="46" y="137" font-size="13" fill="#14232b">1. Nieuw gesprek openen</text>
+  <rect x="30" y="160" width="330" height="34" rx="8" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="46" y="182" font-size="13" fill="#14232b">2. Alleen de fictieve tekst plakken</text>
+  <rect x="30" y="205" width="330" height="34" rx="8" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="46" y="227" font-size="13" fill="#14232b">3. Antwoord bewaren voor vergelijking</text>
+  <rect x="400" y="115" width="330" height="34" rx="8" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="416" y="137" font-size="13" fill="#14232b">1. Lees antwoord A</text>
+  <rect x="400" y="160" width="330" height="34" rx="8" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="416" y="182" font-size="13" fill="#14232b">2. Lees antwoord B</text>
+  <rect x="400" y="205" width="330" height="34" rx="8" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="416" y="227" font-size="13" fill="#14232b">3. Je verstuurt niets</text>
+  <line x1="195" y1="104" x2="195" y2="113" stroke="#0f766e" stroke-width="2" marker-end="url(#rtArrow)"/>
+  <line x1="195" y1="149" x2="195" y2="158" stroke="#0f766e" stroke-width="2" marker-end="url(#rtArrow)"/>
+  <line x1="195" y1="194" x2="195" y2="203" stroke="#0f766e" stroke-width="2" marker-end="url(#rtArrow)"/>
+  <line x1="565" y1="104" x2="565" y2="113" stroke="#0f766e" stroke-width="2" marker-end="url(#rtArrow)"/>
+  <line x1="565" y1="149" x2="565" y2="158" stroke="#0f766e" stroke-width="2" marker-end="url(#rtArrow)"/>
+  <line x1="565" y1="194" x2="565" y2="203" stroke="#0f766e" stroke-width="2" marker-end="url(#rtArrow)"/>
+  <line x1="195" y1="239" x2="300" y2="253" stroke="#0f766e" stroke-width="2" marker-end="url(#rtArrow)"/>
+  <line x1="565" y1="239" x2="460" y2="253" stroke="#0f766e" stroke-width="2" marker-end="url(#rtArrow)"/>
+  <rect x="230" y="255" width="300" height="34" rx="8" fill="#e3f4f1" stroke="#0f766e" stroke-width="2"/>
+  <text x="380" y="277" text-anchor="middle" font-size="13" font-weight="700" fill="#0b5a54">Zelfde leerdoelen en eindbestanden</text>
+</svg>`;
+
+  var SVG_PROMPT = `
+<svg viewBox="0 0 760 300" role="img" aria-labelledby="paTitle paDesc">
+  <title id="paTitle">Onderdelen van een precieze prompt</title>
+  <desc id="paDesc">Doel, publiek, context, formaat en acceptatiecriteria.</desc>
+  <rect x="20" y="20" width="720" height="260" rx="14" fill="#fbfefd" stroke="#0f766e" stroke-width="2"/>
+  <text x="40" y="48" font-size="15" font-weight="700" fill="#0b5a54">Eén precieze prompt</text>
+  <rect x="40" y="70" width="170" height="28" rx="6" fill="#e3f4f1" stroke="#bfe3dd"/>
+  <text x="125" y="89" text-anchor="middle" font-size="13" font-weight="700" fill="#0b5a54">Doel</text>
+  <text x="225" y="89" font-size="13" fill="#14232b">Weten wat je moet onthouden, doen en inplannen</text>
+  <rect x="40" y="110" width="170" height="28" rx="6" fill="#e3f4f1" stroke="#bfe3dd"/>
+  <text x="125" y="129" text-anchor="middle" font-size="13" font-weight="700" fill="#0b5a54">Publiek</text>
+  <text x="225" y="129" font-size="13" fill="#14232b">Een eerstejaars die de les heeft gemist</text>
+  <rect x="40" y="150" width="170" height="28" rx="6" fill="#e3f4f1" stroke="#bfe3dd"/>
+  <text x="125" y="169" text-anchor="middle" font-size="13" font-weight="700" fill="#0b5a54">Context</text>
+  <text x="225" y="169" font-size="13" fill="#14232b">Alleen de fictieve lesnotitie</text>
+  <rect x="40" y="190" width="170" height="28" rx="6" fill="#e3f4f1" stroke="#bfe3dd"/>
+  <text x="125" y="209" text-anchor="middle" font-size="13" font-weight="700" fill="#0b5a54">Formaat</text>
+  <text x="225" y="209" font-size="13" fill="#14232b">Drie Markdown-blokken met bestandsnaam</text>
+  <rect x="40" y="230" width="170" height="28" rx="6" fill="#e3f4f1" stroke="#bfe3dd"/>
+  <text x="125" y="249" text-anchor="middle" font-size="13" font-weight="700" fill="#0b5a54">Acceptatiecriteria</text>
+  <text x="225" y="249" font-size="13" fill="#14232b">Eén item per taak, alleen bevestigde feiten</text>
+</svg>`;
+
+  var SVG_TIMELINE = `
+<svg viewBox="0 0 760 260" role="img" aria-labelledby="tlTitle tlDesc">
+  <title id="tlTitle">Tijdlijn van taken en afspraken</title>
+  <desc id="tlDesc">Taak 1 op 8 december om 18 uur, taak 2 op 9 december om 12 uur, feedbackoverleg op 9 december van 14 tot 14.30 uur in B204. De presentatie op 11 december staat niet in de bron.</desc>
+  <line x1="40" y1="130" x2="720" y2="130" stroke="#d3dee3" stroke-width="3"/>
+  <circle cx="110" cy="130" r="8" fill="#0f766e"/>
+  <text x="110" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#14232b">di 8 dec</text>
+  <text x="110" y="88" text-anchor="middle" font-size="13" fill="#14232b">18.00</text>
+  <text x="110" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#14232b">Taak 1</text>
+  <text x="110" y="178" text-anchor="middle" font-size="12" fill="#4a5c66">voorstel plaatsen</text>
+  <circle cx="290" cy="130" r="8" fill="#0f766e"/>
+  <text x="290" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#14232b">wo 9 dec</text>
+  <text x="290" y="88" text-anchor="middle" font-size="13" fill="#14232b">12.00</text>
+  <text x="290" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#14232b">Taak 2</text>
+  <text x="290" y="178" text-anchor="middle" font-size="12" fill="#4a5c66">feedback lezen</text>
+  <circle cx="470" cy="130" r="8" fill="#0f766e"/>
+  <text x="470" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#14232b">wo 9 dec</text>
+  <text x="470" y="88" text-anchor="middle" font-size="13" fill="#14232b">14.00–14.30</text>
+  <text x="470" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#14232b">Overleg</text>
+  <text x="470" y="178" text-anchor="middle" font-size="12" fill="#4a5c66">B204</text>
+  <circle cx="650" cy="130" r="8" fill="#fbe9e9" stroke="#a11b1b" stroke-width="2" stroke-dasharray="3 3"/>
+  <text x="650" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#a11b1b">vr 11 dec</text>
+  <text x="650" y="88" text-anchor="middle" font-size="13" fill="#a11b1b">16.00</text>
+  <text x="650" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#a11b1b" text-decoration="line-through">Presentatie</text>
+  <text x="650" y="178" text-anchor="middle" font-size="12" fill="#a11b1b">niet in de bron</text>
+  <text x="380" y="225" text-anchor="middle" font-size="13" fill="#4a5c66">B204 hoort bij het overleg, niet bij de presentatie.</text>
+</svg>`;
+
+  var SVG_LINKS = `
+<svg viewBox="0 0 760 260" role="img" aria-labelledby="vlTitle vlDesc">
+  <title id="vlTitle">Elk bestand linkt terug naar de bron</title>
+  <desc id="vlDesc">Samenvatting, To-do, agenda en procesbewijs linken met Lesnotities naar lesnotities.md.</desc>
+  <defs><marker id="vlArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/></marker></defs>
+  <rect x="300" y="105" width="160" height="50" rx="10" fill="#e3f4f1" stroke="#0f766e" stroke-width="2"/>
+  <text x="380" y="136" text-anchor="middle" font-size="14" font-weight="700" fill="#0b5a54">lesnotities.md</text>
+  <rect x="40" y="25" width="180" height="40" rx="8" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="130" y="50" text-anchor="middle" font-size="13" fill="#14232b">samenvatting.md</text>
+  <rect x="540" y="25" width="180" height="40" rx="8" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="630" y="50" text-anchor="middle" font-size="13" fill="#14232b">To-do.md</text>
+  <rect x="40" y="195" width="180" height="40" rx="8" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="130" y="220" text-anchor="middle" font-size="13" fill="#14232b">agenda.md</text>
+  <rect x="540" y="195" width="180" height="40" rx="8" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="630" y="220" text-anchor="middle" font-size="13" fill="#14232b">procesbewijs.md</text>
+  <line x1="220" y1="55" x2="300" y2="115" stroke="#0f766e" stroke-width="2" marker-end="url(#vlArrow)"/>
+  <line x1="540" y1="55" x2="460" y2="115" stroke="#0f766e" stroke-width="2" marker-end="url(#vlArrow)"/>
+  <line x1="220" y1="215" x2="300" y2="145" stroke="#0f766e" stroke-width="2" marker-end="url(#vlArrow)"/>
+  <line x1="540" y1="215" x2="460" y2="145" stroke="#0f766e" stroke-width="2" marker-end="url(#vlArrow)"/>
+  <text x="380" y="245" text-anchor="middle" font-size="13" fill="#4a5c66">Elk bestand linkt met [Lesnotities](lesnotities.md) terug naar dezelfde bron.</text>
+</svg>`;
+
+  var SVG_DATAFLOW = `
+<svg viewBox="0 0 760 230" role="img" aria-labelledby="dfTitle dfDesc">
+  <title id="dfTitle">Gegevensstroom van lokale notitie naar chatdienst en terug</title>
+  <desc id="dfDesc">Lokale notitie, geplakte tekst, chatdienst, antwoord en lokale vault. De grens van je toestel ligt tussen de geplakte tekst en de chatdienst.</desc>
+  <defs><marker id="dfArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/></marker></defs>
+  <rect x="20" y="70" width="120" height="50" rx="8" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="80" y="100" text-anchor="middle" font-size="12" fill="#14232b">Lokale notitie</text>
+  <rect x="160" y="70" width="120" height="50" rx="8" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="220" y="100" text-anchor="middle" font-size="12" fill="#14232b">Geplakte tekst</text>
+  <rect x="300" y="70" width="120" height="50" rx="8" fill="#fdf1e0" stroke="#8a4b00"/>
+  <text x="360" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#8a4b00">Chatdienst</text>
+  <rect x="440" y="70" width="120" height="50" rx="8" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="500" y="100" text-anchor="middle" font-size="12" fill="#14232b">Antwoord</text>
+  <rect x="580" y="70" width="120" height="50" rx="8" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="640" y="100" text-anchor="middle" font-size="12" fill="#14232b">Lokale vault</text>
+  <line x1="140" y1="95" x2="158" y2="95" stroke="#0f766e" stroke-width="2" marker-end="url(#dfArrow)"/>
+  <line x1="280" y1="95" x2="298" y2="95" stroke="#0f766e" stroke-width="2" marker-end="url(#dfArrow)"/>
+  <line x1="420" y1="95" x2="438" y2="95" stroke="#0f766e" stroke-width="2" marker-end="url(#dfArrow)"/>
+  <line x1="560" y1="95" x2="578" y2="95" stroke="#0f766e" stroke-width="2" marker-end="url(#dfArrow)"/>
+  <line x1="290" y1="30" x2="290" y2="200" stroke="#a11b1b" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="290" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#a11b1b">verwerking op afstand</text>
+  <text x="360" y="145" text-anchor="middle" font-size="12" fill="#8a4b00">verwerkt · bewaart · hergebruikt</text>
+</svg>`;
+
+  var SVG_FORMATS = `
+<svg viewBox="0 0 760 250" role="img" aria-labelledby="fmTitle fmDesc">
+  <title id="fmTitle">Zelfde inhoud in drie formaten</title>
+  <desc id="fmDesc">Markdown voor de vault, HTML voor een webpagina en Word voor een opgelegd sjabloon.</desc>
+  <defs><marker id="fmArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/></marker></defs>
+  <rect x="20" y="80" width="220" height="90" rx="10" fill="#e3f4f1" stroke="#0f766e" stroke-width="2"/>
+  <text x="130" y="105" text-anchor="middle" font-size="14" font-weight="700" fill="#0b5a54">Zelfde inhoud</text>
+  <text x="130" y="127" text-anchor="middle" font-size="13" fill="#14232b">Versieafspraak</text>
+  <text x="130" y="147" text-anchor="middle" font-size="11" fill="#4a5c66">Werk in één gedeeld</text>
+  <text x="130" y="162" text-anchor="middle" font-size="11" fill="#4a5c66">groepsdocument.</text>
+  <path d="M240,125 L318,50" stroke="#0f766e" stroke-width="2" fill="none" marker-end="url(#fmArrow)"/>
+  <path d="M240,125 L318,125" stroke="#0f766e" stroke-width="2" fill="none" marker-end="url(#fmArrow)"/>
+  <path d="M240,125 L318,200" stroke="#0f766e" stroke-width="2" fill="none" marker-end="url(#fmArrow)"/>
+  <rect x="320" y="20" width="420" height="60" rx="8" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="336" y="42" font-size="13" font-weight="700" fill="#0b5a54">Markdown · vault</text>
+  <text x="336" y="62" font-size="11" fill="#14232b"># Versieafspraak  ·  - Werk in één gedeeld groepsdocument.</text>
+  <rect x="320" y="95" width="420" height="60" rx="8" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="336" y="117" font-size="13" font-weight="700" fill="#0b5a54">HTML · webpagina</text>
+  <text x="336" y="137" font-size="11" fill="#14232b">&lt;h1&gt;Versieafspraak&lt;/h1&gt; · &lt;ul&gt;&lt;li&gt;Werk in één gedeeld groepsdocument.&lt;/li&gt;&lt;/ul&gt;</text>
+  <rect x="320" y="170" width="420" height="60" rx="8" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="336" y="192" font-size="13" font-weight="700" fill="#0b5a54">Word · opgelegd sjabloon</text>
+  <text x="336" y="212" font-size="11" fill="#14232b">Stijl Kop 1 · zin in een lijst in het .docx-sjabloon</text>
+</svg>`;
+
+  var SVG_DECISION = `
+<svg viewBox="0 0 760 230" role="img" aria-labelledby="dcTitle dcDesc">
+  <title id="dcTitle">Waar AI helpt en waar je de bron volgt</title>
+  <desc id="dcDesc">Samenvatting en taken laat je door AI ordenen en controleer je zelf. Het lokaal zoek je zelf in de bron. Het presentatiemoment vraagt een bevestigde bron.</desc>
+  <defs><marker id="dcArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/></marker></defs>
+  <rect x="20" y="20" width="330" height="50" rx="8" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="36" y="50" font-size="13" fill="#14232b">Samenvatting, taken en agenda maken</text>
+  <line x1="350" y1="45" x2="388" y2="45" stroke="#0f766e" stroke-width="2" marker-end="url(#dcArrow)"/>
+  <rect x="390" y="20" width="350" height="50" rx="8" fill="#e3f4f1" stroke="#0f766e"/>
+  <text x="406" y="50" font-size="13" font-weight="700" fill="#0b5a54">AI ordenen, jij controleert</text>
+  <rect x="20" y="90" width="330" height="50" rx="8" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="36" y="120" font-size="13" fill="#14232b">Lokaal van het feedbackoverleg</text>
+  <line x1="350" y1="115" x2="388" y2="115" stroke="#0f766e" stroke-width="2" marker-end="url(#dcArrow)"/>
+  <rect x="390" y="90" width="350" height="50" rx="8" fill="#e3f4f1" stroke="#0f766e"/>
+  <text x="406" y="120" font-size="13" font-weight="700" fill="#0b5a54">Zelf in de bron zoeken</text>
+  <rect x="20" y="160" width="330" height="50" rx="8" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="36" y="190" font-size="13" fill="#14232b">Moment van de definitieve presentatie</text>
+  <line x1="350" y1="185" x2="388" y2="185" stroke="#0f766e" stroke-width="2" marker-end="url(#dcArrow)"/>
+  <rect x="390" y="160" width="350" height="50" rx="8" fill="#e3f4f1" stroke="#0f766e"/>
+  <text x="406" y="190" font-size="13" font-weight="700" fill="#0b5a54">Eerst een bevestigde bron zoeken</text>
+</svg>`;
+
+  var SVG_COMPARE = `
+<svg viewBox="0 0 760 260" role="img" aria-labelledby="cpTitle cpDesc">
+  <title id="cpTitle">Vage en precieze opdracht naast elkaar</title>
+  <desc id="cpDesc">De vage opdracht levert één tekstblok. De precieze opdracht levert drie aparte bestanden met taken en agenda.</desc>
+  <defs><marker id="cpArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/></marker></defs>
+  <line x1="380" y1="10" x2="380" y2="250" stroke="#d3dee3" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="190" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#4a5c66">Vage opdracht</text>
+  <rect x="20" y="45" width="340" height="40" rx="8" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="190" y="70" text-anchor="middle" font-size="13" fill="#14232b">Vat deze les samen.</text>
+  <line x1="190" y1="85" x2="190" y2="113" stroke="#0f766e" stroke-width="2" marker-end="url(#cpArrow)"/>
+  <rect x="20" y="115" width="340" height="60" rx="8" fill="#f8fafb" stroke="#93a4ac"/>
+  <text x="190" y="140" text-anchor="middle" font-size="13" fill="#4a5c66">Eén tekstblok</text>
+  <text x="190" y="160" text-anchor="middle" font-size="12" fill="#4a5c66">geen taken, geen agenda</text>
+  <text x="570" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#0b5a54">Precieze opdracht</text>
+  <rect x="400" y="45" width="340" height="40" rx="8" fill="#e3f4f1" stroke="#0f766e"/>
+  <text x="570" y="70" text-anchor="middle" font-size="12" fill="#0b5a54">Doel · publiek · context · formaat · criteria</text>
+  <line x1="570" y1="85" x2="570" y2="103" stroke="#0f766e" stroke-width="2" marker-end="url(#cpArrow)"/>
+  <rect x="400" y="105" width="340" height="32" rx="6" fill="#ffffff" stroke="#0f766e"/>
+  <text x="416" y="126" font-size="13" fill="#14232b">samenvatting.md</text>
+  <rect x="400" y="145" width="340" height="32" rx="6" fill="#ffffff" stroke="#0f766e"/>
+  <text x="416" y="166" font-size="13" fill="#14232b">To-do.md</text>
+  <rect x="400" y="185" width="340" height="32" rx="6" fill="#ffffff" stroke="#0f766e"/>
+  <text x="416" y="206" font-size="13" fill="#14232b">agenda.md</text>
+</svg>`;
+
+  var SVG_FINAL = `
+<svg viewBox="0 0 760 240" role="img" aria-labelledby="fnTitle fnDesc">
+  <title id="fnTitle">Eindcontrole van de mini-vault</title>
+  <desc id="fnDesc">Vijf bestanden in de vault en drie dingen om aan te wijzen: een bevestigde deadline, een taak zonder deadline en een open agendadetail.</desc>
+  <rect x="20" y="20" width="340" height="200" rx="12" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="40" y="50" font-size="14" font-weight="700" fill="#0b5a54">Je mini-vault</text>
+  <text x="40" y="82" font-size="13" fill="#146c43">✓</text>
+  <text x="62" y="82" font-size="13" fill="#14232b">lesnotities.md</text>
+  <text x="40" y="112" font-size="13" fill="#146c43">✓</text>
+  <text x="62" y="112" font-size="13" fill="#14232b">samenvatting.md</text>
+  <text x="40" y="142" font-size="13" fill="#146c43">✓</text>
+  <text x="62" y="142" font-size="13" fill="#14232b">To-do.md</text>
+  <text x="40" y="172" font-size="13" fill="#146c43">✓</text>
+  <text x="62" y="172" font-size="13" fill="#14232b">agenda.md</text>
+  <text x="40" y="202" font-size="13" fill="#146c43">✓</text>
+  <text x="62" y="202" font-size="13" fill="#14232b">procesbewijs.md</text>
+  <rect x="400" y="20" width="340" height="200" rx="12" fill="#e3f4f1" stroke="#0f766e"/>
+  <text x="420" y="50" font-size="14" font-weight="700" fill="#0b5a54">Wijs aan</text>
+  <text x="420" y="90" font-size="13" fill="#14232b">• Eén bevestigde deadline</text>
+  <text x="420" y="130" font-size="13" fill="#14232b">• Eén taak zonder deadline</text>
+  <text x="420" y="170" font-size="13" fill="#14232b">• Eén open agendadetail</text>
+</svg>`;
+
   /* ------------------------------------------------------------------ */
   /* Inhoud van het leerpad                                             */
   /* ------------------------------------------------------------------ */
@@ -132,6 +431,7 @@
       "<li>Je kunt eerdere stappen altijd opnieuw openen. Je voortgang wordt bewaard, ook als je tussentijds stopt.</li>" +
       "<li>Je hebt <strong>geen chataccount nodig</strong>. In stap 3 kies je je route: met een toegelaten chatdienst of volledig offline met de oefenantwoorden.</li>" +
       "</ul></div>" +
+      fig(SVG_ROADMAP, "Vier fasen: eerst de werkmap en de AI-keuze, dan twee prompts, daarna broncontrole en opslag, en tot slot datastroom, formaat en procesbewijs.") +
       '<div class="block note"><h3>Wat blijft waar?</h3>' +
       "<p>Wat je in dit pakket typt, blijft op je eigen toestel. Naar het LMS gaan alleen je voortgang, je gekozen route, je behaalde controlepunten en je voltooiing. Er is geen score.</p></div>" +
       "<h2>De vijf bestanden die je maakt</h2>" +
@@ -172,7 +472,8 @@
       '<div class="block warn"><h3>Gaat er iets mis?</h3><ul>' +
       "<li>Is de zijbalk leeg? Controleer of je de map opende die het bestand <strong>direct</strong> bevat, niet de bovenliggende map.</li>" +
       "<li>Staat je bestand als <code>lesnotities.md.txt</code> in de bestandsbeheerder? Dan is de extensie dubbel. Hernoem het naar <code>lesnotities.md</code> en toon zo nodig de volledige bestandsnaam.</li>" +
-      "</ul></div>",
+      "</ul></div>" +
+      fig(SVG_VAULT, "De map miniVault met de bron. De vier andere bestanden ontstaan in stap 7 en 10."),
     success:
       "Je weet waar <code>miniVault</code> op je computer staat en je ziet de titel «Samenwerken aan een groepspresentatie».",
     items: [
@@ -212,7 +513,8 @@
       "<tr><td>Maak uit de lesnotities een samenvatting, takenlijst en agenda.</td><td>Bedenk welk deel AI kan versnellen en hoe jij het controleert.</td></tr>" +
       "<tr><td>Zoek het lokaal van het feedbackoverleg.</td><td>Zoek ‘lokaal’ en lees de volledige zin.</td></tr>" +
       "<tr><td>Zoek het moment van de definitieve presentatie.</td><td>Kijk of de lesnotitie die informatie geeft.</td></tr>" +
-      "</table></div>",
+      "</table></div>" +
+      fig(SVG_DECISION, "AI ordent en jij controleert; feiten uit de bron zoek je zelf of in een bevestigde bron."),
     success:
       "AI kan een eerste ordening voorstellen. B204 vind je sneller rechtstreeks in de bron. Voor de definitieve presentatie heb je een bevestigde planning nodig. Noteer voorlopig dat die gegevens ontbreken.",
     items: [
@@ -273,6 +575,7 @@
       return (
         "<p>Gebruik in een <strong>door je opleiding toegelaten chatdienst</strong> alleen de fictieve tekst uit <code>lesnotities.md</code>. Zodra je de tekst verzendt, kan de dienst die verwerken. De rest van je vault en je echte studiegegevens zijn voor deze opdracht overbodig.</p>" +
         '<div id="routeSlot"></div>' +
+        fig(SVG_ROUTES, "Beide routes leiden naar dezelfde leerdoelen en dezelfde vijf eindbestanden.") +
         "<p>Voorspel eerst welke vorm het antwoord zal krijgen. Verwacht je een lijst, een alinea of aparte bestanden?</p>" +
         "<p>Typ deze opdracht:</p>" +
         copyBlock(PROMPT_VAGUE) +
@@ -330,6 +633,7 @@
         "<tr><td>Formaat</td><td>Drie tekstblokken in Markdown</td></tr>" +
         "<tr><td>Acceptatiecriteria</td><td>Eén blok per bestand, alleen bevestigde informatie, samen te toetsen aan de bron</td></tr>" +
         "</table></div>" +
+        fig(SVG_PROMPT, "Vijf onderdelen die je in de precieze opdracht vastlegt.") +
         "<p>Kopieer deze prompt en vervang de tekst tussen vierkante haken door de volledige fictieve notitie. Voorspel hoeveel taken en agenda-afspraken de bron volgens jou bevat.</p>" +
         copyBlock(PROMPT_PRECISE) +
         "<p>" +
@@ -439,7 +743,8 @@
       "<li>Kies één concreet verschil dat je kunt verklaren met een regel uit de tweede prompt. Zijn de antwoorden vergelijkbaar, benoem dan één eigenschap die de precieze opdracht expliciet vastlegt.</li>" +
       "<li>Verbeter één concreet punt. Als de chat de taken bijvoorbeeld in een alinea zet, vraag dan «Herschrijf uitsluitend <code>To-do.md</code> met één afvinkitem per expliciete taak. Zet de bevestigde deadlines bij de bijbehorende taak.» Je kunt een kleine fout ook zelf corrigeren.</li>" +
       "</ol>" +
-      '<div class="block note"><h3>Hervatpunt</h3><p>Heb je een pauze genomen of is je live antwoord onbruikbaar? Gebruik dan antwoord B om verder te werken. Houd <code>lesnotities.md</code> ernaast.</p></div>',
+      '<div class="block note"><h3>Hervatpunt</h3><p>Heb je een pauze genomen of is je live antwoord onbruikbaar? Gebruik dan antwoord B om verder te werken. Houd <code>lesnotities.md</code> ernaast.</p></div>' +
+      fig(SVG_COMPARE, "De vage opdracht levert één blok; de precieze opdracht levert drie aparte bestanden."),
     success:
       "Je hebt een antwoord of oefenuitvoer met drie afzonderlijke blokken. Als je live antwoord die niet geeft, gebruik dan B om verder te werken.",
     items: [
@@ -479,7 +784,8 @@
       "<li>Controleer alle drie de blokken met de tabel. Behoud in de derde taak de volgorde «na het overleg» en noteer «deadline niet vermeld». Een volgorde geeft hier geen uiterste datum.</li>" +
       "</ol>" +
       "<h3>Agenda uit antwoord B</h3>" +
-      copyBlock(ANSWER_B_AGENDA),
+      copyBlock(ANSWER_B_AGENDA) +
+      fig(SVG_TIMELINE, "Twee bevestigde deadlines, één bevestigd overleg en één onbevestigde presentatie."),
     success:
       "Je kunt drie taken, één bevestigde afspraak en één open punt aanwijzen. Je kunt in eigen woorden uitleggen waarom de bron B204 bevestigt voor het overleg.",
     items: [
@@ -574,7 +880,8 @@
       "<li>Kijk in je bestandsbeheerder of de oorspronkelijke lesnotitie nog apart bestaat. Heropen de agenda en takenlijst. In Obsidian zie je een tabel en afvinkvakjes. Verschijnen de volledige notities als code, verwijder dan eventuele meegekopieerde buitenste backticks.</li>" +
       "</ol>" +
       '<p><a class="btn-download" href="downloads/referentieVault.zip" download>⬇ Download referentievault (vergelijken of hervatten)</a></p>' +
-      '<p class="field-help">Maak van de referentievault een aparte lokale kopie. Ze bevat al een voorbeeld van <code>procesbewijs.md</code>; vervang die inhoud bij stap 10 door je eigen bewijs.</p>',
+      '<p class="field-help">Maak van de referentievault een aparte lokale kopie. Ze bevat al een voorbeeld van <code>procesbewijs.md</code>; vervang die inhoud bij stap 10 door je eigen bewijs.</p>' +
+      fig(SVG_LINKS, "De vier nieuwe bestanden verwijzen met dezelfde link naar de ongewijzigde bron."),
     success:
       "Je hebt de lesnotities, samenvatting, takenlijst en agenda in je map. De drie bronverwijzingen komen uit bij dezelfde ongewijzigde <code>lesnotities.md</code>.",
     items: [
@@ -613,6 +920,7 @@
         "<li>Noteer «onbevestigd» als de bron jouw situatie openlaat. Controleer bij andere opleidingsopdrachten vooraf welke hulp is toegestaan en hoe je die vermeldt.</li>" +
         "</ol>" +
         '<details class="solution"><summary>Fictieve beleidskaart</summary><p>' + POLICY + "</p></details>" +
+        fig(SVG_DATAFLOW, "De tekst verlaat je toestel bij het versturen. Daarna kan de dienst verwerken, bewaren en hergebruiken.") +
         '<p class="field-help">Officiële naslag (optioneel): ' +
         '<a href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt" target="_blank" rel="noopener">ChatGPT-gegevensinstellingen</a> · ' +
         '<a href="https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt" target="_blank" rel="noopener">Chat- en bestandsbewaring</a>.</p>'
@@ -690,7 +998,8 @@
       "<tr><td>Publiceren op een webpagina</td><td><strong>HTML.</strong> Gebruik <code>&lt;h1&gt;Versieafspraak&lt;/h1&gt;</code> en een lijst met <code>&lt;ul&gt;&lt;li&gt;Werk in één gedeeld groepsdocument.&lt;/li&gt;&lt;/ul&gt;</code>.</td></tr>" +
       "<tr><td>Opleveren in een opgelegd sjabloon</td><td><strong>Word.</strong> Gebruik in het <code>.docx</code>-sjabloon de stijl <strong>Kop 1</strong> en plaats de zin in een lijst.</td></tr>" +
       "</table></div>" +
-      "<p>Voorspel voor iedere bestemming wat je na het opslaan opent om te controleren of de structuur klopt. Een extensie hernoemen verandert het bestandsformaat niet.</p>",
+      "<p>Voorspel voor iedere bestemming wat je na het opslaan opent om te controleren of de structuur klopt. Een extensie hernoemen verandert het bestandsformaat niet.</p>" +
+      fig(SVG_FORMATS, "Dezelfde versieafspraak in Markdown, HTML en Word."),
     success:
       "Je kiest Markdown voor de drie notities in je vault en je kunt uitleggen wanneer HTML of Word past bij een andere bestemming.",
     items: [
@@ -759,7 +1068,8 @@
   CONTENT[11] = {
     title: "Eindcontrole",
     body:
-      '<p class="lead">Open je map en wijs de vijf bestanden aan. Controleer daarna de feiten en de open punten.</p>',
+      '<p class="lead">Open je map en wijs de vijf bestanden aan. Controleer daarna de feiten en de open punten.</p>' +
+      fig(SVG_FINAL, "Vijf bestanden en drie dingen om aan te wijzen."),
     items: [
       {
         type: "multi",
@@ -1655,6 +1965,75 @@
       fallbackCopy(text, done);
     }
   });
+
+  /* ------------------------------------------------------------------ */
+  /* Volledig scherm                                                    */
+  /* ------------------------------------------------------------------ */
+
+  var fsBtn = document.getElementById("btnFullscreen");
+
+  function fsElement() {
+    return (
+      document.fullscreenElement ||
+      document.webkitFullscreenElement ||
+      document.msFullscreenElement ||
+      null
+    );
+  }
+
+  function updateFsButton() {
+    if (!fsBtn) { return; }
+    var on = !!fsElement();
+    fsBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    var label = fsBtn.querySelector(".fs-label");
+    var icon = fsBtn.querySelector(".fs-icon");
+    if (label) { label.textContent = on ? "Sluit volledig scherm" : "Volledig scherm"; }
+    if (icon) { icon.textContent = on ? "⤢" : "⛶"; }
+  }
+
+  function flashFs(message) {
+    if (!fsBtn) { return; }
+    var label = fsBtn.querySelector(".fs-label");
+    if (!label) { return; }
+    label.textContent = message;
+    setTimeout(updateFsButton, 1800);
+  }
+
+  function toggleFullscreen() {
+    var el = document.documentElement;
+    if (!fsElement()) {
+      var request = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+      if (!request) { flashFs("Niet ondersteund"); return; }
+      try {
+        var result = request.call(el);
+        if (result && result.catch) { result.catch(function () { flashFs("Geblokkeerd"); }); }
+      } catch (e) { flashFs("Geblokkeerd"); }
+    } else {
+      var exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+      if (!exit) { return; }
+      try {
+        var result2 = exit.call(document);
+        if (result2 && result2.catch) { result2.catch(function () {}); }
+      } catch (e) { /* stil falen */ }
+    }
+  }
+
+  if (fsBtn) {
+    var canFullscreen = !!(
+      document.documentElement.requestFullscreen ||
+      document.documentElement.webkitRequestFullscreen ||
+      document.documentElement.msRequestFullscreen
+    );
+    if (!canFullscreen) {
+      fsBtn.hidden = true;
+    } else {
+      fsBtn.addEventListener("click", toggleFullscreen);
+      ["fullscreenchange", "webkitfullscreenchange", "msfullscreenchange"].forEach(function (ev) {
+        document.addEventListener(ev, updateFsButton);
+      });
+      updateFsButton();
+    }
+  }
 
   /* ------------------------------------------------------------------ */
   /* Start                                                              */
