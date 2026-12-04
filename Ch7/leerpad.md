@@ -29,9 +29,9 @@ Je werkt met fictieve opgaven uit elektronica en ICT, van hetzelfde niveau als i
 
 ## Wat heb je hieraan?
 
-Je loopt vast op een oefening. Je typt «los dit op», krijgt een volledige uitwerking, kopieert ze en denkt dat je het snapt. Op het examen sta je opnieuw vast, want je hebt de redenering nooit zelf gezet.
+Je loopt vast op een oefening. Je typt «los dit op», krijgt een volledige uitwerking, kopieert ze netjes over en denkt dat je het snapt. De avond voor het examen probeer je een gelijkaardige oefening en je zit meteen opnieuw vast: je herkent de stappen niet, want je hebt de redenering nooit zelf gezet. De oplossing stond in je schrift, maar niet in je hoofd.
 
-In dit hoofdstuk leer je de AI als privéleraar gebruiken: eerst zelf denken, om hints vragen, je denkfout zoeken en het op het einde zelf uitleggen. Zo blijft de kennis bij jou en niet in de chat.
+In dit hoofdstuk leer je de AI als privéleraar gebruiken: eerst zelf denken, om hints vragen, je denkfout zoeken en het op het einde zelf uitleggen. Je oefent dat met zes herkenbare opgaven uit elektronica en ICT, van een theorievraag tot een grote taak. Zo blijft de kennis bij jou en niet in de chat.
 
 ## Waarom «los dit op» niet werkt
 

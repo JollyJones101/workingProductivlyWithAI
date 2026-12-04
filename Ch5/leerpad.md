@@ -10,9 +10,9 @@ Je gebruikt dezelfde stappen in de les en bij zelfstudie. Kies de route voor je 
 
 ## Wat heb je hieraan?
 
-Je laat een agent je bestanden aanpassen, maar hij wijzigt meer dan je vroeg. Je durft niet goed te kijken wat er veranderd is, en blind vertrouwen voelt riskant. Alles zelf doen kost dan weer te veel tijd.
+Je laat een agent je bestanden aanpassen, en hij wijzigt meer dan je vroeg: een extra bestand, een regel die je niet herkent, een map die plots anders heet. Je durft niet goed te kijken wat er precies veranderd is, en blind vertrouwen voelt riskant. Alles zelf doen kost dan weer te veel tijd, dus je blijft hangen tussen twee slechte opties.
 
-In dit hoofdstuk leer je de agent begrenzen, één wijziging vrijgeven en de diff controleren en herstellen. Zo gebruik je de agent zonder de controle uit handen te geven. De agent mag sneller werken, maar jij blijft verantwoordelijk voor wat er in je bestanden staat.
+In dit hoofdstuk leer je de agent begrenzen: je stelt de leesmodus in, geeft één afgebakende wijziging vrij en controleert daarna de diff. Klopt er iets niet, dan herstel je het gericht met Git. Zo gebruik je de agent zonder de controle uit handen te geven. De agent mag sneller werken, maar jij blijft verantwoordelijk voor wat er in je bestanden staat.
 
 ## Week 7 — Koppelen en lezen
 

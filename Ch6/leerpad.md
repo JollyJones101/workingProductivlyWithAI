@@ -20,9 +20,9 @@ Je werkt in `miniVaultOefening`, de oefenvault die je in Ch2 aanmaakte en in Ch3
 
 ## Wat heb je hieraan?
 
-Je agent levert een nette studiefiche en een bijgewerkt bord, maar je hebt geen idee of alles klopt. Zelf alles nalezen is veel werk, en een tweede agent zomaar vertrouwen voelt ook niet veilig.
+Je agent levert een nette studiefiche en een bijgewerkt bord, en het ziet er allemaal verzorgd uit. Maar je hebt geen idee of de taken echt uit de les komen, of de deadlines kloppen en of er ergens een dubbel staat. Zelf alles nalezen is veel werk, en een tweede agent zomaar vertrouwen voelt ook niet veilig: die klinkt minstens even overtuigend.
 
-In dit hoofdstuk splits je de opdracht op, zet je een onafhankelijke reviewer in en verifieer je elke bevinding zelf. Zo houd jij de beslissing. Een reviewer klinkt overtuigend, ook als hij fout zit.
+In dit hoofdstuk splits je de opdracht op in deelresultaten met elk een eigen criterium. Je zet een onafhankelijke reviewer in die alleen leest en per bevinding een vindplaats en herstelvoorstel geeft. Daarna verifieer je elke bevinding zelf en beslis je wat er meegaat. Zo houd jij de beslissing, ook als de reviewer fout zit.
 
 ## Begin met een checkpoint
 

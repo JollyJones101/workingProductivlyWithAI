@@ -14,9 +14,9 @@ Je kunt de stappen tijdens de les meedoen of zelfstandig doorlopen. Begin bij st
 
 ## Wat heb je hieraan?
 
-Je hebt een les gemist en een medestudent stuurt je een rommelige notitie door. Je plakt ze in een chat, typt «vat samen» en krijgt een nette tekst. Maar staat die deadline er wel juist in? Je durft het antwoord niet blind over te nemen, en zelf alles uitzoeken kost tijd.
+Je hebt een les gemist en een medestudent stuurt je een rommelige notitie door: losse zinnen, een paar datums, een lokaal dat ergens tussen staat. Je plakt alles in een chat, typt «vat samen» en krijgt binnen enkele seconden een nette alinea. Handig, tot je merkt dat je niet meer weet welke deadline nu bij welke taak hoort. Neem je het antwoord over, dan loop je het risico met een verzonnen datum verder te werken. Zoek je alles zelf op, dan ben je een half uur bezig aan iets wat de AI in vijf seconden deed.
 
-In dit hoofdstuk leer je de opdracht zo stellen dat je het antwoord achteraf kunt controleren, en je leert het tegen de bron checken. Zo win je tijd zonder met verzonnen data verder te werken. De AI kan de samenvatting sneller maken dan jij, maar jij moet kunnen beoordelen of ze klopt.
+In dit hoofdstuk leer je de opdracht zo stellen dat je het antwoord achteraf kunt controleren: welke bron telt, welk formaat je wil en waaraan je het resultaat toetst. Daarna vergelijk je het antwoord met de oorspronkelijke notitie en haal je de fouten eruit. Zo win je tijd zonder blind te vertrouwen. De AI kan de samenvatting sneller maken dan jij, maar jij moet kunnen beoordelen of ze klopt.
 
 ## 1. Open je lokale werkmap
 

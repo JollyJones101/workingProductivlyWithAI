@@ -15,9 +15,9 @@ Je volgt de stappen tijdens de les of zelfstandig. Na elk controlepunt beslis je
 
 ## Wat heb je hieraan?
 
-Elke keer dat je een agent start, typ je opnieuw dezelfde afspraken: geen verzonnen datums, gebruik dat bord, hou het kort. Soms vergeet je er één, en dan gaat het net mis.
+Elke keer dat je een agent start, typ je opnieuw dezelfde afspraken: geen verzonnen datums, gebruik dat bord, hou het kort, schrijf in het Nederlands. Soms vergeet je er één, en dan gaat het net mis: een verzonnen deadline, een tweede bord, een antwoord in het Engels. Je bent meer tijd kwijt aan je opdracht herhalen dan aan het werk zelf.
 
-In dit hoofdstuk leg je die afspraken één keer vast in een persoonlijke repo en een `AGENTS.md`, en je test of de agent ze in een nieuwe sessie toepast. De afspraken en de controle blijven van jou.
+In dit hoofdstuk leg je die afspraken één keer vast in een persoonlijke repo en een `AGENTS.md` in je vault. Je leert een journal bijhouden en een herbruikbare prompt bewaren. Daarna start je een nieuwe sessie en controleer je of de agent je afspraken echt toepast. De afspraken en de controle blijven van jou.
 
 ## 1. Controleer je vertrekpunt
 

@@ -10,9 +10,9 @@ Na dit hoofdstuk kun je zien waar een commando werkt, een bestand bereiken via e
 
 ## Wat heb je hieraan?
 
-Je moet snel iets opzoeken of een bestand verplaatsen, maar je editor opent traag of je zit op een machine zonder grafische interface. Je weet niet eens in welke map je commando straks terechtkomt.
+Je moet snel iets opzoeken of een bestand verplaatsen, maar je editor opent traag of je zit op een machine zonder grafische interface. Je typt een commando en krijgt een foutmelding, of erger: je verplaatst iets en je weet niet eens in welke map je terechtkwam. Een verkeerd commando kan zonder waarschuwing een bestand wissen.
 
-In dit hoofdstuk leer je met absolute en relatieve paden werken, bestanden lezen en verplaatsen, en voorzichtig omgaan met commando's die iets wijzigen of verwijderen.
+In dit hoofdstuk leer je met absolute en relatieve paden werken, zodat je altijd weet waar je bent. Je leert bestanden lezen, kopiëren en verplaatsen, en je oefent voorzichtig omgaan met commando's die iets wijzigen of verwijderen. Zo wordt de terminal een snel hulpmiddel in plaats van een bron van ongelukken.
 
 ## Begin met een oefenkopie
 

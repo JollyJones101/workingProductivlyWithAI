@@ -18,9 +18,9 @@ Je labelt elk onderdeel in een voorbereid spoor en verklaart waarom het antwoord
 
 ## Wat heb je hieraan?
 
-Dezelfde vraag geeft de ene keer een juist antwoord en de andere keer iets fout. Je snapt niet waarom, en je weet niet of je de agent kunt vertrouwen of waar je moet ingrijpen.
+Je stelt dezelfde vraag twee keer, en de ene keer krijg je een juist antwoord en de andere keer iets fout. Je snapt niet waarom: je typte toch hetzelfde? Je weet niet of je de agent kunt vertrouwen, en als het antwoord niet klopt, weet je niet waar je moet ingrijpen. Je gaat twijfelen aan de tool, of erger, je neemt het foute antwoord over omdat het zo zelfzeker klinkt.
 
-In dit hoofdstuk ontleed je wat er tussen je vraag en het antwoord gebeurt: model, context, agent, harnas, tool en skill. Zo zie je waar een fout vandaan komt en waar je moet bijsturen. Je hoeft geen model te bouwen, maar je moet wel begrijpen waarom het misloopt.
+In dit hoofdstuk ontleed je wat er tussen je vraag en het antwoord gebeurt: het model, de context, de agent, het harnas, de tool en de skill. Je ziet waar een fout vandaan komt en welk onderdeel je moet bijsturen. Je hoeft zelf geen model te bouwen, maar je moet wel begrijpen waarom het misloopt. Anders kun je een agent niet met vertrouwen gebruiken.
 
 ## 1. Hervat bij je Git-checkpoint
 

@@ -6,9 +6,9 @@ Reken op **20–25 minuten**. Gebruik VS Code of Zed en lokaal Git zoals in [Ch2
 
 ## Wat heb je hieraan?
 
-Je krijgt een projectmap met een oude afspraak, een bevestigd besluit en een persoonlijk klad die elkaar tegenspreken. Je moet de stand bijwerken, maar welke bron telt nu?
+Je krijgt een projectmap met drie bronnen die elkaar tegenspreken: een oude afspraak in het projectlogboek, een bevestigd besluit in een notitie en een persoonlijk klad dat later werd geschreven. Je moet de stand bijwerken, maar welke bron telt nu? En hoe weet je achteraf zeker dat je alleen het bedoelde bestand hebt aangepast?
 
-In deze korte toepassing pas je alle vaardigheden samen toe: je kiest de juiste bron, laat de agent een voorstel doen, controleert de diff en onderbouwt je keuze.
+In deze korte toepassing pas je alle vaardigheden samen toe: je kiest de juiste bron, laat de agent een voorstel doen, controleert de diff en onderbouwt je keuze in je procesbewijs. Zo breng je de hele aanpak samen in één realistisch project buiten de vault.
 
 ## 1. Maak het vertrekpunt zichtbaar · 4 min
 

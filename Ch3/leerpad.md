@@ -12,9 +12,9 @@ Na dit hoofdstuk kun je een checkpoint maken, uitleggen wat de werkmap, de stagi
 
 ## Wat heb je hieraan?
 
-Je hebt een notitie aangepast, maar je weet niet meer wat je precies veranderde. Een medestudent vraagt je vorige versie terug, of je hebt per ongeluk iets overschreven. Zonder geschiedenis begin je van nul.
+Je hebt een notitie aangepast, maar je weet niet meer wat je precies veranderde. Een medestudent vraagt je vorige versie terug, of je hebt per ongeluk een alinea overschreven die je nodig had. Je probeert het uit je hoofd te reconstrueren, maar je weet niet meer welke versie de juiste was. Zonder geschiedenis begin je van nul.
 
-In dit hoofdstuk leer je checkpoints maken, een diff lezen en één fout herstellen zonder je andere werk te verliezen. Zo kun je altijd terug naar een toestand die werkte.
+In dit hoofdstuk leer je een checkpoint maken: een moment waarop je werk vastligt en waar je altijd naar terug kunt. Je leert een diff lezen, zodat je ziet wat er sindsdien veranderde, en je herstelt één fout zonder je andere werk te verliezen. Zo wordt je werk een reeks veilige tussenstanden in plaats van één map waarin je maar moet hopen dat niets stuk is.
 
 ## Week 4 — Een lokaal checkpoint
 

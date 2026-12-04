@@ -10,9 +10,9 @@ Je ziet dezelfde handelingen in **VS Code** en **Zed**. Gebruik één editor voo
 
 ## Wat heb je hieraan?
 
-Je notities staan verspreid over losse bestanden. Je zoekt je suf naar die ene afspraak, opent bestanden één voor één en verliest je aanpassingen zodra je het venster sluit. Je weet niet meer waar je gebleven was.
+Je notities staan verspreid over losse bestanden: een agenda hier, een takenlijst daar, een samenvatting die je ooit ergens hebt opgeslagen. Je zoekt je suf naar die ene afspraak, opent bestanden één voor één en verliest je aanpassingen zodra je het venster sluit. De volgende dag weet je niet meer waar je gebleven was, en je maakt per ongeluk een tweede versie van hetzelfde bestand.
 
-In dit hoofdstuk open je je hele vault als één project, zoek je in alle bestanden tegelijk en leer je mappen en kopieën beheren. Zo vind je alles terug en werk je verder waar je stopte.
+In dit hoofdstuk open je je hele vault als één project in VS Code of Zed. Je leert in alle bestanden tegelijk zoeken, mappen en kopieën beheren en je werk hervatten waar je stopte. Zo vind je alles terug zonder te gokken, en je legt meteen de basis voor Git en voor een agent die later in dezelfde map werkt.
 
 ## Week 2 — Projectmap openen, zoeken en lezen
 
