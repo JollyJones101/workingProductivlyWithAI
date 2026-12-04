@@ -7,7 +7,7 @@
 
 ## 1. Samenvatting
 
-Studenten leren AI inzetten om een concreet resultaat te bereiken. Ze beschrijven wat ze willen opleveren, geven relevante context mee, kiezen een bruikbaar bestandsformaat en controleren de uitkomst. Ze starten met een eenvoudige opdracht aan een chatassistent en groeien naar een CLI-agent die binnen afgesproken grenzen bestanden kan lezen en wijzigen.
+Studenten leren AI inzetten om een concreet resultaat te bereiken. Ze beschrijven wat ze willen opleveren, geven relevante context mee, kiezen een bruikbaar bestandsformaat en controleren de uitkomst. Ze starten met een eenvoudige opdracht aan een chatassistent en groeien naar een agent in hun editor die binnen afgesproken grenzen bestanden kan lezen en wijzigen.
 
 De docent bouwt vooraan een **Life Organization Platform (LOP)** waarin studenten lesnotities, taken en verbanden tussen onderwerpen kunnen bijhouden. Studenten voeren iedere stap direct uit op hun eigen laptop. Obsidian maakt het resultaat zichtbaar. Dezelfde map met Markdown-bestanden is ook toegankelijk vanuit de terminal en kan met Git worden beheerd. Zo oefenen studenten één werkwijze die ze later ook in een codeproject, een documentatiemap of een andere editor kunnen toepassen.
 
@@ -15,17 +15,17 @@ De docent bouwt vooraan een **Life Organization Platform (LOP)** waarin studente
 
 Een student die een assistent vraagt om «de les samen te vatten», laat het publiek, het gewenste eindproduct en de kwaliteitscriteria impliciet. Wie dat resultaat meteen overneemt of een agent een hele map laat bewerken, merkt fouten en ongewenste wijzigingen vaak pas achteraf op. De cursus maakt die keuzes expliciet. Studenten oefenen met opdrachten waarbij ze aan de hand van bronmateriaal en bestandswijzigingen kunnen zien of de uitkomst bruikbaar is.
 
-De cursus start bij basiscomputergebruik. Terminal en Git worden vanaf nul behandeld. Semester 2 blijft de voorkeur van het voorstel. Stem bij de uitwerking af met B3N162 over de Git-basis en met B3N163 over de overdracht naar projectwerk. Hou bij de semesterkeuze rekening met de plek waar studenten AI-vaardigheden voor het eerst nodig hebben. Programmeerervaring en voorafgaande kennis van modelarchitectuur zijn overbodig voor de kernopdrachten.
+De cursus start bij basiscomputergebruik. VS Code of Zed en de Git-basis worden vanaf nul behandeld. De uitgebreide terminaloefening staat achteraan als facultatief hoofdstuk. Semester 2 blijft de voorkeur van het voorstel. Stem bij de uitwerking af met B3N162 over de Git-basis en met B3N163 over de overdracht naar projectwerk. Hou bij de semesterkeuze rekening met de plek waar studenten AI-vaardigheden voor het eerst nodig hebben. Programmeerervaring en voorafgaande kennis van modelarchitectuur zijn overbodig voor de kernopdrachten.
 
 ## 3. Eindcompetenties
 
 Na de cursus kan de student:
 
 1. **Een AI-opdracht specificeren.** Bepalen wanneer AI geschikt is, doel en kwaliteitscriteria formuleren, relevante gegevens selecteren, een passend formaat vragen en de output tegen een bron controleren.
-2. **In een workspace navigeren.** Via de terminal de huidige map bepalen en bestanden zoeken, lezen, aanmaken, kopiëren en verplaatsen met commando’s voor het eigen besturingssysteem.
+2. **In een projectmap werken.** In VS Code of Zed bestanden zoeken, lezen, aanmaken en organiseren. De hoofdmap controleren en de geïntegreerde terminal gebruiken voor de Git-opdrachten.
 3. **Werk met Git beheren.** Een lokaal checkpoint maken, een wijziging verklaren op basis van een diff en een ongewenste, nog ongecommitte wijziging gericht herstellen.
 4. **De onderdelen van een AI-systeem herkennen.** Bij een concrete taak onderscheiden welke rol het model, de context, de agent, het harnas, een tool en een skill spelen.
-5. **Een CLI-agent veilig inzetten.** De werkmap en toegelaten bewerkingen afbakenen, sandbox en goedkeuring onderscheiden, een wijziging beoordelen en zo nodig terugdraaien.
+5. **Een agent veilig inzetten in de editor.** De werkmap en toegelaten bewerkingen afbakenen, sandbox en goedkeuring onderscheiden, een wijziging beoordelen en zo nodig terugdraaien.
 6. **Uitvoering en review organiseren.** Een opdracht opsplitsen, een subagent een controle met eigen criteria geven en beslissen welke bevindingen een correctie vereisen.
 7. **Herbruikbare agentinstructies beheren.** Een persoonlijke instructierepo inrichten, gedeelde en projectspecifieke afspraken toepassen en controleren welk gedrag die afspraken opleveren.
 
@@ -53,17 +53,17 @@ Bij een AI-opdracht noteert de student kort het gewenste resultaat, de prompt of
 | Week | Hoofdstuk | Live handeling en controlepunt |
 | --- | --- | --- |
 | 1 | Ch1 · Doelgericht werken met AI | Open de mini-vault, vergelijk twee prompts en controleer de samenvatting, takenlijst en agenda tegen de lesnotities. |
-| 2 | Ch2 · Basis CLI | Zoek de vault vanuit de terminal. Toon het huidige pad en open de juiste notitie via een relatief pad. |
-| 3 | Ch2 · Basis CLI | Maak, kopieer en verplaats oefenbestanden. Zoek een passage en controleer de bron- en doelmap. |
+| 2 | Ch2 · VS Code en Zed | Open de vault als projectmap. Zoek een bronregel en bekijk kort hoe een agent diezelfde afspraak opzoekt en de bron aanwijst. |
+| 3 | Ch2 · VS Code en Zed | Maak een voorbereidingsnotitie, archiveer een kopie en controleer het pad in de geïntegreerde terminal. |
 | 4 | Ch3 · Basis Git | Zet de vault onder lokaal versiebeheer. Toon een eerste commit en verklaar wat staged is. |
 | 5 | Ch3 · Basis Git | Bekijk en herstel een ongewenste wijziging. Bekijk vervolgens hoe een GitHub-remote zich verhoudt tot de lokale repo. |
-| 6 | Ch4 · Onderdelen van een AI-systeem | Volg één taak van opdracht tot toolresultaat. Wijs aan welk onderdeel op elk moment iets doet. |
-| 7 | Ch5 · Een CLI-agent veilig inzetten | Start Codex CLI in de oefenvault en laat een afgebakende leesopdracht uitvoeren. Controleer het gebruikte pad en de Git-status. |
-| 8 | Ch5 · Een CLI-agent veilig inzetten | Laat één welomschreven bestand wijzigen, beoordeel de diff en herstel het checkpoint. |
+| 6 | Ch4 · Onderdelen van een AI-systeem | Neem de zoekdemo uit Ch2 opnieuw op. Volg de taak van opdracht tot toolresultaat en wijs de onderdelen aan. |
+| 7 | Ch5 · Codex in de editor | Koppel Codex in VS Code of Zed. Controleer de werkmap en leesmodus en laat één bron verifiëren. |
+| 8 | Ch5 · Codex in de editor | Laat één bestand wijzigen, controleer de diff en herstel het checkpoint. Vergelijk ook hoeveel werk de editor- en agentroute kosten. |
 | 9 | Ch6 · Geavanceerd prompten en review organiseren | Laat een agent een les samenvatten, taken in het bord verwerken en links voorstellen. Controleer een eerste resultaat tegen de bron. |
 | 10 | Ch6 · Geavanceerd prompten en review organiseren | Geef een subagent een onafhankelijke reviewopdracht. Verifieer de bevindingen en beslis welke wijzigingen meegaan. |
 | 11 | Ch7 · Een persoonlijke AGENTS-repo | Activeer gedeelde afspraken in de oefenvault en check of de agent een concrete afspraak in een nieuwe sessie toepast. |
-| 12 | Integratieproef | Werk met nieuw fictief lesmateriaal. Toon de opdracht, de grenzen, de gecontroleerde wijziging en de eigen beslissing. |
+| 12 | Integratieproef | Werk met nieuw fictief lesmateriaal en pas dezelfde werkwijze kort toe op een projectlogboek buiten Obsidian. |
 
 ## 6. Hoofdstukfiches
 
@@ -75,21 +75,13 @@ Bij een AI-opdracht noteert de student kort het gewenste resultaat, de prompt of
 
 **Naslag.** Promptopbouw, iteratie, broncontrole, dataminimalisatie, account- en aanbiederinstellingen, academische integriteit en formaatkeuze. Voeg een korte vergelijking van Markdown, HTML en Word toe met hetzelfde bronfragment.
 
-### Ch2 — Basis CLI op Windows, Linux en macOS
+### Ch2 — Werken in VS Code en Zed
 
-**Live demo.** Open de terminal in en buiten de vault. Toon absolute en relatieve paden, aanhalingstekens rond namen met spaties, navigatie, het lezen van een bestand en het zoeken naar tekst. Maak, kopieer, verplaats en verwijder een tijdelijk oefenbestand. Laat na iedere wijziging zien waar het bestand staat.
+**Live demo.** Open de fictieve vault als projectmap in beide editors. Toon de bestandsboom, zoeken op naam en inhoud, het opdrachtpalet, Markdown-preview en de geïntegreerde terminal. Studenten kiezen één editor voor de oefening. Toon in de eerste les ook kort hoe een agent een afspraak opzoekt en de bron aanwijst. Studenten vergelijken dat antwoord met wat ze zelf vonden. Bij zelfstudie is er een voorbereide uitvoer.
 
-| Taak | Windows PowerShell | macOS en Linux |
-| --- | --- | --- |
-| Huidige map tonen en navigeren | `Get-Location`, `Set-Location` | `pwd`, `cd` |
-| Inhoud tonen en een map maken | `Get-ChildItem`, `New-Item -ItemType Directory` | `ls`, `mkdir` |
-| Bestand aanmaken en lezen | `New-Item -ItemType File`, `Get-Content` | `touch`, `cat` |
-| Kopiëren, verplaatsen en opruimen | `Copy-Item`, `Move-Item`, `Remove-Item` | `cp`, `mv`, `rm` |
-| Tekst in een bestand zoeken | `Select-String` | `grep` |
+**Student doet en toont.** Zoek de bronregel van het overleg, maak de voorbereidingsnotitie en archiveer een kopie. Toon in de bestandsboom en de terminal dezelfde hoofdmap. In Ch5 koppel je Codex aan die editor.
 
-**Student doet en toont.** Voer dezelfde functionele opdracht in de eigen shell uit. Toon het vertrekpunt, de gevonden passage en de nieuwe bestandslocatie. Een medestudent kan aan de getoonde paden zien of de uitvoering klopt.
-
-**Naslag.** Terminal, shell en CLI, padnotatie, commandohulp, pipes en omleiding. Gebruik de tabellen bij de demonstratie. Scripts kunnen als verdieping volgen.
+**Naslag.** Projectmap, relatieve bestandslinks en dagelijkse editorhandelingen. Uitgebreide terminalvaardigheden staan in het [optionele terminalhoofdstuk](optioneel/terminal/leerpad.md).
 
 ### Ch3 — Basis Git
 
@@ -101,21 +93,21 @@ Bij een AI-opdracht noteert de student kort het gewenste resultaat, de prompt of
 
 ### Ch4 — Onderdelen van een AI-systeem
 
-**Live demo.** Volg een gedemonstreerde zoektaak in de oefenvault. Maak zichtbaar welke opdracht en context het model krijgt, hoe het harnas tools en rechten beschikbaar stelt, welke tool de bestanden doorzoekt en hoe de agent het resultaat gebruikt in een volgende stap. Toon bij dezelfde taak een skill met herbruikbare instructies voor de aanpak. Gebruik een vooraf voorbereide sessie zodat studenten zich op de onderdelen kunnen concentreren.
+**Live demo.** Neem de zoektaak uit Ch2 opnieuw op. Maak zichtbaar welke opdracht en context het model krijgt, hoe het harnas tools en rechten beschikbaar stelt, welke tool de bestanden doorzoekt en hoe de agent het resultaat gebruikt in een volgende stap. Toon bij dezelfde taak een skill met herbruikbare instructies voor de aanpak. Gebruik een vooraf voorbereide sessie zodat studenten zich op de onderdelen kunnen concentreren.
 
 **Student doet en toont.** Label in één kort uitvoeringsspoor het model, de context, de agent, het harnas, de tool en de skill. Leg uit waar een bestandsinstructie vandaan kwam, welke component de toegang begrenst en wat er verandert als de relevante lesnotitie uit de context ontbreekt.
 
 **Naslag.** Tokens, contextvenster, tools, skills, agentlus en instructiebronnen. Modeltraining, embeddings, RAG, MCP en verschillen tussen lokaal en cloud kunnen als verdieping worden geraadpleegd.
 
-### Ch5 — Een CLI-agent veilig inzetten
+### Ch5 — Codex veilig gebruiken in de editor
 
-**Live demo.** Open Codex CLI in de oefenvault en maak een Git-checkpoint. Laat de agent eerst in leesmodus één lesnotitie en de bijbehorende taakverwijzingen opzoeken. Controleer de werkmap en de Git-status. Geef in de volgende les met beperkte schrijfrechten één expliciete wijziging vrij. Bekijk eerst het wijzigingsvoorstel en controleer na uitvoering de diff. Herstel het testbestand naar het checkpoint.
+**Live demo.** Koppel de officiële Codex-extensie in VS Code of externe Codex via ACP in Zed. Start in de fictieve projectmap met verifieerbare leesmodus. Controleer een bronantwoord en bespreek welke gegevens de dienst verwerkt.
 
-Behandel **workspace** als werkgebied, **sandbox** als technische begrenzing en **goedkeuring** als beslissing over een actie die om toestemming vraagt. Bespreek expliciete en automatische goedkeuring en laat zien dat het effect afhangt van de actieve instelling. Controleer een grens met een onschuldig testbestand in een wegwerpmap. Toon met fictieve broninhoud hoe een agent onverwachte instructies in een notitie kan tegenkomen en laat de opdrachtgrenzen leidend blijven. Gebruik Claude Code en Pi ter vergelijking van dezelfde begrippen. Toets concrete vlaggen, rechten en modi per versie bij de lesuitwerking.
+**Student doet en toont.** Maak een checkpoint, lees in leesmodus een wijzigingsvoorstel en geef één wijziging met een aparte opdracht vrij. Controleer de diff en herstel het testbestand. Onderscheid werkmap, sandbox, goedkeuringsbeleid en eigen vrijgave. Vergelijk een gewone bronzin met een onverwachte instructie in fictieve brondata.
 
-**Student doet en toont.** Benoem vooraf de toegelaten bestanden en acties. Toon de beginsituatie, de gekozen instellingen, de uitgevoerde wijziging, de diff en het gerichte herstel. Motiveer of je een onverwachte actie zou goedkeuren.
+**Keuzeoefening.** Vergelijk een snelle zoekactie in de editor met het verwerken van meerdere notities. Weeg voor dat tweede type taak de handmatige en de agentroute af. Tel de tijd voor opdracht, broncontrole en eventuele correcties mee. Motiveer welke aanpak je zou herhalen.
 
-**Naslag.** Werkmap, sandbox, toestemming, automatische goedkeuring, instructies in brondata, datastromen, logs, netwerktoegang en herstel met Git.
+**Uitwijkroute.** Gebruik Codex CLI in de geïntegreerde terminal als de editorintegratie ontbreekt. Gebruik een lokale voorbeeldsessie met diff wanneer een lesaccount of verifieerbare begrenzing ontbreekt.
 
 ### Ch6 — Geavanceerd prompten en review organiseren
 
@@ -138,7 +130,7 @@ Behandel **workspace** als werkgebied, **sandbox** als technische begrenzing en 
 | Competentie | Eerste toepassing | Hergebruik | Bewijs |
 | --- | --- | --- | --- |
 | 1 · AI-opdracht, data, formaat en verificatie | Ch1 | Ch5–Ch7 en integratie | Herschreven opdracht, gecontroleerde output en datakeuze |
-| 2 · Terminal, paden en bestanden | Ch2 | Ch3, Ch5 en examen | Commando-uitvoer, correcte locatie en gevonden tekst |
+| 2 · Editor, projectmap en bestanden | Ch2 | Ch3, Ch5 en examen | Correcte projectmap, gevonden bronregel en opgeslagen bestanden |
 | 3 · Git-checkpoint, diff en herstel | Ch3 | Ch5–Ch6, integratie en examen | Commit, verklaarde diff en aantoonbaar gericht herstel |
 | 4 · Model, context, agent, harnas, tool en skill | Ch4 | Ch5 en integratie | Gelabeld uitvoeringsspoor en uitleg van de rol van elk onderdeel |
 | 5 · Workspace, sandbox en toestemming | Ch5 | Ch6, integratie en examen | Gekozen instellingen, beoordeling van een actie en gecontroleerde bestandswijziging |
@@ -153,7 +145,7 @@ Behandel **workspace** als werkgebied, **sandbox** als technische begrenzing en 
 | --- | --- | --- |
 | Portfolio | 30% | Opdrachten en controles uit Ch1–Ch7, met korte procesbewijzen bij AI-gebruik |
 | Integratieproject | 30% | Zelfstandige toepassing in week 12, met gecontroleerde wijzigingen en een korte mondelinge verdediging |
-| Individueel praktijkexamen | 40% | Zelfstandige terminal- en Git-basis en veilige inzet van AI op een kleine nieuwe taak |
+| Individueel praktijkexamen | 40% | Zelfstandig werken in de editor en met Git, en veilige inzet van AI op een kleine nieuwe taak |
 
 Deel A van het praktijkexamen (50% van het examen) is zonder AI. De student navigeert naar een oefenvault, vindt een bestand, maakt een lokaal checkpoint en herstelt een ongewenste wijziging. In deel B (50%) stelt de student een afgebakende AI-opdracht op, kiest passende agentinstellingen, controleert de diff en motiveert de eindbeslissing. De beoordelaar krijgt uitsluitend fictief of gesaneerd werkmateriaal en relevant procesbewijs.
 
@@ -161,12 +153,14 @@ Deel A van het praktijkexamen (50% van het examen) is zonder AI. De student navi
 
 De student krijgt een fictieve lesnotitie met taken en verwijzingen naar enkele bestaande notities. Vanuit een lokaal checkpoint stelt de student een opdracht op om de les samen te vatten, het bord bij te werken en relevante links toe te voegen. De student activeert projectafspraken, legt toegestane bestanden en acties vast, laat de resultaten gericht reviewen en levert een gecontroleerde diff op. In de korte verdediging legt de student uit welk deel van het werk het model, de agent en een tool uitvoerden, welke reviewbevinding werd nagekeken en waarom de uiteindelijke wijziging aanvaardbaar is.
 
+De [korte transferopdracht](integratie/leerpad.md) gebruikt een Elektronica-ICT-projectmap buiten Obsidian. De student selecteert de relevante bronnen bij tegenstrijdige afspraken, werkt alleen `openPunten.md` bij en verklaart een bronkeuze en de gecontroleerde diff.
+
 ### Rubric
 
 | Criterium | Voldoende | Sterk |
 | --- | --- | --- |
 | Opdrachtkwaliteit en datakeuze | Doel, relevante context, formaat en criteria zijn duidelijk. Alleen toegelaten oefengegevens worden gebruikt. | De student onderbouwt waarom AI voor deze taak past, welke context nodig is en hoe de gekozen uitvoer verder gebruikt wordt. |
-| Zelfstandige terminal- en Git-basis | Vindt en beheert de juiste bestanden, maakt een checkpoint en verklaart een diff. | Kan een specifieke wijziging veilig herstellen en toont met Git dat ander werk behouden bleef. |
+| Zelfstandig werken met de editor en Git | Vindt en beheert de juiste bestanden, maakt een checkpoint en verklaart een diff. | Kan een specifieke wijziging veilig herstellen en toont met Git dat ander werk behouden bleef. |
 | Agentveiligheid en systeembegrip | Werkt binnen de afgesproken map en acties en licht workspace, sandbox en goedkeuring toe. | Verbindt de ingestelde grenzen met een waargenomen toolactie en motiveert de beslissing bij een onverwacht verzoek. |
 | Review en verificatie | Controleert de relevante output tegen bron, links, taken en diff. | Geeft de reviewer concrete criteria en onderbouwt per relevante bevinding de acceptatie of correctie. |
 | Herbruikbare instructies | Toont een gedeelde afspraak, een projectafspraak en het effect in de oefenvault. | Kan de werkwijze in een nieuwe sessie reproduceren en toelichten welke instructie het gedrag bepaalde. |
@@ -182,8 +176,8 @@ De student krijgt een fictieve lesnotitie met taken en verwijzingen naar enkele 
 | Herhaling, feedback en buffer | 10 |
 | **Totaal** | **138** |
 
-- **Werkplek.** Laptop met Obsidian, een teksteditor, Git en PowerShell op Windows of de beschikbare shell op macOS en Linux. Voorzie bruikbare startbestanden en checkpoints voor elk platform.
-- **Toegang.** De gezamenlijke agentroute gebruikt Codex CLI. Bevestig vóór de lesuitwerking hoe alle studenten toegang krijgen tot de benodigde CLI- en subagentfuncties en welke accounts en instellingen de opleiding kan aanbieden. Voorzie bij tijdelijke uitval een reeds opgenomen sessie en diff waarmee studenten de controle kunnen oefenen. Plan de praktische uitvoering zodra de toegang hersteld is.
+- **Werkplek.** Laptop met Obsidian, VS Code of Zed en Git. Gebruik de geïntegreerde terminal voor de voorgedane Git-commando’s. Voorzie bruikbare startbestanden en checkpoints voor elk platform.
+- **Toegang.** De gezamenlijke agentroute gebruikt Codex in VS Code of Zed. Codex CLI in de geïntegreerde terminal dient als alternatief. Bevestig vóór de lesuitwerking hoe alle studenten toegang krijgen tot de benodigde CLI- en subagentfuncties en welke accounts en instellingen de opleiding kan aanbieden. Voorzie bij tijdelijke uitval een reeds opgenomen sessie en diff waarmee studenten de controle kunnen oefenen. Plan de praktische uitvoering zodra de toegang hersteld is.
 - **Gegevens.** Gebruik fictieve of gesaneerde voorbeelden, inclusief in prompts, remotes, sessielogs en ingeleverd bewijs. Leg voor de gekozen lesaccounts uit welke gegevens naar de aanbieder gaan en welke voorwaarden en bewaartermijnen gelden. Volg het geldende schoolbeleid.
 - **Versies.** Leg bij de lessen vast met welke versies de commando’s en agentmodi zijn getest. Controleer de hoofdroute op Windows, macOS en Linux, inclusief de mogelijkheden voor lees- en schrijfbegrenzing en subagentreview.
 
@@ -193,7 +187,7 @@ Voorzie een mini-vault en checkpoints voor de tussenstappen. Gebruik fictieve le
 
 De leerpaden van [Ch1](Ch1/leerpad.md) tot en met [Ch7](Ch7/leerpad.md) bouwen op elkaar voort. Elk leerpad kan zelfstandig worden doorlopen en heeft Marp-slides voor de live les. Ch3, Ch5 en Ch6 beslaan twee lesweken; Ch4 en Ch7 één week. De bijhorende startbestanden en referentiebestanden staan per hoofdstuk in dezelfde map.
 
-Begin met een proef van Ch1–Ch3 op de drie platformroutes. Test daarna de Codex-route voor Ch4–Ch7 met de beoogde accounts. Beproef daarna het volledige leerpad met een pilot.
+Begin met een proef van Ch1–Ch3 op de drie platformroutes. Kijk in Ch2 hoeveel lestijd studenten nodig hebben om zelfstandig een bron terug te vinden en hun projectmap te hervatten. Als dat vlot lukt, gebruik dan een deel van de tweede editorles voor een zelfstandige variant. Test daarna beide editorintegraties en de Codex-route voor Ch5–Ch7 met de beoogde accounts. Beproef daarna het volledige leerpad met een pilot.
 
 De semesterkeuze, de schoolaccounts en het definitieve evaluatiegewicht en examenformat blijven open voor afstemming met de opleiding. Stem ook de overlap met Git en projectwerk af.
 
@@ -201,5 +195,9 @@ De semesterkeuze, de schoolaccounts en het definitieve evaluatiegewicht en exame
 
 - Obsidian en Markdown in de vault. [Obsidian Help](https://help.obsidian.md/)
 - Basis Git en remotes. [Git-documentatie](https://git-scm.com/doc) en [GitHub Docs](https://docs.github.com/)
-- CLI-agents, toolgedrag en versiegebonden instellingen. [Codex CLI](https://developers.openai.com/codex/cli/), [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview) en [Pi](https://pi.dev/)
+- Editors en agentintegraties. [VS Code](https://code.visualstudio.com/docs), [Codex in de IDE](https://learn.chatgpt.com/docs/ide) en [externe agents in Zed](https://zed.dev/docs/ai/external-agents).
 - Projectinstructies voor agents. [AGENTS.md](https://agents.md/)
+
+## Optioneel — Werken met de terminal
+
+Na het kerntraject kunnen studenten het [optionele leerpad](optioneel/terminal/leerpad.md) volgen. Daar oefenen ze navigeren, zoeken, aanmaken, kopiëren en verplaatsen in PowerShell of de shell van macOS/Linux. De kernhoofdstukken en het examen veronderstellen alleen de opdrachten die in de betrokken hoofdstukken worden getoond.

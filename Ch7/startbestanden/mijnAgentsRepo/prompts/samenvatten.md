@@ -7,7 +7,7 @@ Een afwezige medestudent laten terugvinden wat die moet onthouden, doen en plann
 ## Context
 
 - Gebruik alleen de lesnotitie die ik hieronder noem als bron.
-- De notitie staat in de oefenvault `miniVaultCli`.
+- De notitie staat in de oefenvault `miniVaultOefening`.
 - Andere notities in de vault zijn geen bron voor deze opdracht.
 
 ## Formaat

@@ -54,7 +54,7 @@ style: |
 | Waar | Wat het regelt |
 | --- | --- |
 | `mijnAgentsRepo` buiten de vault | Gedeelde afspraken, journal en prompts |
-| `miniVaultCli` in de vault | Alleen de afspraken voor deze oefenvault |
+| `miniVaultOefening` in de vault | Alleen de afspraken voor deze oefenvault |
 
 **De ene repo reist mee. De andere blijft bij het project.**
 
@@ -64,10 +64,10 @@ style: |
 
 ## Waar zoekt een agent zijn instructies?
 
-| Niveau | Codex CLI | Claude Code |
+| Niveau | Codex | Claude Code |
 | --- | --- | --- |
 | Jouw account | `~/.codex/AGENTS.md` | `~/.claude/CLAUDE.md` |
-| Project | `AGENTS.md` in de werkmap en daarboven | `CLAUDE.md` op dezelfde plaatsen |
+| Project | Instructies van Git-hoofdmap tot startmap | `CLAUDE.md` voor het project |
 | Sessie | je prompt | je prompt |
 
 **Controleer de volgorde per versie in de documentatie.**
@@ -82,7 +82,7 @@ style: |
 - Bij tegenspraak geldt het bestand het dichtst bij de werkmap.
 - Start je buiten de vault, dan leest hij de vaultafspraken niet.
 
-**Een afspraak werkt alleen op de plaats waar de agent start.**
+**Een persoonlijke repo naast de vault wordt niet automatisch gevonden.**
 
 <!-- Dit is de kern van de test in stap 8. Laat studenten voorspellen wat er gebeurt als ze de agent in mijnAgentsRepo starten en naar de vault laten schrijven. -->
 
@@ -93,7 +93,7 @@ style: |
 | Soort | Voorbeeld | Waar |
 | --- | --- | --- |
 | Gedeeld | Verzin geen datums. | `mijnAgentsRepo/AGENTS.md` |
-| Lokaal | Het bord is `bord.md`. | `miniVaultCli/AGENTS.md` |
+| Lokaal | Het bord is `bord.md`. | `miniVaultOefening/AGENTS.md` |
 | Eenmalig | Vat deze les samen. | In je prompt |
 
 <!-- Laat studenten één eigen voorbeeld per soort opschrijven. Zo wordt duidelijk wat je niet in de prompt hoeft te herhalen. -->
@@ -113,7 +113,7 @@ mijnAgentsRepo/
 
 **Drie bestanden, elk met één taak.**
 
-<!-- Volg stap 3 van Ch7/leerpad.md. Laat de map buiten miniVaultCli aanwijzen voor iemand iets aanmaakt. -->
+<!-- Volg stap 3 van Ch7/leerpad.md. Laat de map buiten miniVaultOefening aanwijzen voor iemand iets aanmaakt. -->
 
 ---
 
@@ -192,9 +192,9 @@ Met datum en project in de kop.
 - Schrijf `deadline niet vermeld` als de bron geen deadline geeft.
 ```
 
-**Plaats dit in de hoofdmap van `miniVaultCli`.**
+**Plaats dit in de hoofdmap van `miniVaultOefening`.**
 
-<!-- Toon de template vaultAgents.md. Benadruk dat de gedeelde regels gekopieerd worden, omdat de agent alleen binnen zijn werkmap leest. -->
+<!-- Toon de template vaultAgents.md. Codex ontdekt de gedeelde regels in de afzonderlijke repo niet automatisch; neem de relevante regels op in de vault. -->
 
 ---
 
@@ -212,7 +212,10 @@ Met datum en project in de kop.
 
 ## Checkpoint vóór de test
 
+Ga terug naar het editorvenster van de oefenvault.
+
 ```text
+git rev-parse --show-toplevel
 git add AGENTS.md
 git commit -m "Werkafspraken voor de oefenvault"
 git status
@@ -226,16 +229,16 @@ git status
 
 ## Nieuwe sessie, dezelfde vraag
 
-Begin van een vers bord uit Ch6 en leg een checkpoint vast.
+Begin van een vers bord uit Ch6. Start Codex in VS Code of Zed in leesmodus.
 
 ```text
 Noem eerst de lokale afspraken die in deze map gelden.
 Controleer of de drie taken uit lesnotitiesPresentatie.md
-in het bord staan. Voeg alleen een ontbrekende taak toe
-en maak geen dubbel. Wijzig alleen het bord.
+in het bord staan. Stel alleen ontbrekende taken voor.
+Noem het doelbestand en de kop. Wijzig nog niets.
 ```
 
-**Start in de hoofdmap van de vault.**
+**Geef de beoordeelde bordwijziging afzonderlijk vrij.**
 
 <!-- Laat de sessie echt opnieuw starten. Een lopende sessie heeft de oude context al. Vraag de agent eerst de afspraken te noemen, zodat je ziet welk bestand gelezen is. -->
 
@@ -292,7 +295,7 @@ git restore -- bord.md
 ## Uitbreiding · symlink
 
 ```text
-cd ~/Documents/anderProject
+pwd
 ln -s ../mijnAgentsRepo/AGENTS.md ./AGENTS.md
 ```
 

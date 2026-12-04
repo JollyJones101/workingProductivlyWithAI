@@ -1,6 +1,6 @@
 # Les 2 · Presenteren en feedback verwerken
 
-Fictieve lesnotities voor de demo. Deze les volgt op de les over een groepspresentatie. Kopieer dit bestand naar de hoofdmap van `miniVaultCli`.
+Fictieve lesnotities voor de demo. Deze les volgt op de les over een groepspresentatie. Kopieer dit bestand naar de hoofdmap van `miniVaultOefening`.
 
 ## Terugblik
 

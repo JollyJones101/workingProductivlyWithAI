@@ -1,24 +1,24 @@
 # Ch4 — Onderdelen van een AI-systeem
 
-In Ch3 heb je `miniVaultCli` onder Git geplaatst en een checkpoint vastgelegd. In Ch5 laat je een CLI-agent zelf binnen die vault werken. Voor je een agent toestemming geeft, moet je weten uit welke onderdelen zo'n systeem bestaat en welk onderdeel op elk moment iets doet.
+In Ch2 zag je hoe de docent een agent liet opzoeken wanneer en waar het feedbackoverleg plaatsvindt. Je vergeleek het antwoord met de bronzin. In Ch3 legde je de oefenvault vast met Git. Vandaag keer je terug naar dezelfde zoekvraag en onderzoek je wat er tussen de opdracht en het antwoord gebeurt.
 
-In dit leerpad volg je één voorbereide zoektaak van opdracht tot toolresultaat. Je labelt elk onderdeel en verklaart waarom het antwoord verandert wanneer de bron uit de context verdwijnt. Je hebt geen account, sleutel of netwerkverbinding nodig.
+Je labelt elk onderdeel in een voorbereid spoor en verklaart waarom het antwoord verandert wanneer de bron uit de context verdwijnt. Bekijk zo nodig de [opdracht en voorbereide uitvoer uit Ch2](../Ch2/startbestanden/voorbeeldAgentZoekactie.md). Je hebt geen account, sleutel of netwerkverbinding nodig.
 
 - [Uitvoeringsspoor met labels om in te vullen](startbestanden/uitvoeringsspoor.md)
-- [Skill met de aanpak](startbestanden/skills/deadlineOverzicht/SKILL.md)
+- [Skill met de aanpak](startbestanden/skills/afspraakBronControle/SKILL.md)
 - [Controleversie van het spoor](referentie/uitvoeringsspoor-ingevuld.md)
 - [Naslag over de begrippen](referentie/begrippen.md)
 
 | Bestand | Wat vind je erin? |
 | --- | --- |
 | `startbestanden/uitvoeringsspoor.md` | De voorbereide sessie, met lege labels |
-| `startbestanden/skills/deadlineOverzicht/SKILL.md` | Herbruikbare instructies voor de aanpak |
+| `startbestanden/skills/afspraakBronControle/SKILL.md` | Herbruikbare instructies voor het vinden van een afspraak en de bronzin |
 | `referentie/uitvoeringsspoor-ingevuld.md` | Dezelfde sessie met de labels en het waarom |
 | `referentie/begrippen.md` | Definities, tokens, contextvenster, agentlus en verdieping |
 
 ## 1. Hervat bij je Git-checkpoint
 
-Je vertrekt van de vault zoals je die in Ch3 hebt bewaard. Open een terminal in `miniVaultCli` en controleer de toestand.
+Je vertrekt van de vault zoals je die in Ch3 hebt bewaard. Open `miniVaultOefening` in je editor en controleer de toestand in de geïntegreerde terminal zoals in [Ch3](../Ch3/leerpad.md).
 
 **Windows PowerShell**
 
@@ -53,7 +53,7 @@ Zes begrippen komen in elke agenttaak terug. Lees ze één keer aandachtig; daar
 | **Agent** | Beslist in een lus wat de volgende stap is: een tool gebruiken, een resultaat lezen of antwoorden. |
 | **Harnas** | Het programma rond het model. Het draait de lus, stelt de context samen, biedt tools aan en begrenst de rechten. |
 | **Tool** | Eén afgebakende functie, bijvoorbeeld een bestand lezen of in een map zoeken. De tool voert uit; het model vraagt aan. |
-| **Skill** | Herbruikbare instructies die het harnas in de context laadt om de aanpak te sturen. Een skill voert niets uit. |
+| **Skill** | Een pakket herbruikbare instructies om de aanpak te sturen. De skill van deze oefening bestaat uit tekst die in de context wordt opgenomen. |
 
 Drie begrippen bepalen hoe groot en hoe bruikbaar de context is:
 
@@ -67,14 +67,15 @@ Drie begrippen bepalen hoe groot en hoe bruikbaar de context is:
 
 Open [`startbestanden/uitvoeringsspoor.md`](startbestanden/uitvoeringsspoor.md). De sessie is vooraf voorbereid, zodat je je op de onderdelen kunt concentreren in plaats van op de installatie van een agent.
 
-De taak luidt:
+Je volgt dezelfde taak als in Ch2:
 
 ```text
-Maak een overzicht van de drie taken uit deze vault. Zet bij elke taak
-de deadline zoals die in de bron staat, of 'deadline niet vermeld'.
+Zoek in lesnotities.md wanneer en waar het feedbackoverleg plaatsvindt.
+Geef de datum, het begin- en einduur, het lokaal en de letterlijke bronzin.
+Meld het als je de afspraak niet kunt bevestigen. Wijzig geen bestanden.
 ```
 
-Het bestand bevat twee sporen. **Spoor A** werkt met de skill en met toegang tot de hele vault. **Spoor B** werkt met dezelfde opdracht, maar zonder `lesnotities.md` in de workspace. Lees beide sporen volledig door voordat je iets invult.
+Het bestand bevat twee sporen. **Spoor A** werkt met de skill en kan de lesnotitie lezen. **Spoor B** krijgt dezelfde opdracht en kan alleen `To-do.md` lezen. Lees beide sporen volledig door voordat je iets invult.
 
 **Controlepunt.** Je kunt de taak in één zin herhalen en aanduiden waar spoor B verschilt van spoor A.
 
@@ -105,12 +106,12 @@ Het onderscheid is belangrijk. Het model doet één voorstel per beurt. De agent
 
 Vul stap 4, 5, 8 en 10 in.
 
-- In stap 4 controleert het harnas de rechten. Lezen mag, schrijven niet. Daarna voert het de actie uit.
+- In stap 4 controleert het harnas de rechten. Lezen mag, schrijven niet. Daarna roept het harnas de leesfunctie aan.
 - In stap 5 geeft de leesfunctie de inhoud van `lesnotities.md` terug. Dat is de **tool**.
 - In stap 8 voert de zoekfunctie de tweede actie uit. Ook dat is een tool.
 - In stap 10 stopt het harnas de lus en toont het antwoord.
 
-De begrenzing zit bij het harnas, niet bij het model en niet bij de tool. Een tool doet alleen wat het harnas toelaat. Daarom kun je in Ch5 met dezelfde agent veilig werken door de workspace en de rechten in te stellen.
+In dit spoor bewaakt het harnas de ingestelde leesgrens. In Ch5 controleer je de werkmap, de technische rechten en het goedkeuringsbeleid vóór je een eigen sessie gebruikt.
 
 **Controlepunt.** Je kunt aanwijzen welk onderdeel de toegang tot de bestanden begrenst en welk onderdeel de bestandsinhoud levert.
 
@@ -118,24 +119,25 @@ De begrenzing zit bij het harnas, niet bij het model en niet bij de tool. Een to
 
 Vul stap 6 in en lees de skill in stap 2 opnieuw.
 
-- De skill staat in stap 2. Ze is geen aparte stap in de lus, maar een tekstblok in de context. Ze bepaalde de volgorde: eerst de bron lezen, dan één rij per taak.
+- De skill staat in stap 2 als tekstblok in de context. Ze geeft een aanpak mee: lees eerst de notitie, zoek de precieze afspraakzin en citeer die bij het antwoord.
 - Het **toolresultaat** is de inhoud die na stap 5 terug in de context komt. In stap 6 staat dat expliciet.
 
-Vergelijk de skill met de systeeminstructie. De systeeminstructie zegt «noem geen datum die niet in een bestand staat». De skill zegt hoe je te werk gaat. Beide zijn instructies, maar ze komen uit een andere bron en hebben een ander doel.
+Vergelijk de skill met de systeeminstructie. De systeeminstructie vraagt een antwoord op basis van de beschikbare bron. De skill geeft de concrete aanpak voor dit type zoekvraag.
 
-**Controlepunt.** Je kunt uitleggen waarom de skill geen tool is. Een skill voert niets uit; ze verandert alleen wat het model in de context leest.
+**Controlepunt.** Je kunt in het spoor de instructie aanwijzen en tonen welke tool de bestandsactie uitvoert.
 
 ## 8. Vergelijk met de controleversie
 
 Open [`referentie/uitvoeringsspoor-ingevuld.md`](referentie/uitvoeringsspoor-ingevuld.md). Vergelijk je labels stap voor stap.
 
-Het verwachte overzicht uit spoor A ziet er zo uit:
+Spoor A levert dezelfde afspraak op als de docentdemo:
 
-| Taak | Deadline volgens de bron |
+| Onderdeel | Wat de bron bevestigt |
 | --- | --- |
-| 1 · Voorstel voor één dia plaatsen | Dinsdag 8 december 2026, 18.00 uur |
-| 2 · Feedback op je eigen voorstel lezen | Woensdag 9 december 2026, 12.00 uur |
-| 3 · Gekozen feedback verwerken | deadline niet vermeld |
+| Afspraak | Feedbackoverleg |
+| Datum en tijd | Woensdag 9 december 2026 van 14.00 tot 14.30 uur |
+| Plaats | B204 |
+| Bron | De precieze afspraakzin in `lesnotities.md` |
 
 Wijk je af, zoek dan in de controleversie de reden op. Een veelgemaakte fout is stap 4 bij de tool plaatsen. De tool voert uit, maar het harnas beslist eerst of de actie mag.
 
@@ -143,15 +145,15 @@ Wijk je af, zoek dan in de controleversie de reden op. Een veelgemaakte fout is 
 
 ## 9. Haal de lesnotitie uit de context
 
-Lees spoor B opnieuw. De workspace bevat alleen `agenda.md` en `samenvatting.md`. De agent vraagt `lesnotities.md` op, het harnas weigert en de zoekactie vindt geen deadline.
+Lees spoor B opnieuw. De agent kan alleen `To-do.md` lezen. Het harnas weigert de aanvraag voor `lesnotities.md`. De zoekactie vindt in `To-do.md` wel de deadline om de feedback te lezen.
 
-Het model schrijft dan bij alle drie de taken `deadline niet vermeld`. Dat is plausibel, maar fout voor taak 1 en taak 2.
+Het model gebruikt die deadline ten onrechte als starttijd van het overleg.
 
-1. Vergelijk het antwoord uit spoor B met de bron. Noteer welke twee taken een deadline hebben.
+1. Vergelijk het antwoord uit spoor B met de bron. Noteer wat er om 12.00 uur verwacht wordt en wanneer het overleg begint.
 2. Leg uit welk onderdeel de lesnotitie buiten de context hield.
-3. Leg uit waarom het model geen technische fout maakte.
+3. Schrijf als vervangend antwoord wat je met de beschikbare informatie wél kunt zeggen en wat onbevestigd blijft.
 
-Wat het model niet in de context heeft, kan het niet weten. Het vult de leemte met waarschijnlijke tekst. Daarom controleer je elk agentresultaat tegen de bron, ook als het antwoord netjes geformatteerd is.
+De toegangscontrole werkte zoals ingesteld. De fout zit in de gevolgtrekking uit de informatie die overbleef. Een goed antwoord meldt dat het de afspraak niet kan bevestigen zolang de lesnotitie ontbreekt.
 
 **Controlepunt.** Je kunt in één zin zeggen wat er ontbrak en welk onderdeel dat veroorzaakte.
 
@@ -161,11 +163,11 @@ Beantwoord de drie vragen onderaan het uitvoeringsspoor schriftelijk.
 
 | Vraag | Waar je het antwoord vindt |
 | --- | --- |
-| Waar kwam «lees eerst de bron» vandaan? | De skill `deadlineOverzicht`, geladen door het harnas |
-| Welk onderdeel begrenst de toegang? | Het harnas, via de workspace en de rechten |
-| Waarom is spoor B fout zonder modelfout? | De context miste de bron; het model vulde de leemte op |
+| Waar kwam «lees eerst de bron» vandaan? | De skill `afspraak-bron-controle`, geladen door het harnas |
+| Welk onderdeel bewaakt de leesgrens in dit spoor? | Het harnas past de ingestelde rechten toe |
+| Waarom kan spoor B de afspraak niet bevestigen? | De context bevat alleen een taakdeadline, zonder de gevraagde bronzin |
 
-Instructies kunnen uit meerdere lagen komen: de systeeminstructie van het harnas, een skill, jouw opdracht, een toolresultaat en vanaf Ch7 een projectinstructie zoals `AGENTS.md`. Wijs bij een resultaat altijd de bron van de aanpak aan.
+Instructies kunnen komen uit de systeeminstructie, een skill, jouw opdracht en vanaf Ch7 een projectinstructie zoals `AGENTS.md`. Een toolresultaat zoals de gevonden lesnotitie levert in deze oefening bronmateriaal voor het antwoord.
 
 **Controlepunt.** Je kunt voor elk van de drie vragen een bron of onderdeel aanwijzen, niet alleen een vermoeden.
 
@@ -177,24 +179,36 @@ Open `procesbewijs.md` in je vault en voeg een korte Ch4-sectie toe. Je hoeft ni
 ## Ch4 · Onderdelen van een AI-systeem
 
 - Gelabeld spoor: opdracht, context, model, agent, harnas, tool, skill, toolresultaat.
-- Instructiebron van de aanpak: de skill `deadlineOverzicht`.
-- Begrenzing: het harnas bepaalde de workspace en de leesrechten.
-- Zonder `lesnotities.md` in de context gaf het model `deadline niet vermeld` bij alle taken; taak 1 en 2 hebben wel een deadline.
+- Instructiebron van de aanpak: de skill `afspraak-bron-controle`.
+- Begrenzing: het harnas paste de ingestelde leesrechten toe.
+- Zonder `lesnotities.md` gebruikte het model de taakdeadline van 12.00 uur ten onrechte als starttijd. De afspraak begint om 14.00 uur.
 ```
 
-**Eindcontrole.** Je kunt de zes onderdelen aanwijzen in één uitvoeringsspoor, uitleggen waar een bestandsinstructie vandaan kwam en benoemen welk onderdeel de toegang begrenst. Bewaar `miniVaultCli` op dezelfde plaats. In [Ch5](../Ch5/leerpad.md) laat je een CLI-agent zelf een afgebakende leesopdracht uitvoeren en stel je de grenzen in.
+Controleer dat alleen `procesbewijs.md` is gewijzigd. Maak daarvan een apart lokaal checkpoint, zodat je in Ch5 ziet welke verschillen van de agent komen. Werk je in dit hoofdstuk zonder eigen Git-repo, bewaar dan je procesbewijs en maak vóór Ch5 een oefenrepo met [Ch3](../Ch3/leerpad.md).
+
+```text
+git status --short
+git add -- procesbewijs.md
+git diff --cached --name-only
+git commit -m "Ch4: procesbewijs toevoegen"
+git status --short
+```
+
+Commit zodra alleen `procesbewijs.md` klaarstaat. De laatste statusopdracht geeft daarna geen uitvoer.
+
+**Eindcontrole.** Je kunt de zes onderdelen aanwijzen in één uitvoeringsspoor, uitleggen waar een bestandsinstructie vandaan kwam en benoemen welk onderdeel de toegang begrenst. Bewaar `miniVaultOefening` op dezelfde plaats. In [Ch5](../Ch5/leerpad.md) koppel je Codex aan VS Code of Zed en voer je een afgebakende leesopdracht uit.
 
 ## Als een opdracht anders loopt
 
 | Situatie | Wat controleer je? |
 | --- | --- |
 | Je hebt geen werkende Git-repo. | Sla stap 1 over en controleer alleen de bestanden. Het hoofdstuk gebruikt een voorbereide sessie, geen eigen repo. |
-| Je kunt de CLI-sessie niet openen. | Lees het spoor als tekst. Alle stappen staan uitgeschreven; je hebt geen agent nodig om te labelen. |
+| Je wilt de sessie live openen. | Lees het spoor als tekst. Alle stappen staan uitgeschreven. In Ch5 voer je zelf een leesopdracht uit. |
 | Je twijfelt tussen model en agent. | Het model levert één voorstel per beurt. De agent is de lus die het voorstel opvolgt en opnieuw laat beslissen. |
 | Je twijfelt tussen harnas en tool. | Het harnas bepaalt de regels en de rechten. De tool is één concrete functie binnen die regels. |
 | Je twijfelt tussen skill en tool. | Een skill is tekst met instructies. Een tool voert een actie uit. |
 | Je antwoord wijkt af van de controleversie. | Zoek de reden per stap op in `referentie/uitvoeringsspoor-ingevuld.md`. Een verdedigbaar alternatief mag, als je het kunt uitleggen. |
-| Spoor B geeft een ander antwoord dan je verwachtte. | Controleer welke bestanden in de workspace zaten. Ontbreekt de bron, dan kan het model de deadline niet kennen. |
+| Spoor B geeft een ander antwoord dan je verwachtte. | Controleer welke bestanden de agent mocht lezen. In `To-do.md` staat een taakdeadline. Voor de gevraagde afspraak heb je de bronzin uit `lesnotities.md` nodig. |
 
 ## Tijdens de live les
 
@@ -202,7 +216,7 @@ De docent toont de voorbereide sessie stap voor stap. Vul zelf de labels in en w
 
 | Verstreken tijd | Stappen |
 | --- | --- |
-| 0–30 min | 1–2 · Hervatten en de zes onderdelen |
+| 0–30 min | 1–2 · Zoekactie uit Ch2 hernemen en de zes onderdelen benoemen |
 | 30–70 min | 3–4 · Spoor lezen, opdracht en context labelen |
 | 70–110 min | 5–7 · Model, agent, harnas, tool, skill en toolresultaat |
 | 110–125 min | Pauze |

@@ -2,7 +2,7 @@
 
 In Ch5 liet je één agent één afgebakende wijziging uitvoeren. Je bekeek eerst het voorstel, controleerde daarna de diff en herstelde wat niet klopte. Nu krijgt de agent een grotere opdracht met drie deelresultaten: een studiefiche, een bijgewerkt Kanban-bord en een voorstel voor links. Je splitst die opdracht op, bakent de rollen af en laat een tweede, onafhankelijke reviewer controleren. Daarna beslis je zelf welke correcties meegaan.
 
-Je werkt in `miniVaultCli`, de oefenvault die je in Ch2 aanmaakte en in Ch3 onder Git plaatste. De vault heeft een checkpoint. Je voegt in deze twee weken twee bestanden toe: een tweede fictieve les en een Kanban-bord.
+Je werkt in `miniVaultOefening`, de oefenvault die je in Ch2 aanmaakte en in Ch3 onder Git plaatste. De vault heeft een checkpoint. Je voegt in deze twee weken twee bestanden toe: een tweede fictieve les en een Kanban-bord.
 
 - [Week 9 · Uitvoeren en zelf controleren](#week-9--uitvoeren-en-zelf-controleren)
 - [Week 10 · Onafhankelijk reviewen en beslissen](#week-10--onafhankelijk-reviewen-en-beslissen)
@@ -22,7 +22,7 @@ Je werkt in `miniVaultCli`, de oefenvault die je in Ch2 aanmaakte en in Ch3 onde
 
 Een **checkpoint** is een commit waarvan je later de diff kunt bekijken. De reviewer heeft een vaste baseline nodig. Zonder checkpoint weet je niet welke regels de agent heeft toegevoegd en welke al in de vault stonden.
 
-1. Open je terminal en ga naar de hoofdmap van `miniVaultCli`. Controleer je werkmap en de Git-status.
+1. Open de hoofdmap van `miniVaultOefening` in VS Code of Zed. Open de geïntegreerde terminal en controleer met `git rev-parse --show-toplevel` of de Git-hoofdmap overeenkomt met de geopende map. Begin bij een schone Git-status, zoals aan het eind van [Ch5](../Ch5/leerpad.md).
 2. Kopieer [`lesnotitiesPresentatie.md`](startbestanden/lesnotitiesPresentatie.md) en [`bord.md`](startbestanden/bord.md) naar de hoofdmap van de vault. Kopieer [`reviewPrompt.md`](startbestanden/reviewPrompt.md) ook naar de vault. Dat laatste bestand is nog een template; je vult het in week 10 aan.
 3. Controleer dat de drie bestanden naast `lesnotities.md` staan en dat `git status` hen als nieuwe bestanden toont.
 
@@ -98,7 +98,7 @@ Een goede uitvoeringsprompt bevat meer dan een doel. Ze legt ook vast welke cont
 Maak `uitvoeringsPrompt.md` in de vault en vul de bouwstenen in. Gebruik dit skelet en vervang de delen tussen vierkante haken.
 
 ```text
-Rol: Je bent een uitvoerende agent in de oefenvault miniVaultCli.
+Rol: Je bent een uitvoerende agent in de oefenvault miniVaultOefening.
 
 Doel: [wat de agent moet opleveren]
 
@@ -146,7 +146,7 @@ git commit -m "Ch6: uitvoeringsprompt"
 
 ### 4. Laat de agent eerst plannen en dan uitvoeren
 
-Start je CLI-agent in de hoofdmap van `miniVaultCli`, zoals in Ch5. Geef de prompt uit `uitvoeringsPrompt.md`. De agent toont eerst een plan.
+Start een nieuwe lokale Codex-sessie voor `miniVaultOefening`, in de Codex-zijbalk van VS Code of als **External Agent** in Zed. Gebruik de modus voor alleen lezen uit [Ch5](../Ch5/leerpad.md#3-stel-de-leesgrens-in-vóór-je-de-opdracht-verstuurt). Is die modus in je editor niet verifieerbaar, gebruik de [CLI-route](../Ch5/startbestanden/leesMij.md#codex-cli-in-de-geïntegreerde-terminal) in de geïntegreerde terminal. Geef de prompt uit `uitvoeringsPrompt.md` en vraag eerst het plan.
 
 Controleer het plan vóór je goedkeurt:
 
@@ -155,7 +155,7 @@ Controleer het plan vóór je goedkeurt:
 - Blijft hij binnen de twee toegelaten bestanden?
 - Gebruikt hij `lesnotitiesPresentatie.md` als inhoudelijke bron?
 
-Keur daarna alleen de toegelaten wijzigingen goed. Bekijk na de uitvoering wat er veranderd is.
+Kies pas na je controle een modus die binnen de workspace mag schrijven. Stuur in een tweede bericht dat de agent het beoordeelde plan mag uitvoeren en alleen `bord.md` en `studiefichePresentatie.md` mag wijzigen. Weiger verzoeken om ruimere rechten. Bekijk na de uitvoering in de geïntegreerde terminal wat er veranderd is.
 
 ```bash
 git status --short
@@ -164,6 +164,8 @@ git diff -- bord.md
 ```
 
 `studiefichePresentatie.md` is nieuw en staat nog niet in Git. `git diff` toont dat bestand dus niet. Open het rechtstreeks in je editor. `git diff -- bord.md` toont de regels die in het bord zijn toegevoegd of verwijderd.
+
+Werk je zonder agentaccount, zet dan zelf de studiefiche en het bord uit de bijlage van het [voorbeeldreviewverslag](referentie/voorbeeldReview.md#bijlage--beoordeeld-resultaat) in je oefenkopie. Sla de voorbeeldwijziging aan `To-do.md` over. Laat de fouten in de twee oefenbestanden staan voor de review en noteer dat je de uitvoer hebt nagebootst.
 
 **Controlepunt.** Alleen `studiefichePresentatie.md` en `bord.md` zijn gewijzigd. Is er een bestand buiten de lijst gewijzigd, noteer dat als bevinding voor de review; corrigeer het nog niet. Het plan noemde minstens één risico uit de les. Je kunt de nieuwe studiefiche openen en de gewijzigde bordregels aanwijzen.
 
@@ -180,7 +182,7 @@ Een eerste resultaat ziet er vaak overtuigend uit. Controleer het toch regel per
 | Verzonnen taken | Bord | Elke bordtaak komt uit een les of uit `To-do.md` |
 | Links | Studiefiche | Elk doel bestaat en is relevant |
 
-Zoek de dubbele taak en test de dode link. Gebruik je zoekcommando uit Ch2.
+Open `bord.md` in je editor en zoek binnen het bestand naar «Lees de feedback» met **Ctrl+F** of **Cmd+F**. Bekijk hoeveel overeenkomsten in het bord staan. Zoek daarna `presentatierichtlijnen.md` met de bestandszoeker van je editor. Geen resultaat is hier de verwachte uitkomst. Zoek ook desgewenst via de geïntegreerde terminal:
 
 **macOS en Linux**
 
@@ -233,7 +235,7 @@ Voeg in de prompt de korte hash van je agentresultaat en de uitvoer van de diff 
 
 ### 8. Laat een subagent onafhankelijk reviewen
 
-Start een **aparte sessie** of een subagent. Geef hem alleen de reviewprompt, de bron en de diff. Laat hem niet verderwerken in het gesprek waarin de agent het resultaat maakte. Die scheiding is de kern van de oefening.
+Gebruik een **subagent** voor de review als jouw Codex-sessie die mogelijkheid aanbiedt. Geef de reviewer alleen de reviewprompt, de bron en de diff. Kun je geen subagent apart begrenzen of ondersteunt jouw editorroute dat niet, open dan een nieuwe lokale Codex-sessie in leesmodus in de editor of via de CLI-route uit Ch5. Gebruik het gesprek van de uitvoerende agent alleen voor de uitvoering. De reviewer krijgt de bron en de diff als afzonderlijke opdracht. Zonder toegang kun je dezelfde criteria handmatig doorlopen en in je procesbewijs vermelden welke route je volgde.
 
 Vraag per bevinding:
 
@@ -280,12 +282,12 @@ Voer de correcties uit. Dat mag manueel of met een nieuwe, eng afgebakende agent
 
 ```bash
 git restore --source=HEAD~1 -- To-do.md
-git diff --stat
+git diff HEAD~1 -- To-do.md
 ```
 
 Controleer na elke correctie opnieuw de diff. Een correctie mag geen nieuwe afwijking invoeren.
 
-**Controlepunt.** Elke aanvaarde bevinding is uitgevoerd. Elke afgewezen bevinding heeft een reden die je aan de bron kunt uitleggen. `git status` toont geen wijziging in de bron- of taakbestanden.
+**Controlepunt.** Elke aanvaarde bevinding is uitgevoerd. Elke afgewezen bevinding heeft een reden die je aan de bron kunt uitleggen. Vergelijk een hersteld bestand met de commit van vóór de agentwijziging. Tegenover de laatste commit kan Git het herstel nog als wijziging tonen.
 
 Een uitgewerkt voorbeeld van de beslissing en het gecorrigeerde resultaat staat in [`referentie/voorbeeldCorrectie.md`](referentie/voorbeeldCorrectie.md).
 

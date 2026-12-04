@@ -9,35 +9,35 @@ Start met het [leerpad](Ch1/leerpad.md). Je kunt alle stappen zelfstandig doorlo
 - [Mini-vault met fictieve lesnotities](Ch1/startbestanden/miniVault/)
 - [Ondersteunende Marp-slides](Ch1/cursus/slides.md)
 
-Studenten bouwen tijdens de demonstratie mee. Ze gebruiken één fictieve lesnotitie over een groepspresentatie om `samenvatting.md`, `To-do.md` en `agenda.md` te vullen. Bewaar de map. Ch2 gebruikt dezelfde bestanden om terminalnavigatie te oefenen.
+Studenten bouwen tijdens de demonstratie mee. Ze gebruiken één fictieve lesnotitie over een groepspresentatie om `samenvatting.md`, `To-do.md` en `agenda.md` te vullen. Bewaar de map. In Ch2 open je dezelfde bestanden in een editor.
 
-## Ch2 — Werken met de terminal
+## Ch2 — Werken in VS Code en Zed
 
-Volg het [leerpad](Ch2/leerpad.md) in twee lessen of zelfstandig. Maak een oefenkopie van je Ch1-vault. In week 2 vind je via de terminal een passage in de lesnotities. In week 3 maak je een voorbereiding voor het feedbackoverleg en verplaats je een kopie naar het archief.
+Volg het [leerpad](Ch2/leerpad.md) in twee lessen of zelfstandig. Open een oefenkopie van je Ch1-vault als projectmap. Zoek, bewerk en organiseer de Markdown-bestanden in VS Code of Zed. Vergelijk je eigen zoekresultaat met een korte agentdemo. Je gebruikt de geïntegreerde terminal kort als voorbereiding op Git.
 
 - [Referentievault als je Ch1-vault nog niet klaar is](Ch1/referentie/)
-- [Ondersteunende Marp-slides voor beide weken](Ch2/cursus/slides.md)
+- [Ondersteunende Marp-slides](Ch2/cursus/slides.md)
 
 ## Ch3 — Basis Git
 
-Volg het [leerpad](Ch3/leerpad.md) in twee lessen of zelfstandig. Je plaatst `miniVaultCli` onder lokaal versiebeheer, leest een diff en herstelt gericht één ongewenste wijziging. De remote op GitHub is een demonstratie door de docent; de kernopdracht werkt zonder account.
+Volg het [leerpad](Ch3/leerpad.md) in twee lessen of zelfstandig. Je plaatst `miniVaultOefening` onder lokaal versiebeheer, leest een diff en herstelt gericht één ongewenste wijziging. De remote op GitHub is een demonstratie door de docent; de kernopdracht werkt zonder account.
 
 - [Ondersteunende Marp-slides](Ch3/cursus/slides.md)
 - [Verwachte Git-uitvoer](Ch3/referentie/verwachteUitvoer.md) en [naslag over Git en GitHub](Ch3/referentie/naslagGit.md)
 
 ## Ch4 — Onderdelen van een AI-systeem
 
-Volg het [leerpad](Ch4/leerpad.md) in één les of zelfstandig. Je volgt een voorbereide zoektaak en labelt het model, de context, de agent, het harnas, de tool en de skill. Je hebt geen account of netwerkverbinding nodig.
+Volg het [leerpad](Ch4/leerpad.md) in één les of zelfstandig. Je neemt de zoekdemo uit Ch2 opnieuw op en labelt in een voorbereid spoor het model, de context, de agent, het harnas, de tool en de skill. Je hebt geen account of netwerkverbinding nodig.
 
 - [Ondersteunende Marp-slides](Ch4/cursus/slides.md)
 - [Voorbereide sessie](Ch4/startbestanden/uitvoeringsspoor.md) en [controleversie](Ch4/referentie/uitvoeringsspoor-ingevuld.md)
 
-## Ch5 — Een CLI-agent veilig inzetten
+## Ch5 — Codex veilig gebruiken in je editor
 
-Volg het [leerpad](Ch5/leerpad.md) in twee lessen of zelfstandig. In week 7 laat je Codex CLI alleen lezen binnen de oefenvault. In week 8 geef je één welomschreven wijziging vrij, beoordeel je de diff en herstel je het checkpoint. Workspace, sandbox en goedkeuring staan centraal.
+Volg het [leerpad](Ch5/leerpad.md) in twee lessen of zelfstandig. Koppel Codex aan VS Code of start Codex als externe agent in Zed. Controleer de werkmap en de rechten, geef één wijziging vrij en herstel die met Git. Vergelijk hoeveel tijd je kwijt bent met en zonder agent, inclusief controle en correcties.
 
 - [Ondersteunende Marp-slides](Ch5/cursus/slides.md)
-- [Startbestanden en klaarzetinstructie](Ch5/startbestanden/leesMij.md)
+- [Startbestanden en CLI-route](Ch5/startbestanden/leesMij.md) en [voorbeeldsessie zonder account](Ch5/startbestanden/voorbeeldSessie.md)
 
 ## Ch6 — Geavanceerd prompten en review organiseren
 
@@ -52,3 +52,11 @@ Volg het [leerpad](Ch7/leerpad.md) in één les of zelfstandig. Je maakt buiten 
 
 - [Ondersteunende Marp-slides](Ch7/cursus/slides.md)
 - [Templates voor de persoonlijke repo en de vault](Ch7/startbestanden/)
+
+## Week 12 — Integratieproef
+
+De [integratieproef in het cursusvoorstel](cursusvoorstel.md#integratieproef-in-week-12) brengt de vaardigheden samen in de vault. Volg voor de korte toepassing buiten Obsidian het [leerpad bij het projectlogboek](integratie/leerpad.md).
+
+## Optioneel — Werken met de terminal
+
+Het [optionele leerpad](optioneel/terminal/leerpad.md) oefent uitgebreidere bestandsbewerkingen in PowerShell, macOS en Linux. Gebruik een aparte oefenkopie. [Ondersteunende Marp-slides](optioneel/terminal/cursus/slides.md)

@@ -1,22 +1,32 @@
-# Ch2 — Werken met de terminal
+# Ch2 — Werken in VS Code en Zed
 
-Je groepsgenoten vragen je waar het feedbackoverleg doorgaat. In Ch1 zette je de afspraak in je agenda. Nu zoek je de bronzin in je mini-vault via de terminal. Daarna maak je een korte voorbereiding voor het overleg en bewaar je een kopie in een archiefmap. Je volgt dezelfde stappen tijdens de les of zelfstandig.
+In Ch1 maakte je in Obsidian een mini-vault over een groepspresentatie. Die vault is ook een gewone map met Markdown-bestanden. In dit hoofdstuk open je een oefenkopie in een editor. Je zoekt de bron van het feedbackoverleg, schrijft een voorbereiding en bewaart een archiefkopie. Volgende les leg je deze toestand vast met Git.
 
-- [Week 2 · Navigeren, lezen en zoeken](#week-2--navigeren-lezen-en-zoeken)
-- [Week 3 · Bestanden maken, kopiëren en verplaatsen](#week-3--bestanden-maken-kopiëren-en-verplaatsen)
+Je ziet dezelfde handelingen in **VS Code** en **Zed**. Gebruik één editor voor alle stappen. VS Code is de standaardroute voor de live demo. Je kunt de volledige oefening ook in Zed uitvoeren. Werk met de fictieve bestanden op je laptop.
+
+- [Week 2 · Projectmap openen, zoeken en lezen](#week-2--projectmap-openen-zoeken-en-lezen)
+- [Week 3 · Bewerken, organiseren en hervatten](#week-3--bewerken-organiseren-en-hervatten)
 - [Tijdsindeling voor de live lessen](#tijdens-de-live-lessen)
 
-Na dit hoofdstuk kun je zien waar een commando werkt, een bestand bereiken via een relatief pad en aantonen wat er na een bestandsbewerking is veranderd. Je gebruikt alleen lokale bestanden. Zodra je de startbestanden hebt, kun je offline verder.
+## Week 2 — Projectmap openen, zoeken en lezen
 
-## Begin met een oefenkopie
+### 1. Zet je editor en de oefenmap klaar
 
-1. Maak via je bestandsbeheerder in een lokale werkmap een map met de naam `Vault Ch2`. De spatie helpt je straks oefenen met aanhalingstekens.
-2. Kopieer **de volledige map** met je fictieve Ch1-vault naar `Vault Ch2`. Hernoem de kopie naar `miniVaultCli`. Als je Ch1-vault onvolledig is of inmiddels persoonlijke notities bevat, gebruik dan een kopie van de [referentievault van Ch1](../Ch1/referentie/). Heb je vanuit GitHub alleen losse bestanden, maak dan `miniVaultCli` zelf en plaats er alle vijf Markdown-bestanden uit de referentievault in. Open vanuit GitHub zo nodig **Raw** om de oorspronkelijke Markdown te kopiëren.
-3. Controleer in de bestandsbeheerder de structuur hieronder. Laat je oorspronkelijke Ch1-map open als je die wilt vergelijken, en doe alle terminaloefeningen in de kopie.
+Start je gekozen editor. Is die nog niet geïnstalleerd, kies de stabiele versie voor je besturingssysteem. Volg op een beheerde laptop de installatiemethode van de opleiding.
+
+| Systeem | VS Code | Zed |
+| --- | --- | --- |
+| Windows | Open de **User Installer** (`.exe`) en volg de stappen. Start via het menu Start. | Open de stabiele Windows-installer en volg de stappen. Start via het menu Start. |
+| macOS | Open de `.dmg` en sleep **Visual Studio Code** naar **Apps**. Open de app daar. | Open de stabiele Mac-download en plaats **Zed** in **Apps**. Open de app daar. |
+| Linux | Gebruik het pakket voor jouw distributie, bijvoorbeeld `.deb` voor Debian of Ubuntu en `.rpm` voor Fedora. Installeer volgens de officiële gids en start via het toepassingenmenu. | Gebruik de Linux-route uit de officiële installatiegids. Laat de docent helpen met die installatie als je die route kiest. |
+
+De downloadpagina’s tonen de systeemvereisten. Kies VS Code voor deze oefening als Zed niet op jouw laptop kan draaien. Een editorvenster met een welkomstscherm of een geopende map geeft aan dat de applicatie gestart is. [VS Code · Download en installatie](https://code.visualstudio.com/docs/getstarted/overview) · [Zed · Installatie](https://zed.dev/docs/installation)
+
+Maak in je bestandsbeheerder de map `Vault Ch2`. Maak daarin een map `miniVaultOefening`. Kopieer **de vijf fictieve Markdown-bestanden** uit je Ch1-vault naar die map. Als je Ch1-map persoonlijke notities bevat of onvolledig is, gebruik je de [Ch1-referentie](../Ch1/referentie/). Heb je vanuit GitHub alleen losse bestanden, open elk bestand in **Raw** en bewaar de oorspronkelijke Markdown onder dezelfde naam in `miniVaultOefening`.
 
 ```text
 Vault Ch2/
-└── miniVaultCli/
+└── miniVaultOefening/
     ├── agenda.md
     ├── lesnotities.md
     ├── procesbewijs.md
@@ -24,353 +34,167 @@ Vault Ch2/
     └── To-do.md
 ```
 
-**Controlepunt.** Je kunt `miniVaultCli` aanwijzen. `lesnotities.md` staat er direct in. Als er nog een maplaag omheen zit, kopieer dan de binnenste map met de bestanden. Gebruik voor week 3 een kopie waarin `voorbereiding` en `archief` nog niet bestaan.
+**Controlepunt.** Alle vijf de bestanden staan direct in `miniVaultOefening`. In `lesnotities.md` zie je de titel «Samenwerken aan een groepspresentatie».
 
-## Week 2 — Navigeren, lezen en zoeken
+### 2. Open de hoofdmap en wijs de bestandsboom aan
 
-### 1. Open je terminal en toon je vertrekpunt
+De **projectmap** is de bovenste map van je werk in de editor. De **bestandsboom** toont wat er in die map en de submappen staat. Door de map te openen kan de editor in alle bestanden van de oefening zoeken.
 
-De **terminal** is het venster waarin je opdrachten typt en uitvoer leest. De **shell** ontvangt je opdrachten en voert ze uit of start daarvoor een programma. Met **CLI** bedoelen we de manier van werken via getypte opdrachten.
-
-| Systeem | Open dit |
+| Editor | Zo open je de projectmap |
 | --- | --- |
-| Windows | Zoek **Windows PowerShell** via Start. Gebruik je Windows Terminal, kies dan in het menu naast het plusteken het profiel **PowerShell** of **Windows PowerShell**. |
-| macOS | Zoek **Terminal** via Spotlight. |
-| Linux | Open **Terminal** via het toepassingenmenu van je desktop. |
+| VS Code | Kies **File → Open Folder…**. Selecteer `Vault Ch2/miniVaultOefening` en bevestig met **Select Folder** of **Open**. Open links **Explorer** via het bestandenpictogram. Vraagt VS Code of je de map vertrouwt, controleer eerst dat het precies jouw lokale map met de vijf fictieve bestanden is. |
+| Zed | Kies **File → Open…**. Selecteer `Vault Ch2/miniVaultOefening` en bevestig met **Open**. Klik op de knop **Project Panel** in de statusbalk als de boom niet zichtbaar is. Zijn er meerdere projecten open, activeer dan dit project en klik op `lesnotities.md`. |
 
-Volg vanaf hier telkens **één** codeblok, passend bij je shell. In de codeblokken staan alleen de commando’s die je intypt. Druk op **Enter** na een opdracht. Typ prompttekens zoals `PS>` of `$` niet mee.
+Klik in de boom op `lesnotities.md`. Je ziet het bestand in een tabblad én in de boom. [VS Code · Interface](https://code.visualstudio.com/docs/editing/getting-started/userinterface) · [Zed · Project openen](https://zed.dev/docs/getting-started) · [Zed · Project Panel](https://zed.dev/docs/project-panel)
 
-**Windows PowerShell**
+**Controlepunt.** In de boom is `miniVaultOefening` het project en staan de vijf bestanden direct onder die map. Als je alleen één los tabblad ziet of ook andere projecten vindt, open dan de exacte map opnieuw.
 
-```powershell
-Get-Location
-Get-ChildItem
+### 3. Zoek een bestand op naam en een regel op inhoud
+
+Kies de zoekactie bij het soort informatie dat je hebt. Zoeken op **bestandsnaam** springt naar een bestand. Zoeken op **inhoud** toont de regels waarin een zoekterm voorkomt.
+
+| Handeling | VS Code | Zed |
+| --- | --- | --- |
+| Bestand op naam zoeken | **Ctrl+P** op Windows/Linux, **Cmd+P** op macOS | **Ctrl+P** op Windows/Linux, **Cmd+P** op macOS |
+| Tekst in het project zoeken | **Ctrl+Shift+F** op Windows/Linux, **Cmd+Shift+F** op macOS | **Ctrl+Shift+F** op Windows/Linux, **Cmd+Shift+F** op macOS |
+
+1. Zoek op naam naar `To-do.md` en druk op **Enter** bij het bestand uit de oefenmap. Wijs de taak over de feedback op je eigen voorstel aan.
+2. Zoek in het hele project naar `B204`. Druk op **Enter** om de zoekopdracht uit te voeren. Open het resultaat uit `lesnotities.md`. Je kunt ook resultaten uit `agenda.md` en `procesbewijs.md` zien.
+3. Lees op de **bronregel** de gebeurtenis, dag, begin- en eindtijd en locatie.
+
+**Controlepunt.** In `lesnotities.md` staat dat het feedbackoverleg plaatsvindt op woensdag 9 december 2026 van 14.00 tot 14.30 uur in B204. Je kunt uitleggen waarom een zoekresultaat in een ander bestand nog een broncontrole vraagt. [VS Code · Zoeken](https://code.visualstudio.com/docs/editing/getting-started/userinterface) · [Zed · Navigeren en zoeken](https://zed.dev/docs/getting-started)
+
+#### Korte docentdemo · Dezelfde zoekvraag aan een agent
+
+De docent gebruikt vijf minuten om dezelfde afspraak door een agent te laten opzoeken. De studenten houden hun eigen `lesnotities.md` open en vergelijken het antwoord met de bron.
+
+1. Open op het docenttoestel alleen de fictieve oefenmap. Gebruik een vooraf klaargezette Codex-sessie met verifieerbare leesmodus. Neem de [opdracht uit het voorbeeld](startbestanden/voorbeeldAgentZoekactie.md#opdracht-voor-de-agent) over. Gebruik het [voorbereide antwoord](startbestanden/voorbeeldAgentZoekactie.md#voorbereid-antwoord) als de live sessie of leesmodus niet klaarstaat. Bij zelfstudie kun je meteen met dat antwoord werken.
+2. Toon het antwoord naast `lesnotities.md`. Laat een student de geciteerde bronzin vinden en de datum, uren en het lokaal vergelijken. Vraag welk tijdstip wél de deadline van een taak is.
+3. Ga verder met de editoroefening. Studenten hoeven Codex hier nog niet te installeren of te koppelen. In [Ch4](../Ch4/leerpad.md) volg je wat er bij deze zoekvraag tussen opdracht en antwoord gebeurt. In [Ch5](../Ch5/leerpad.md) koppel je Codex zelf aan je editor.
+
+### 4. Gebruik het opdrachtpalet en open Markdown-preview
+
+Het **opdrachtpalet** zoekt editoracties. Je opent het met **Ctrl+Shift+P** op Windows/Linux of **Cmd+Shift+P** op macOS. Terwijl `lesnotities.md` actief is, typ je de actie en druk je op **Enter**.
+
+| Editor | Actie voor Markdown-preview |
+| --- | --- |
+| VS Code | `Markdown: Open Preview to the Side` |
+| Zed | `markdown: open preview to the side` |
+
+De **bron** bevat de letters en Markdown-tekens die je opslaat. De **preview** toont de opgemaakte weergave van dat bestand. Wijs de titel en een lijst aan in beide weergaven. Sluit vervolgens het previewtabblad met zijn sluitknop. [VS Code · Markdown-preview](https://code.visualstudio.com/docs/languages/markdown) · [Zed · Markdown-acties](https://zed.dev/docs/all-actions?highlight=markdown)
+
+**Controlepunt.** Je kunt in de bron de `#` van de titel zien en dezelfde titel als kop in de preview aanwijzen.
+
+### 5. Bewaar het pad en sluit de editor
+
+Noteer waar `Vault Ch2/miniVaultOefening` op je laptop staat. Sluit het editorvenster zoals je een gewone app sluit. De volgende week open je opnieuw **de map**.
+
+| Editor | Hervat zo |
+| --- | --- |
+| VS Code | Kies **File → Open Recent** en selecteer `miniVaultOefening`, of open de map opnieuw met **File → Open Folder…**. |
+| Zed | Kies **File → Open Recent** en selecteer `miniVaultOefening`, of open de map opnieuw met **File → Open…**. |
+
+**Hervatpunt voor volgende week.** Na het heropenen zie je opnieuw `lesnotities.md` en `To-do.md` in dezelfde projectboom. [VS Code · Project openen](https://code.visualstudio.com/docs/getstarted/overview) · [Zed · Projecten heropenen](https://zed.dev/docs/windows-and-projects)
+
+## Week 3 — Bewerken, organiseren en hervatten
+
+### 6. Hervat bij dezelfde bron
+
+Open opnieuw `Vault Ch2/miniVaultOefening`. Gebruik de bestandszoeker om `To-do.md` te openen. Lees daar de taak over feedback op je eigen voorstel.
+
+**Controlepunt.** De hoofdmap heet `miniVaultOefening`. De deadline voor het lezen van de feedback is woensdag 9 december 2026 om **12.00 uur**. Het feedbackoverleg begint om **14.00 uur**. Je kunt de taak in `To-do.md` en het overleg in `lesnotities.md` aanwijzen.
+
+### 7. Maak twee mappen en schrijf de voorbereiding
+
+Maak `voorbereiding` en `archief` rechtstreeks in de hoofdmap. Maak vervolgens `overlegVoorbereiding.md` in `voorbereiding`.
+
+| Editor | Map of bestand aanmaken |
+| --- | --- |
+| VS Code | Selecteer in **Explorer** de hoofdmap en kies **New Folder**. Maak de mappen één voor één. Klik daarna met de rechtermuisknop op `voorbereiding` en kies **New File**. Typ de volledige bestandsnaam en druk op **Enter**. |
+| Zed | Open en focus **Project Panel**. Selecteer telkens de hoofdmap. Druk **Alt+Ctrl+N** op Windows/Linux of **Option+Cmd+N** op macOS, typ de mapnaam en druk op **Enter**. Selecteer daarna `voorbereiding`, druk **Ctrl+N** of **Cmd+N** terwijl het paneel focus heeft, typ de volledige bestandsnaam en druk op **Enter**. |
+
+Typ in het nieuwe bestand:
+
+```markdown
+# Feedbackoverleg voorbereiden
+
+- Lees de feedback op je eigen voorstel uiterlijk woensdag 9 december 2026 om 12.00 uur.
+
+[Lesnotities](../lesnotities.md)
 ```
 
-**macOS en Linux**
+Sla op met **Ctrl+S** op Windows/Linux of **Cmd+S** op macOS. `..` in de link betekent «één map hoger, vanaf deze notitie». In dit geval kom je van `voorbereiding` terug bij de hoofdmap, waar `lesnotities.md` staat. Open de opgeslagen notitie in preview zoals bij stap 4. Is de link aanklikbaar, open hem. Je kunt het doel ook met de bestandsboom controleren. [VS Code · Projectbestanden](https://code.visualstudio.com/docs/editing/getting-started/userinterface) · [Zed · Bestanden en mappen maken](https://zed.dev/docs/project-panel#creating-files-and-directories)
 
-```bash
-pwd
-ls
-```
+**Controlepunt.** De notitie staat onder `voorbereiding`, met `.md` als extensie. De preview toont de kop, de taak met de juiste deadline en de bronlink.
 
-De eerste opdracht toont je **huidige werkmap**. De tweede toont de inhoud van die map. Een terminal kan in je thuismap starten, in de map van een editor of elders. Noteer het pad dat jouw terminal geeft. Een commando kan extra informatie krijgen, zoals een bestandsnaam of een optie die de uitvoer aanpast.
+### 8. Maak en controleer de archiefkopie
 
-**Controlepunt.** Wijs het pad van je vertrekpunt en één naam uit de lijst aan. De namen kunnen op verschillende laptops afwijken.
+Kopieer het opgeslagen bestand. Selecteer in de bestandsboom telkens de bedoelde map of het bedoelde bestand, zodat de editor het bestand zelf behandelt en niet de tekst in het tabblad.
 
-### 2. Open de vault via een absoluut pad
+| Editor | Kopiëren en hernoemen |
+| --- | --- |
+| VS Code | Rechtsklik in **Explorer** op `overlegVoorbereiding.md` en kies **Copy**. Rechtsklik op `archief` en kies **Paste**. Rechtsklik op het nieuwe bestand in `archief` en kies **Rename**. Geef het de volledige naam `overlegVoorbereidingWeek2.md`. |
+| Zed | Klik in **Project Panel** op `overlegVoorbereiding.md`. Gebruik **Ctrl+C** of **Cmd+C**. Selecteer `archief` in hetzelfde paneel en gebruik **Ctrl+V** of **Cmd+V**. Selecteer de kopie in `archief`, druk **F2** en vervang de geselecteerde naam vóór `.md` door `overlegVoorbereidingWeek2`. Bevestig met **Enter**. |
 
-Een **absoluut pad** wijst vanaf een vast vertrekpunt naar een locatie. In Windows start dat voor een lokaal pad bijvoorbeeld met `C:\`; in macOS en Linux met `/`. Zo kun je je vault bereiken vanuit een andere werkmap.
+Open beide bestanden opnieuw. Controleer dat de kopie dezelfde inhoud heeft en dat `../lesnotities.md` ook vanuit `archief` naar de lesnotitie in de hoofdmap verwijst. [VS Code · Explorer](https://code.visualstudio.com/docs/editing/getting-started/userinterface) · [Zed · Kopiëren en hernoemen](https://zed.dev/docs/project-panel#file-operations)
 
-1. Open `miniVaultCli` in je bestandsbeheerder. Gebruik het **volledige pad naar die map**. In Windows Verkenner kun je in de adresbalk klikken om het pad te selecteren. In macOS Finder kun je op de map rechtsklikken, **Option** ingedrukt houden en de optie kiezen om de padnaam te kopiëren. In Linux kun je de locatie in je bestandsbeheerder raadplegen. Biedt die **Openen in terminal** aan, dan kun je van daaruit `pwd` gebruiken om het absolute pad te lezen. [Apple · Bestands- en mappaden in Terminal](https://support.apple.com/en-az/guide/terminal/apd3cf6fe02-3ec8-48f1-951f-866e52955fc8/mac)
-2. Vervang in het voorbeeld het pad tussen de aanhalingstekens door je eigen pad. Laat de aanhalingstekens rond het pad staan. Door de spatie in `Vault Ch2` zou de shell een ongequote pad anders in meerdere argumenten splitsen.
-3. Voer de navigatieopdracht uit. Toon daarna de werkmap en de inhoud.
+**Controlepunt.** `voorbereiding/overlegVoorbereiding.md` en `archief/overlegVoorbereidingWeek2.md` bestaan tegelijk. In beide bestanden staat dezelfde deadline. De vijf oorspronkelijke Markdown-bestanden staan nog in de hoofdmap.
 
-**Windows PowerShell · pas het voorbeeldpad aan**
+### 9. Toon de werkmap in de geïntegreerde terminal
 
-```powershell
-Set-Location -LiteralPath 'C:\Users\Noor\Documents\Vault Ch2\miniVaultCli'
-Get-Location
-Get-ChildItem -Name
-```
+De **geïntegreerde terminal** is een paneel in dezelfde editor waarin je volgende les Git-opdrachten typt. Hier gebruik je hem alleen om te zien in welke map zo’n opdracht zou starten.
 
-**macOS en Linux · pas het voorbeeldpad aan**
+| Editor | Nieuwe terminal openen |
+| --- | --- |
+| VS Code | Kies **Terminal → New Terminal** terwijl de oefenmap openstaat. |
+| Zed | Open `lesnotities.md` in het oefenproject. Open het opdrachtpalet en kies `workspace: new terminal`. |
 
-```bash
-cd '/Users/noor/Documents/Vault Ch2/miniVaultCli'
-pwd
-ls
-```
+Toon het pad met `Get-Location` in Windows PowerShell of met `pwd` op macOS of Linux. Opent je Windows-paneel **Command Prompt**, typ dan eerst `powershell` en druk op **Enter**. Typ daarna `Get-Location`. Vergelijk het laatste deel van het getoonde pad met de map in je bestandsboom. [VS Code · Geïntegreerde terminal](https://code.visualstudio.com/docs/terminal/basics) · [Zed · Geïntegreerde terminal](https://zed.dev/docs/terminal)
 
-Op Linux lijkt je pad bijvoorbeeld op `/home/noor/Documenten/Vault Ch2/miniVaultCli`. In PowerShell geeft `-LiteralPath` aan dat de naam letterlijk genomen wordt. In macOS en Linux neemt `cd` een pad naar een map.
+**Controlepunt.** De terminal toont als werkmap `Vault Ch2/miniVaultOefening`, eventueel met backslashes op Windows. Wijkt het pad af, controleer eerst of de map zelf openstaat en open een nieuwe terminal. Blijft het afwijken, noteer het werkpad en bespreek welke beginmap in je editor is ingesteld.
 
-**Controlepunt.** Het getoonde pad eindigt op `Vault Ch2` gevolgd door `miniVaultCli`. Je ziet onder andere `lesnotities.md` en `To-do.md`. Kreeg je een fout na `cd` of `Set-Location`, controleer dan eerst je huidige map. Een mislukte navigatie laat je doorgaans op je vorige locatie staan. Vergelijk je opdracht met het echte pad en controleer de aanhalingstekens.
+### 10. Onderbouw je resultaat
 
-### 3. Navigeer met relatieve paden
-
-Een **relatief pad** vertrekt vanuit de huidige werkmap. Eén punt (`.`) staat voor die werkmap, twee punten (`..`) voor de bovenliggende map. Je kunt vanuit `miniVaultCli` dus één niveau omhoog en vanuit `Vault Ch2` weer naar de oefenvault. Voorspel vóór elk navigatiecommando welke map je daarna zal zien.
-
-**Windows PowerShell**
-
-```powershell
-Set-Location -LiteralPath '..'
-Get-Location
-Get-ChildItem -Name
-Set-Location -LiteralPath '.\miniVaultCli'
-Get-Location
-```
-
-**macOS en Linux**
-
-```bash
-cd ..
-pwd
-ls
-cd './miniVaultCli'
-pwd
-```
-
-**Controlepunt.** De eerste locatie eindigt op `Vault Ch2`. De tweede eindigt weer op `miniVaultCli`. Zie je in de bovenliggende map geen `miniVaultCli`, ga via je absolute pad uit stap 2 terug.
-
-### 4. Lees een notitie zonder Obsidian te openen
-
-Gebruik in de vault het relatieve pad van `lesnotities.md`. De shell toont de opgeslagen tekst in het terminalvenster. Je kunt dus zoeken in de notitie zonder ze te openen in een grafische editor.
-
-**Windows PowerShell**
-
-```powershell
-Get-Content -LiteralPath '.\lesnotities.md' -Encoding UTF8
-```
-
-**macOS en Linux**
-
-```bash
-cat './lesnotities.md'
-```
-
-Open daarna op dezelfde manier `To-do.md` door de bestandsnaam in het commando te vervangen. `-Encoding UTF8` vertelt PowerShell hoe de tekens in de Markdown-bestanden zijn opgeslagen. Let op de hoofdletter **T** in `To-do.md`. Op sommige bestandssystemen maken hoofdletters een verschil. Gebruik daarom altijd de spelling van de bestandslijst.
-
-**Controlepunt.** In de eerste uitvoer zie je `# Samenwerken aan een groepspresentatie`. In de tweede staat een regel die met `- [ ]` begint. Krijg je een melding dat een pad ontbreekt, toon dan eerst je werkmap en de bestandslijst in plaats van de naam te gokken.
-
-### 5. Zoek een passage en controleer de betekenis
-
-Zoek in `lesnotities.md` naar `B204`. Lees de volledige gevonden regel. Voor welke afspraak geldt dit lokaal?
-
-**Windows PowerShell**
-
-```powershell
-Select-String -LiteralPath '.\lesnotities.md' -Pattern 'B204' -SimpleMatch
-```
-
-**macOS en Linux**
-
-```bash
-grep -n 'B204' './lesnotities.md'
-```
-
-`-SimpleMatch` laat PowerShell zoeken naar de letterlijke tekst. `-n` laat `grep` het regelnummer tonen. Probeer daarna zelf de woorden `deadline niet vermeld` terug te vinden in `To-do.md`. Pas zowel de zoektekst als het bestand aan.
-
-**Controlepunt.** Je vindt B204 bij het feedbackoverleg op woensdag 9 december 2026 van 14.00 tot 14.30 uur. Je kunt tonen in welk bestand de zoekopdracht werkte. Krijg je geen treffer, controleer eerst dat het bestand bestaat en dat de zoektekst exact in de notitie staat.
-
-**Hervatpunt voor volgende week.** Noteer het absolute pad van `miniVaultCli` en bewaar de map. Je kunt de terminal sluiten. Volgende week begin je opnieuw met stap 2 om de oefenvault te bereiken.
-
-## Week 3 — Bestanden maken, kopiëren en verplaatsen
-
-### 6. Hervat in de vault en maak twee oefenmappen
-
-Open je terminal en ga via je absolute pad naar `miniVaultCli`. Vanaf hier voer je alle codeblokken uit vanuit de **hoofdmap van deze oefenvault**. Navigeer dus tijdens de bewerkingen niet naar een van de submappen.
-
-Controleer de werkmap en de inhoud.
-
-**Windows PowerShell**
-
-```powershell
-Get-Location
-Get-ChildItem -Name
-```
-
-**macOS en Linux**
-
-```bash
-pwd
-ls
-```
-
-Controleer vóór het aanmaken dat je `lesnotities.md` ziet en dat `voorbereiding` en `archief` afwezig zijn. Heb je de oefening al gedeeltelijk gedaan, kijk dan in de [hervattabel](#als-een-opdracht-anders-loopt) welke regels je nog moet uitvoeren.
-
-**Windows PowerShell**
-
-```powershell
-New-Item -ItemType Directory -Path '.\voorbereiding', '.\archief'
-Get-ChildItem -Name
-```
-
-**macOS en Linux**
-
-```bash
-mkdir './voorbereiding' './archief'
-ls
-```
-
-**Controlepunt.** In een verse oefenkopie staan de vijf Ch1-bestanden en twee lege submappen. In een hervatte oefenkopie geldt de toestand uit de hervattabel.
-
-### 7. Maak je voorbereiding en een kladbestand
-
-Je maakt een korte notitie met de herinnering om de feedback op je eigen voorstel te lezen. De bronlink gebruikt `../lesnotities.md`. Vanuit de map `voorbereiding` ga je eerst één niveau omhoog.
-
-Bekijk vóór dit blok de inhoud van `voorbereiding` in je bestandsbeheerder. Gebruik deze opdrachten als `oefenklad.md` en `overlegVoorbereiding.md` daar nog niet bestaan. Laat het kladbestand leeg. Het dient straks om gericht te oefenen met verwijderen.
-
-**Windows PowerShell**
-
-```powershell
-New-Item -ItemType File -Path '.\voorbereiding\oefenklad.md'
-New-Item -ItemType File -Path '.\voorbereiding\overlegVoorbereiding.md'
-Set-Content -LiteralPath '.\voorbereiding\overlegVoorbereiding.md' -Encoding UTF8 -Value @(
-    '# Feedbackoverleg voorbereiden'
-    ''
-    '- Lees de feedback op je eigen voorstel uiterlijk woensdag 9 december 2026 om 12.00 uur.'
-    ''
-    '[Lesnotities](../lesnotities.md)'
-)
-Get-Content -LiteralPath '.\voorbereiding\overlegVoorbereiding.md' -Encoding UTF8
-```
-
-Voer de regels van `Set-Content` tot en met het afsluitende haakje samen uit. De shell wacht op de rest zolang het blok nog open is. `-Value` geeft de regels die in het bestand komen.
-
-**macOS en Linux**
-
-```bash
-touch './voorbereiding/oefenklad.md'
-touch './voorbereiding/overlegVoorbereiding.md'
-printf '%s\n' '# Feedbackoverleg voorbereiden' '' '- Lees de feedback op je eigen voorstel uiterlijk woensdag 9 december 2026 om 12.00 uur.' '' '[Lesnotities](../lesnotities.md)' > './voorbereiding/overlegVoorbereiding.md'
-cat './voorbereiding/overlegVoorbereiding.md'
-```
-
-`printf` schrijft hier elk tekstargument op een eigen regel. Het teken `>` stuurt de uitvoer naar het bestand rechts. Zowel die omleiding als `Set-Content` kan bestaande tekst vervangen. Controleer dus eerst de doelnaam. Als je in een onafgewerkt commando vastzit, annuleer dan met **Ctrl+C** en controleer wat al geschreven is.
-
-**Controlepunt.** `voorbereiding` bevat twee bestanden. Je leest in `overlegVoorbereiding.md` een titel, een taakzin en een bronlink. `oefenklad.md` bestaat en is leeg.
-
-### 8. Kopieer de voorbereiding en verplaats de kopie
-
-Bij **kopiëren** blijven twee exemplaren bestaan. Bij **verplaatsen** verdwijnt het bronbestand van die verplaatsing op de oude locatie. In deze stap verplaats je de **kopie**. Schrijf vooraf op welk pad het oorspronkelijke bestand houdt en waar de kopie eindigt.
-
-Controleer dat `voorbereiding/overlegVoorbereidingKopie.md` en `archief/overlegVoorbereidingWeek2.md` nog niet bestaan. Zolang een doelnaam al gebruikt wordt, ga je niet verder met dat commando. Een lijst van de doelmap toont wat daar nu staat.
-
-**Windows PowerShell**
-
-```powershell
-Get-ChildItem -LiteralPath '.\voorbereiding' -Name
-Get-ChildItem -LiteralPath '.\archief' -Name
-```
-
-```powershell
-Copy-Item -LiteralPath '.\voorbereiding\overlegVoorbereiding.md' -Destination '.\voorbereiding\overlegVoorbereidingKopie.md'
-Get-ChildItem -LiteralPath '.\voorbereiding' -Name
-Move-Item -LiteralPath '.\voorbereiding\overlegVoorbereidingKopie.md' -Destination '.\archief\overlegVoorbereidingWeek2.md'
-Get-ChildItem -LiteralPath '.\voorbereiding' -Name
-Get-ChildItem -LiteralPath '.\archief' -Name
-Get-Content -LiteralPath '.\archief\overlegVoorbereidingWeek2.md' -Encoding UTF8
-```
-
-**macOS en Linux**
-
-```bash
-ls './voorbereiding' './archief'
-```
-
-```bash
-cp -i './voorbereiding/overlegVoorbereiding.md' './voorbereiding/overlegVoorbereidingKopie.md'
-ls './voorbereiding'
-mv -i './voorbereiding/overlegVoorbereidingKopie.md' './archief/overlegVoorbereidingWeek2.md'
-ls './voorbereiding' './archief'
-cat './archief/overlegVoorbereidingWeek2.md'
-```
-
-Voer de regels één voor één uit. Vergelijk het resultaat van de lijst tussen de kopieer- en verplaatsopdracht met je voorspelling. In macOS en Linux vraagt `-i` om bevestiging als het doel bestaat. Weiger overschrijven en controleer de namen opnieuw als je die vraag krijgt.
-
-**Controlepunt.** `voorbereiding/overlegVoorbereiding.md` bestaat nog. De tijdelijke kopienaam is weg en in `archief` staat `overlegVoorbereidingWeek2.md` met dezelfde inhoud. De bronlink blijft gelden: vanuit zowel `voorbereiding` als `archief` wijst `..` naar de hoofdmap met `lesnotities.md`.
-
-### 9. Ruim alleen je eigen lege kladbestand op
-
-Controleer eerst de locatie. Toon daarna het **specifieke** bestand en lees het. Ga alleen verder als het pad naar jouw `miniVaultCli` wijst en je eigen kladbestand leeg is. Een verwijderopdracht in de terminal kan buiten de prullenbak om werken.
-
-**Windows PowerShell**
-
-```powershell
-Get-Location
-Get-Item -LiteralPath '.\voorbereiding\oefenklad.md'
-Get-Content -LiteralPath '.\voorbereiding\oefenklad.md'
-```
-
-```powershell
-Remove-Item -LiteralPath '.\voorbereiding\oefenklad.md' -Confirm
-Test-Path -LiteralPath '.\voorbereiding\oefenklad.md'
-Get-ChildItem -LiteralPath '.\voorbereiding' -Name
-```
-
-**macOS en Linux**
-
-```bash
-pwd
-ls -l './voorbereiding/oefenklad.md'
-cat './voorbereiding/oefenklad.md'
-```
-
-```bash
-rm -i './voorbereiding/oefenklad.md'
-ls './voorbereiding'
-```
-
-Lees de bevestigingsvraag. Bevestig alleen als de opdracht het bedoelde lege kladbestand toont. Als het bestand al ontbreekt, sla je de verwijderopdracht over en controleer je de overige bestanden.
-
-**Controlepunt.** `Test-Path` geeft `False` in PowerShell of de lijst in macOS/Linux toont geen `oefenklad.md`. `overlegVoorbereiding.md` staat er nog, en de vijf bestanden uit Ch1 staan nog in de hoofdmap.
-
-### 10. Laat je resultaat zien
-
-Een **pipe** (`|`) geeft uitvoer van de opdracht links door aan de opdracht rechts. Gebruik dit om in de uitvoer van een leesopdracht de regel met de ontbrekende deadline te vinden. Dit verandert geen bestanden.
-
-**Windows PowerShell**
-
-```powershell
-Get-Content -LiteralPath '.\To-do.md' -Encoding UTF8 | Select-String -Pattern 'deadline niet vermeld' -SimpleMatch
-```
-
-**macOS en Linux**
-
-```bash
-cat './To-do.md' | grep -F 'deadline niet vermeld'
-```
-
-Met `grep -F` zoek je de tekenreeks letterlijk. Voor dit ene bestand kan `grep` het bestand ook rechtstreeks lezen zoals in stap 5. Hier maakt de pipe zichtbaar hoe twee opdrachten samenwerken.
-
-Herhaal daarna zelfstandig drie handelingen en bewaar desgewenst de drie uitkomsten bij je eigen notities:
-
-1. Toon de absolute werkmap. Leg uit waarom een relatief pad naar `lesnotities.md` vanuit die map werkt.
-2. Zoek in de lesnotitie opnieuw het lokaal. Benoem de bijbehorende afspraak.
-3. Toon de nieuwe locatie van de archiefkopie, lees de inhoud en wijs het oorspronkelijke voorbereidingsbestand aan. Vergelijk je werkmap met de verwachte structuur:
+Toon je bestandsboom. Open de bron, leid de regel met het feedbackoverleg terug naar `lesnotities.md`, wijs de taak met deadline aan in de voorbereiding en controleer de archiefkopie. Wijs daarna hetzelfde hoofdpad aan in de geïntegreerde terminal.
 
 ```text
-miniVaultCli/
-├── agenda.md
-├── lesnotities.md
-├── procesbewijs.md
-├── samenvatting.md
-├── To-do.md
-├── voorbereiding/
-│   └── overlegVoorbereiding.md
-└── archief/
-    └── overlegVoorbereidingWeek2.md
+Vault Ch2/
+└── miniVaultOefening/
+    ├── agenda.md
+    ├── lesnotities.md
+    ├── procesbewijs.md
+    ├── samenvatting.md
+    ├── To-do.md
+    ├── archief/
+    │   └── overlegVoorbereidingWeek2.md
+    └── voorbereiding/
+        └── overlegVoorbereiding.md
 ```
 
-**Eindcontrole.** Je kunt het vertrekpunt, de gevonden passage en het nieuwe bestandspad tonen. De bronbestanden die je uit Ch1 hebt gekopieerd, staan nog op hun plek. Bewaar `miniVaultCli`. In Ch3 gebruik je Git om een eerste controlepunt van die werkmap vast te leggen.
+**Eindcontrole.** Beide nieuwe bestanden kunnen vanuit de boom worden geopend. Elke link wijst naar de oorspronkelijke lesnotitie. Sluit en heropen de projectmap om te toetsen dat de bestanden op schijf staan. Bewaar de map. In [Ch3](../Ch3/leerpad.md) maak je er je eerste Git-checkpoint in.
 
-Wil je dezelfde zoekroute nog eens toepassen, zoek dan `B204` in `agenda.md`. Leg uit hoe de agendarij en de oorspronkelijke bronzin bij elkaar horen.
-
-## Als een opdracht anders loopt
+## Als je verder wilt zoeken
 
 | Situatie | Wat controleer je? |
 | --- | --- |
-| Het commando wordt niet herkend. | Kijk of je het codeblok koos voor de shell die openstaat. In PowerShell geeft `Get-Help Copy-Item` een beginpunt. Op macOS of Linux kun je bijvoorbeeld `man cp` gebruiken als de handleiding is geïnstalleerd. Sluit de handleiding met `q`. |
-| Een pad of bestand wordt niet gevonden. | Toon de huidige map, lijst de inhoud en neem de bestandsnaam letterlijk over. Ga bij twijfel via het absolute pad terug naar de vault. |
-| Een pad met spaties geeft een foutmelding. | Zet één paar rechte aanhalingstekens om het volledige pad. Bevat het pad ook een enkel aanhalingsteken, gebruik in PowerShell `Set-Location -LiteralPath (Read-Host 'Plak het volledige pad')`. In Bash of Zsh typ je `IFS= read -r vaultPad`, druk je op Enter, plak je het pad en druk je nog eens op Enter. Voer daarna `cd "$vaultPad"` uit. Plak in beide gevallen het volledige pad zonder extra aanhalingstekens. |
-| In stap 6 bestaat maar één oefenmap. | Maak alleen de ontbrekende map aan. Behoud in het aanmaakcommando van je shell alleen het pad van die map. Als beide mappen er al zijn, controleer je hun inhoud en ga je verder naar stap 7. |
-| In stap 7 bestaat al een klad- of voorbereidingsbestand. | Voer alleen de aanmaakregels voor ontbrekende bestanden uit. Is de bestaande voorbereiding leeg en herken je die als jouw oefenbestand, voer dan de schrijfopdracht uit. Staat de juiste tekst er al, lees die terug en ga naar stap 8. |
-| In stap 8 bestaat de tussenkopie of het archiefbestand al. | Is alleen de juiste tussenkopie aanwezig, voer dan enkel de verplaatsing uit. Is de juiste archiefkopie aanwezig en de tussenkopie verdwenen, controleer de eindlocaties en ga naar stap 9. |
-| De voorbereiding en archiefkopie zijn al correct en de tussenkopie is weg. | Ga direct naar stap 9 als het kladbestand nog bestaat, of naar stap 10 als je het al hebt opgeruimd. |
-| Je herkent een bestand niet of beide namen van de kopie bestaan. | Bewaar je huidige werk. Maak voor een volledige herhaling een verse kopie van de Ch1-vault. |
-
-Meer over padnotatie en shellgedrag vind je in de documentatie over [PowerShell-locaties](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/set-location?view=powershell-5.1), [PowerShell-bestandspaden controleren](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-path?view=powershell-5.1) en [aanhalingstekens in Bash](https://www.gnu.org/software/bash/manual/html_node/Quoting.html).
+| Bestand op naam gevonden in een andere projectmap | Bekijk het relatieve pad in de zoeker. Open het oefenproject opnieuw en herhaal de zoekactie. |
+| Zoeken levert meerdere hits voor B204 op | Open de hit uit `lesnotities.md` en lees wat de bron over die afspraak zegt. |
+| Het palet vindt de previewactie niet | Maak het `.md`-tabblad actief en typ in het opdrachtpalet alleen `preview`. |
+| De archiefkopie staat naast het origineel | Kijk welke map bij het plakken geselecteerd was. Selecteer `archief` voor de kopie en controleer de bestandsnamen. |
+| Het bestand eindigt op `.md.txt` of `.md.md` | Toon de extensies in de bestandsbeheerder en maak de naam exact zoals in de eindstructuur. |
+| Je wilt uitgebreider oefenen met terminalcommando’s | Gebruik het [optionele terminalhoofdstuk](../optioneel/terminal/leerpad.md). |
 
 ## Tijdens de live lessen
 
-Volg dezelfde stappen als in het leerpad. Laat na elk controlepunt een student de werkmap, gevonden regel of bestandslocatie aanwijzen. De [Marp-slides](cursus/slides.md) ondersteunen de demo.
+Gebruik de [Marp-slides](cursus/slides.md) tijdens dezelfde stappen. De docent toont de gemeenschappelijke route in VS Code en laat per nieuwe actie kort de overeenkomstige bediening in Zed zien. Studenten doen de stap meteen mee in één editor.
 
 | Verstreken tijd | Week 2 | Week 3 |
 | --- | --- | --- |
-| 0–40 min | Oefenkopie en stap 1 | Hervatten en stap 6 |
-| 40–90 min | Stap 2 · Absoluut pad | Stap 7 · Voorbereiding schrijven |
-| 90–120 min | Stap 3 · Relatief pad | Stap 8 · Kopie maken en eerste controle |
+| 0–30 min | Stap 1 · Editor en oefenmap klaarzetten | Stap 6 · Hervatten, deadline en overleg onderscheiden |
+| 30–60 min | Stap 2 · Projectmap en de bestandsboom | Stap 7 · Mappen maken in beide editors |
+| 60–95 min | Stap 3 · Zoek een naam en een bronregel. Laatste 5 min: docentdemo met de agent | Stap 7 · Markdown schrijven, opslaan en tonen |
+| 95–120 min | Stap 4 · Opdrachtpalet en preview | Stap 8 · Archiefkopie voordoen en meedoen |
 | 120–135 min | Pauze | Pauze |
-| 135–180 min | Stap 4 · Notities lezen | Stap 8 afronden en stap 9 · Klad opruimen |
-| 180–215 min | Stap 5 · Passage zoeken en zoekvraag variëren | Stap 10 · Pipe en zelfstandig terugvinden |
-| 215–240 min | Werkmap, bronregel en hervatpunt controleren | Bestandsstructuur en bewerkingen toelichten |
+| 135–175 min | Stap 3–4 · Bronregel en opmaak zelf terugvinden | Stap 8 · Beide bestanden en hun bronlinks controleren |
+| 175–210 min | Stap 5 · Sluiten en hervatten met een medestudent | Stap 9 · Terminal openen en het pad controleren |
+| 210–240 min | Bron, pad en hervatpunt tonen | Stap 10 · Eindcontrole en brug naar Git |

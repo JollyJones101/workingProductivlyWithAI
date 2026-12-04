@@ -1,6 +1,6 @@
 # Werkafspraken voor deze vault
 
-Deze map is de oefenvault `miniVaultCli` met fictieve lesnotities. De afspraken hieronder gelden alleen wanneer een agent in deze map start.
+Deze map is de oefenvault `miniVaultOefening` met fictieve lesnotities. De afspraken hieronder gelden alleen wanneer een agent in deze map start.
 
 ## Gedeelde afspraken
 

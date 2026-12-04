@@ -1,6 +1,6 @@
 # Ch3 — Basis Git
 
-In Ch2 vond je je weg in `miniVaultCli`. Je las een notitie, zocht een passage en maakte een voorbereiding met een archiefkopie. Na elke wijziging bleef alleen de nieuwe toestand over. Je kon niet meer tonen hoe een bestand ervoor uitzag.
+In Ch2 opende je `miniVaultOefening` in VS Code of Zed. Je zocht een passage en maakte een voorbereiding met een archiefkopie. Nu wil je precies kunnen vergelijken wat er in een bestand verandert.
 
 In dit hoofdstuk leg je vast welke toestand je wilt bewaren. Je maakt een **checkpoint**, bekijkt wat er sindsdien veranderde en herstelt één bestand zonder je andere werk te verliezen. Dat gebeurt volledig lokaal. De docent toont daarna hoe een **remote** op GitHub zich verhoudt tot je lokale repository. Een GitHub-account is voor de kernopdracht niet nodig.
 
@@ -14,40 +14,42 @@ Na dit hoofdstuk kun je een checkpoint maken, uitleggen wat de werkmap, de stagi
 
 ### 1. Controleer je beginsituatie
 
-Open je terminal en ga naar de hoofdmap van `miniVaultCli`. Dat is dezelfde map die je in Ch2 gebruikte. Controleer eerst dat Git aanwezig is.
+Open de hoofdmap `miniVaultOefening` in VS Code of Zed, zoals in [Ch2](../Ch2/leerpad.md). In VS Code kies je **Terminal → New Terminal**. In Zed open je het opdrachtpalet met **Ctrl+Shift+P** of **Cmd+Shift+P** en kies je `workspace: new terminal`. De geïntegreerde terminal is het venster waarin je opdrachten typt. Gebruik op Windows PowerShell. Op macOS of Linux volstaat de standaardshell, bijvoorbeeld Zsh of Bash. Typ alleen de regels in de codeblokken en druk na elke regel op Enter. De Git-opdrachten werken in beide routes. [VS Code · Terminal](https://code.visualstudio.com/docs/terminal/getting-started) · [Zed · Terminal](https://zed.dev/docs/terminal#opening-terminals)
 
-```bash
+Controleer de huidige map en Git-versie. De paduitvoer moet eindigen op `Vault Ch2` gevolgd door `miniVaultOefening`. Staat de terminal elders, open een nieuwe terminal bij de juiste projectmap.
+
+**Windows PowerShell**
+
+```powershell
+Get-Location
 git --version
 ```
 
-Je krijgt iets als `git version 2.43.0`. De versie mag afwijken. Eén commando uit dit hoofdstuk, `git restore`, bestaat pas vanaf **Git 2.23**. Is jouw versie ouder, gebruik dan de variant die bij stap 11 staat. Controleer daarna of Git je naam en e-mailadres kent. Die gegevens komen in elke commit te staan.
+**macOS en Linux**
 
 ```bash
-git config --get user.name
-git config --get user.email
+pwd
+git --version
 ```
 
-Geeft een van beide geen uitvoer, stel ze dan één keer in. Gebruik je eigen naam en een adres dat je van de opleiding kreeg, of voor deze oefening de fictieve waarden hieronder.
+Als `git` niet wordt herkend, installeer Git voor je platform of gebruik de door de opleiding voorziene installatie. Heropen daarna de editor zodat de terminal het commando kan vinden. [Git · Downloads](https://git-scm.com/downloads)
 
-```bash
-git config --global user.name 'Noor Voorbeeld'
-git config --global user.email 'noor@example.invalid'
-```
+Je krijgt iets als `git version 2.43.0`. De versie mag afwijken. Eén commando uit dit hoofdstuk, `git restore`, bestaat pas vanaf **Git 2.23**. Is jouw versie ouder, gebruik dan de variant die bij stap 11 staat.
 
-`--global` bewaart de instelling voor je hele account op deze computer. Zonder die optie geldt ze alleen in de huidige repository. De extensie `.invalid` is gereserveerd voor voorbeelden en verwijst naar geen enkel echt adres.
-
-**Controlepunt.** `git --version` geeft een versienummer en `git config --get user.name` geeft een naam. Je werkmap is `miniVaultCli` en je ziet daar `lesnotities.md` en `To-do.md`.
+**Controlepunt.** `git --version` geeft een versienummer. Je werkmap is `miniVaultOefening` en je ziet daar `lesnotities.md` en `To-do.md`.
 
 ### 2. Initialiseer de repository
 
-Een **repository** is een map waarvan Git de geschiedenis bijhoudt. Je maakt er één van je oefenvault. Voer dit uit in de hoofdmap van `miniVaultCli`, niet in een submap.
+Een **repository** is een map waarvan Git de geschiedenis bijhoudt. Je maakt er één van je oefenvault. Voer dit uit in de hoofdmap van `miniVaultOefening`, niet in een submap.
 
 ```bash
 git init
+git config --local user.name 'Noor Voorbeeld'
+git config --local user.email 'noor@example.invalid'
 git status
 ```
 
-Git maakt een verborgen map `.git`. Daarin bewaart het de geschiedenis en de instellingen van deze repository. Wijzig daar niets in en verwijder die map niet: zonder `.git` is je checkpoint weg.
+Git maakt een verborgen map `.git`. Daarin bewaart het de geschiedenis en de instellingen van deze repository. De fictieve auteur geldt met `--local` alleen voor deze oefenvault. Wijzig of verwijder `.git` niet, want daarin staat je checkpoint.
 
 De uitvoer van `git status` noemt een branch, bijvoorbeeld `main` of `master`. Beide namen zijn normaal; de standaard verschilt per Git-versie en per instelling. Gebruik verder de naam die jouw terminal toont. Alle bestanden staan onder **Untracked files**. Git ziet ze wel, maar houdt ze nog niet bij.
 
@@ -57,7 +59,7 @@ De uitvoer van `git status` noemt een branch, bijvoorbeeld `main` of `master`. B
 
 Obsidian maakt een map `.obsidian` met eigen instellingen. Tijdelijke bestanden met de extensie `.tmp` horen evenmin in je geschiedenis. Je legt die afspraak vast in een bestand met de naam `.gitignore`.
 
-Maak in de hoofdmap van `miniVaultCli` een tekstbestand `.gitignore` met deze inhoud:
+Maak in de hoofdmap van `miniVaultOefening` een tekstbestand `.gitignore` met deze inhoud:
 
 ```text
 # Obsidian-instellingen en tijdelijke bestanden
@@ -122,13 +124,13 @@ De korte vorm toont per commit een verkorte code en de boodschap. De volledige v
 
 **Controlepunt.** Je ziet je eigen commit met de boodschap die je typte. Je kunt de hash en de branchnaam aanwijzen. Vergelijk je uitvoer met het [voorbeeld van de verwachte uitvoer](referentie/verwachteUitvoer.md); hashes en datums verschillen altijd.
 
-**Hervatpunt voor volgende week.** Sluit de terminal gerust. Je repository blijft in `miniVaultCli` staan. Volgende week begin je met stap 7.
+**Hervatpunt voor volgende week.** Sluit de terminal gerust. Je repository blijft in `miniVaultOefening` staan. Volgende week begin je met stap 7.
 
 ## Week 5 — Wijzigingen bekijken en herstellen
 
 ### 7. Hervat en bekijk de beginsituatie
 
-Open je terminal, ga naar de hoofdmap van `miniVaultCli` en controleer waar je staat.
+Open de hoofdmap van `miniVaultOefening` in je editor en open een nieuwe geïntegreerde terminal zoals in stap 1. Controleer de werkmap met `Get-Location` in PowerShell of met `pwd` op macOS en Linux.
 
 ```bash
 git status
@@ -223,7 +225,7 @@ git restore agenda.md
 Bestaat `git restore` niet in jouw versie, gebruik dan de oudere vorm. Die doet hetzelfde:
 
 ```bash
-git checkout -- agenda.md
+git checkout HEAD -- agenda.md
 ```
 
 **Controlepunt.** Alleen `samenvatting.md` is nog gewijzigd. `git diff -- agenda.md` geeft geen uitvoer en de verzonnen presentatierij is weg. Je gewenste wijziging is bewaard gebleven.
@@ -294,7 +296,7 @@ Een **remote** is een tweede kopie van je repository op een andere plaats, bijvo
 De docent toont deze route met een eigen oefenaccount en uitsluitend fictieve gegevens. Je hebt geen GitHub-account nodig om de rest van dit hoofdstuk af te werken.
 
 ```bash
-git remote add origin https://github.com/<oefenaccount>/miniVaultCli.git
+git remote add origin 'https://github.com/<oefenaccount>/miniVaultOefening.git'
 git remote -v
 git push -u origin main
 ```
@@ -305,10 +307,10 @@ De docent brengt op GitHub één kleine wijziging aan. Haal die daarna op en maa
 
 ```bash
 git pull
-git clone https://github.com/<oefenaccount>/miniVaultCli.git miniVaultCliKopie
+git clone 'https://github.com/<oefenaccount>/miniVaultOefening.git' ../miniVaultOefeningKopie
 ```
 
-`git clone` maakt een nieuwe map met de volledige geschiedenis. Open de kopie en vergelijk `git log --oneline` met je eigen repository. Je ziet dezelfde commits.
+`git clone` maakt hier een nieuwe map naast de vault. Open de kopie en vergelijk `git log --oneline` met je eigen repository. Je ziet dezelfde commits.
 
 Gebruik voor een remote alleen oefengegevens. Een publieke repository is voor iedereen leesbaar, ook de geschiedenis. Branches, mergeconflicten, issues en pull requests komen terug in het projectvak; je hoeft ze hier nog niet te gebruiken.
 
@@ -330,16 +332,16 @@ Herhaal daarna zelfstandig deze drie controles en bewaar de uitkomsten bij je pr
 2. Toon dat `agenda.md` terug op het checkpoint staat en dat `samenvatting.md` je verbetering bevat.
 3. Toon dat `oefen.tmp` genegeerd wordt en niet in de geschiedenis zit.
 
-**Eindcontrole.** Je hebt een lokaal checkpoint, een verklaarde diff en een gericht herstel. Je kunt uitleggen wat de werkmap, de staging en een commit van elkaar onderscheiden. Bewaar `miniVaultCli` met de map `.git`. In [Ch4](../Ch4/leerpad.md) volg je hoe een AI-systeem een taak uitvoert en welke onderdelen daarbij een rol spelen.
+**Eindcontrole.** Je hebt een lokaal checkpoint, een verklaarde diff en een gericht herstel. Je kunt uitleggen wat de werkmap, de staging en een commit van elkaar onderscheiden. Bewaar `miniVaultOefening` met de map `.git`. In [Ch4](../Ch4/leerpad.md) volg je hoe een AI-systeem een taak uitvoert en welke onderdelen daarbij een rol spelen.
 
 ## Als een opdracht anders loopt
 
 | Situatie | Wat controleer je? |
 | --- | --- |
 | `git` wordt niet herkend. | Installeer Git voor je platform en open een nieuwe terminal. Controleer daarna opnieuw met `git --version`. |
-| Git vraagt om een naam of e-mailadres. | Stel `user.name` en `user.email` in zoals in stap 1. Gebruik een fictief adres voor de oefening. |
+| Git vraagt om een naam of e-mailadres. | Stel `user.name` en `user.email` lokaal in zoals in stap 2. |
 | Je branch heet `master` in plaats van `main`. | Gebruik de naam die `git status` toont. Bij `push` vervang je `main` door jouw branchnaam. |
-| `git restore` bestaat niet. | Je Git is ouder dan 2.23. Gebruik `git checkout -- agenda.md`, of werk bij naar een recentere versie. |
+| `git restore` bestaat niet. | Je Git is ouder dan 2.23. Gebruik `git checkout HEAD -- agenda.md`, of werk bij naar een recentere versie. |
 | `git init` meldt «Reinitialized existing Git repository». | De map had al een repository. Controleer met `git log --oneline` en `git status` of je verder kunt. Maak geen tweede repository in een submap. |
 | De diff toont een wijziging in elk bestand zonder zichtbare tekstwijziging. | Mogelijk verschillen de regeleinden tussen systemen. Wijzig niets blind; vraag eerst na welke instelling je platform gebruikt. |
 | Je hebt per ongeluk beide bestanden hersteld. | Breng de gewenste wijziging in `samenvatting.md` opnieuw aan. Het checkpoint is niet gewijzigd. |

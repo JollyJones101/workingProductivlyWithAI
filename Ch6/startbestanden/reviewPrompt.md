@@ -1,6 +1,6 @@
 # Reviewprompt · template
 
-Kopieer dit bestand naar de hoofdmap van `miniVaultCli` en vul de delen tussen vierkante haken aan. Gebruik de prompt in een aparte, leesgerichte sessie. De reviewer wijzigt niets.
+Kopieer dit bestand naar de hoofdmap van `miniVaultOefening` en vul de delen tussen vierkante haken aan. Gebruik de prompt in een aparte, leesgerichte sessie. De reviewer wijzigt niets.
 
 ## Rol
 

@@ -1,6 +1,6 @@
 # Bord · Groepspresentatie
 
-Een Kanban-bord in Markdown. Elke kolom is een fase. Verplaats een taak door de regel naar een andere kolom te verplaatsen. Vink een taak af met `[x]` wanneer ze klaar is. Kopieer dit bestand naar de hoofdmap van `miniVaultCli`.
+Een Kanban-bord in Markdown. Elke kolom is een fase. Verplaats een taak door de regel naar een andere kolom te verplaatsen. Vink een taak af met `[x]` wanneer ze klaar is. Kopieer dit bestand naar de hoofdmap van `miniVaultOefening`.
 
 Afspraak: elke taak komt uit een lesnotitie of uit `To-do.md`. Voeg geen taak toe zonder bron.
 

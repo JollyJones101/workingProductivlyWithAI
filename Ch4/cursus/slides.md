@@ -33,7 +33,7 @@ style: |
 
 **Week 6 · Van opdracht tot toolresultaat**
 
-Wie doet wat wanneer je een agent een bestand laat zoeken?
+Wie doet wat wanneer je een agent een afspraak laat opzoeken?
 
 <!-- Open met de vraag. Laat studenten gokken welk onderdeel de bestanden opent en welk onderdeel beslist dat het genoeg heeft gelezen. Hou de antwoorden bij voor het laatste controlepunt. -->
 
@@ -41,23 +41,23 @@ Wie doet wat wanneer je een agent een bestand laat zoeken?
 
 ## Waar sta je nu?
 
-Je vault `miniVaultCli` staat sinds Ch3 onder Git.
+In Ch2 zocht een agent voor de docent het **feedbackoverleg** op.
 
-Er is een **checkpoint** van de toestand na Ch2.
+Na Ch3 heb je een Git-checkpoint in `miniVaultOefening`.
 
-**Volgende week laat je een agent zelf werken. Vandaag kijk je eerst hoe zo'n systeem in elkaar zit.**
+**Vandaag volg je de zoekactie. Volgende week probeer je zelf een leesopdracht.**
 
 <!-- Controleer kort de werkmap en git status. Wie geen repo heeft, werkt mee met de voorbereide sessie; dat is geen blokkade. -->
 
 ---
 
-## De taak van vandaag
+## De zoekvraag uit Ch2
 
-> Maak een overzicht van de drie taken uit deze vault. Zet bij elke taak de deadline zoals die in de bron staat, of `deadline niet vermeld`.
+> Zoek in `lesnotities.md` wanneer en waar het feedbackoverleg plaatsvindt. Citeer de bronzin.
 
 Eén opdracht. Eén voorbereide sessie. **Jij labelt elk onderdeel.**
 
-<!-- Toon de opdracht uit startbestanden/uitvoeringsspoor.md. Benadruk dat de sessie vooraf is voorbereid zodat de aandacht naar de onderdelen gaat, niet naar de installatie. -->
+<!-- Toon de volledige opdracht uit startbestanden/uitvoeringsspoor.md. Gebruik desgewenst ook de voorbereiding uit Ch2/startbestanden/voorbeeldAgentZoekactie.md. Vandaag volgt de klas het uitgewerkte spoor. -->
 
 ---
 
@@ -134,7 +134,7 @@ Het programma rond het model.
 - **begrenst de rechten**
 - geeft resultaten terug
 
-In deze cursus is **Codex CLI** het harnas.
+Dit spoor toont vereenvoudigd hoe een harnas zoals **Codex** een zoekvraag afhandelt.
 
 <!-- Het harnas is niet het model. Het is de omgeving die bepaalt wat mag. In Ch5 stel je hier de workspace en de toestemming in. -->
 
@@ -146,7 +146,7 @@ Eén afgebakende functie:
 
 ```text
 read lesnotities.md
-search "deadline"
+search "feedbackoverleg" in lesnotities.md
 ```
 
 De tool **voert uit**. Het model **vraagt aan**.
@@ -161,15 +161,15 @@ De tool **voert uit**. Het model **vraagt aan**.
 
 Een bundel herbruikbare instructies.
 
-`deadlineOverzicht` zegt:
+`afspraak-bron-controle` geeft deze aanpak:
 
 - lees eerst `lesnotities.md`
-- één rij per taak
-- geen datum verzinnen
+- zoek de precieze afspraakzin
+- citeer de zin en noem de bestandsnaam
 
-**Een skill voert niets uit. Ze verandert wat het model leest.**
+**De skill geeft de werkwijze. De tool leest het bestand.**
 
-<!-- Open startbestanden/skills/deadlineOverzicht/SKILL.md. Vergelijk met de systeeminstructie: die zegt wat niet mag, de skill zegt hoe je werkt. -->
+<!-- Open startbestanden/skills/afspraakBronControle/SKILL.md. Vergelijk de afspraken in deze oefenskill met de systeeminstructie. -->
 
 ---
 
@@ -199,7 +199,7 @@ Samen: de **context**.
 read lesnotities.md
 ```
 
-**Stap 4** · het harnas controleert de rechten en voert uit.
+**Stap 4** · het harnas controleert de rechten en roept de tool aan.
 
 **Wie beslist of de actie mag?**
 
@@ -224,55 +224,55 @@ read lesnotities.md
 **Stap 7** · de agent zet een tweede actie in gang:
 
 ```text
-search "deadline"
+search "feedbackoverleg" in lesnotities.md
 ```
 
-**Stap 8** · de tool zoekt in de vault.
+**Stap 8** · de tool vindt de precieze afspraakzin.
 
 **Wat controleert de agent hier eigenlijk?**
 
-<!-- De agent controleert of een ander bestand een afwijkende deadline noemt. Dat is een keuze van de lus, niet van jou. -->
+<!-- Laat zien dat de tool de letterlijke afspraakzin teruggeeft, zoals die in Ch2 nodig was. -->
 
 ---
 
 ## Stap 9 en 10 · antwoord
 
-**Stap 9** · het model schrijft het overzicht volgens de skill.
+**Stap 9** · het model geeft de datum, uren, locatie en bronzin.
 
 **Stap 10** · het harnas stopt de lus en toont het resultaat.
 
 **Jij controleert het tegen de bron.**
 
-<!-- Toon het verwachte overzicht: taak 1 op 8 december 18.00 uur, taak 2 op 9 december 12.00 uur, taak 3 zonder deadline. -->
+<!-- Toon het antwoord over het feedbackoverleg. Vraag hoe je controleert of de geciteerde bronzin de uitkomst ondersteunt. -->
 
 ---
 
 ## Het resultaat
 
-| Taak | Deadline volgens de bron |
+| Onderdeel | Wat de bron bevestigt |
 | --- | --- |
-| 1 · Voorstel plaatsen | Dinsdag 8 december 2026, 18.00 uur |
-| 2 · Feedback lezen | Woensdag 9 december 2026, 12.00 uur |
-| 3 · Feedback verwerken | deadline niet vermeld |
+| Afspraak | Feedbackoverleg |
+| Datum en tijd | Woensdag 9 december 2026, 14.00–14.30 uur |
+| Plaats | B204 |
 
-**Klopt elke rij met `lesnotities.md`?**
+**Wijs de afspraakzin in `lesnotities.md` aan.**
 
-<!-- Laat studenten de derde rij verklaren: «na het overleg» is een volgorde, geen deadline. -->
+<!-- Leg de afspraakzin naast het antwoord uit Ch2. Vraag welk tijdstip bij de taak uit To-do.md hoort. -->
 
 ---
 
 ## Zonder de bron
 
-Spoor B · de workspace bevat alleen `agenda.md` en `samenvatting.md`.
+Spoor B · de agent mag alleen `To-do.md` lezen.
 
 - de agent vraagt `lesnotities.md` op
 - het harnas weigert
-- de zoekactie vindt geen deadline
-- het model schrijft bij alle taken `deadline niet vermeld`
+- de zoekactie vindt de taakdeadline van **12.00 uur**
+- het model geeft die deadline ten onrechte als starttijd van het overleg
 
-**Wat is hier fout, en welk onderdeel veroorzaakte het?**
+**Wat kan het model met deze bron wél bevestigen?**
 
-<!-- Het antwoord is plausibel maar fout voor taak 1 en 2. Het model maakte geen technische fout; de context was onvolledig. Dit is het kernmoment van de les. -->
+<!-- Laat studenten de verkeerde gevolgtrekking aanwijzen. De ingestelde leesgrens hield de lesnotitie buiten de context. Een passend antwoord meldt dat de afspraak onbevestigd is. -->
 
 ---
 
@@ -280,7 +280,7 @@ Spoor B · de workspace bevat alleen `agenda.md` en `samenvatting.md`.
 
 **Het harnas.**
 
-Het bepaalt de workspace en de rechten.
+In dit spoor bewaakt het harnas de ingestelde leesgrens.
 
 De tool voert alleen uit wat het harnas toelaat.
 
@@ -299,6 +299,6 @@ Je kunt nu in één spoor aanwijzen:
 - welk onderdeel de bestanden doorzocht
 - welk onderdeel de toegang begrensde
 
-**Volgende week laat je een CLI-agent zelf een leesopdracht uitvoeren.**
+**Volgende week koppel je Codex aan je editor en voer je een leesopdracht uit.**
 
 <!-- Sluit af met de beginvraag. Laat iemand één moment tonen waarop het model iets voorstelde en één moment waarop het harnas besliste. -->

@@ -3,7 +3,7 @@
 Dit is een volledig uitgewerkte uitvoeringsprompt voor de oefening. Gebruik hem ter vergelijking met je eigen prompt. De prompt noemt de rol, de context, de toegelaten bestanden en per deelresultaat een toetsbaar criterium.
 
 ```text
-Rol: Je bent een uitvoerende agent in de oefenvault miniVaultCli.
+Rol: Je bent een uitvoerende agent in de oefenvault miniVaultOefening.
 
 Doel: Verwerk de les in lesnotitiesPresentatie.md in een studiefiche en
 werk het Kanban-bord bij.

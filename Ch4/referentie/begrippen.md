@@ -11,7 +11,7 @@ Gebruik deze fiche naast het leerpad en het uitvoeringsspoor. De definities zijn
 | **Agent** | Beslislaag die een doel krijgt en in een lus bepaalt wat de volgende stap is: een tool gebruiken, een resultaat lezen of antwoorden. | Voert zelf geen bestandsactie uit. |
 | **Harnas** | Programma rond het model dat de lus draait, de context samenstelt, tools aanbiedt, rechten begrenst en resultaten teruggeeft. | Kiest niet inhoudelijk wat het antwoord moet zijn. |
 | **Tool** | Afgebakende functie die het harnas beschikbaar stelt, bijvoorbeeld een bestand lezen of in een map zoeken. | Bedenkt geen doel; voert alleen de aanvraag uit. |
-| **Skill** | Bundel herbruikbare instructies die het harnas in de context laadt om de aanpak te sturen. | Voert niets uit; verandert alleen wat het model weet en hoe het werkt. |
+| **Skill** | Bundel herbruikbare instructies om de aanpak te sturen. | De skill in deze oefening bestaat uit tekst. De tool voert de bestandsactie uit. |
 
 Twee paren die vaak verward worden:
 
@@ -47,12 +47,11 @@ Instructies komen uit verschillende lagen. De volgorde en het gewicht verschille
 | Bron | Voorbeeld in deze cursus |
 | --- | --- |
 | Systeeminstructie van het harnas | «Je mag alleen lezen.» |
-| Skill | `deadlineOverzicht` met de aanpak voor taken en deadlines |
+| Skill | `afspraak-bron-controle` met de aanpak om een afspraak te vinden en de bronzin te citeren |
 | Opdracht van de gebruiker | De vraag om een overzicht van drie taken |
-| Toolresultaat | De inhoud van `lesnotities.md` |
 | Projectinstructie | Een `AGENTS.md` in de vault, vanaf Ch7 |
 
-Een bestandsinstructie kan dus uit een skill komen, uit een projectinstructie of uit de opdracht zelf. Wijs bij een resultaat altijd aan welke bron de aanpak bepaalde.
+Een bestandsinstructie kan dus uit een skill komen, uit een projectinstructie of uit de opdracht zelf. Het toolresultaat met de inhoud van `lesnotities.md` is in deze oefening bronmateriaal voor het antwoord. Wijs bij een resultaat aan welke bron de aanpak bepaalde.
 
 ## Verdieping
 

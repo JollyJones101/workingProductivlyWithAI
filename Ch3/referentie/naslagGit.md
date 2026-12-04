@@ -89,7 +89,7 @@ Een commit bevat de toestand van de staging op het moment van committen. Wat all
 | --- | --- |
 | Wijziging staat alleen in de werkmap | `git restore agenda.md` |
 | Wijziging is al gestaged | `git restore --staged agenda.md` en daarna `git restore agenda.md` |
-| Git ouder dan 2.23 | `git checkout -- agenda.md` |
+| Git ouder dan 2.23 | `git checkout HEAD -- agenda.md` |
 
 `git restore` bestaat sinds **Git 2.23**. Controleer je versie met `git --version`. Gebruik je een oudere versie, werk dan bij of gebruik de oudere vorm.
 
@@ -113,11 +113,11 @@ Een commit bevat de toestand van de staging op het moment van committen. Wat all
 ## Remotes
 
 ```bash
-git remote add origin https://github.com/<oefenaccount>/miniVaultCli.git
+git remote add origin 'https://github.com/<oefenaccount>/miniVaultOefening.git'
 git remote -v
 git push -u origin main
 git pull
-git clone https://github.com/<oefenaccount>/miniVaultCli.git miniVaultCliKopie
+git clone 'https://github.com/<oefenaccount>/miniVaultOefening.git' ../miniVaultOefeningKopie
 ```
 
 - `push` stuurt je lokale commits naar de remote.

@@ -7,7 +7,7 @@ De voorbeelden zijn gemaakt in een oefenvault met de vijf Ch1-bestanden, `voorbe
 ## Na `git init` en `git status`
 
 ```text
-Initialized empty Git repository in /pad/naar/miniVaultCli/.git/
+Initialized empty Git repository in /pad/naar/miniVaultOefening/.git/
 On branch main
 
 No commits yet

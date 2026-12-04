@@ -76,10 +76,10 @@ _Nog geen taken afgerond._
 
 | Controle | Bewijs |
 | --- | --- |
-| Elke taak komt uit de bron | Vier bordtaken, waarvan drie uit deze les en één uit de eerste les. |
+| Elke taak komt uit de bron | Vijf bordtaken. Drie komen in deze les voor, waaronder één taak die al in het bord stond. |
 | Geen dubbel | «Lees de feedback» staat één keer in het bord. |
 | Geen onbevestigde afspraak | De presentatie staat als open punt, niet als datum. |
-| Alleen toegelaten bestanden | `git status` toont geen wijziging in `To-do.md`. |
+| Alleen toegelaten bestanden | `git diff HEAD~1 -- To-do.md` is leeg vóór de correctiecommit. Het bestand is terug op de versie van vóór het agentresultaat. |
 | Links bestaan en zijn relevant | Beide links openen een bestaande, actuele notitie. |
 
-De correctie zelf raakt alleen de gecorrigeerde `studiefichePresentatie.md` en `bord.md`. De reviewer heeft geen bestand gewijzigd.
+De correctie past de studiefiche en het bord aan en herstelt de eerdere versie van `To-do.md`. De reviewer rapporteert de bevindingen; jij voert de correcties uit.

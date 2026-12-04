@@ -197,11 +197,13 @@ Fout:
 
 ## Laat eerst plannen
 
+Start Codex in de VS Code-zijbalk of als **External Agent** in Zed. Kies de leesmodus.
+
 1. Welke taken voeg je toe?
 2. Welke sla je over, en waarom?
 3. Welke bestanden raak je aan?
 
-**Keur pas goed na het plan.**
+**Geef de uitvoering pas vrij in een apart bericht.**
 
 <!-- Het plan is het goedkoopste controlepunt. Je ziet dubbels en dode links vóór er iets geschreven is. Vraag expliciet naar de overgeslagen taak. -->
 
@@ -254,7 +256,7 @@ git commit -m "Ch6: eerste agentresultaat"
 
 **Week 10 · Een tweede paar ogen, met dezelfde criteria**
 
-<!-- Start een aparte sessie. De reviewer ziet alleen de bron, de bestanden, de diff en de criteria. -->
+<!-- Start een subagent of een afzonderlijke Codex-sessie in leesmodus. De reviewer krijgt de bron, de bestanden, de diff en de criteria. -->
 
 ---
 

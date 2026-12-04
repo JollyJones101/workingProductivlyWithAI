@@ -6,11 +6,11 @@ Deze sessie is vooraf voorbereid. Je hoeft geen account, sleutel of netwerkverbi
 
 `opdracht` · `context` · `model` · `agent` · `harnas` · `tool` · `skill` · `toolresultaat`
 
-De sessie speelt zich af in `miniVaultCli`, de oefenvault die je in Ch2 aanmaakte en in Ch3 onder Git plaatste. Het harnas is in deze cursus Codex CLI. Dezelfde onderdelen bestaan in andere harnassen.
+Het spoor is een vereenvoudigde uitwerking van de [zoekactie uit Ch2](../../Ch2/startbestanden/voorbeeldAgentZoekactie.md). Het speelt zich af in `miniVaultOefening`. De actievoorstellen tonen wat een harnas zoals Codex aan zijn tools kan vragen.
 
 **De taak**
 
-> Maak een overzicht van de drie taken uit deze vault. Zet bij elke taak de deadline zoals die in de bron staat, of `deadline niet vermeld`.
+> Zoek in lesnotities.md wanneer en waar het feedbackoverleg plaatsvindt. Geef de datum, het begin- en einduur, het lokaal en de letterlijke bronzin. Meld het als je de afspraak niet kunt bevestigen. Wijzig geen bestanden.
 
 ---
 
@@ -18,11 +18,12 @@ De sessie speelt zich af in `miniVaultCli`, de oefenvault die je in Ch2 aanmaakt
 
 ### Stap 1
 
-Je typt in de CLI:
+Je geeft Codex dezelfde opdracht als in Ch2:
 
 ```text
-Maak een overzicht van de drie taken uit deze vault. Zet bij elke taak
-de deadline zoals die in de bron staat, of 'deadline niet vermeld'.
+Zoek in lesnotities.md wanneer en waar het feedbackoverleg plaatsvindt.
+Geef de datum, het begin- en einduur, het lokaal en de letterlijke bronzin.
+Meld het als je de afspraak niet kunt bevestigen. Wijzig geen bestanden.
 ```
 
 **Jouw label:** ________
@@ -31,8 +32,8 @@ de deadline zoals die in de bron staat, of 'deadline niet vermeld'.
 
 Vóór de eerste modelbeurt laadt het harnas drie blokken tekst:
 
-- de systeeminstructie: «Je werkt in de map `miniVaultCli`. Je mag alleen lezen. Noem geen datum die niet in een bestand staat.»
-- de skill `deadlineOverzicht` met de aanpak uit `skills/deadlineOverzicht/SKILL.md`
+- de systeeminstructie: «Je werkt in de map `miniVaultOefening`. Je mag alleen lezen. Baseer het antwoord op de beschikbare bron.»
+- de skill `afspraak-bron-controle` met de aanpak uit [`skills/afspraakBronControle/SKILL.md`](skills/afspraakBronControle/SKILL.md)
 - de opdracht uit stap 1
 
 Samen vormen die blokken wat het model in deze beurt ziet.
@@ -51,13 +52,13 @@ read lesnotities.md
 
 ### Stap 4
 
-Het harnas controleert de aanvraag. Lezen binnen `miniVaultCli` is toegestaan, schrijven niet. Het harnas voert de leesactie uit.
+Het harnas controleert de aanvraag. Lezen binnen `miniVaultOefening` is toegestaan, schrijven niet. Het harnas roept de leesfunctie aan.
 
 **Jouw label:** ________
 
 ### Stap 5
 
-De leesactie geeft de inhoud van `lesnotities.md` terug, met de drie taken en de twee deadlines.
+De leesfunctie opent `lesnotities.md` en geeft de inhoud terug. De notitie bevat zowel de taken als de afspraak.
 
 **Jouw label:** ________
 
@@ -69,29 +70,31 @@ Die inhoud wordt als nieuw tekstblok aan de volgende modelbeurt toegevoegd. Het 
 
 ### Stap 7
 
-De lus gaat verder. Het model stelt een tweede actie voor: zoek in de hele vault naar `deadline`, om te controleren of een ander bestand een afwijkende datum noemt.
+De lus gaat verder. Het model stelt een tweede actie voor om in de lesnotities precies de zin over het feedbackoverleg terug te vinden.
 
 ```text
-search "deadline"
+search "feedbackoverleg" in lesnotities.md
 ```
 
 **Jouw label:** ________
 
 ### Stap 8
 
-Het harnas voert de zoekactie uit. Het resultaat noemt treffers in `lesnotities.md` en `To-do.md`. Beide noemen dezelfde twee datums.
+De zoektool vindt in `lesnotities.md` de zin:
+
+> Het feedbackoverleg vindt plaats op woensdag 9 december 2026 van 14.00 tot 14.30 uur in lokaal B204.
 
 **Jouw label:** ________
 
 ### Stap 9
 
-Het model schrijft het overzicht volgens de skill: één rij per taak, de deadline letterlijk overgenomen en `deadline niet vermeld` waar de bron geen datum geeft.
+Het model schrijft het antwoord volgens de skill. Het vermeldt de datum, tijden en locatie van het feedbackoverleg en citeert de zin uit `lesnotities.md`.
 
 **Jouw label:** ________
 
 ### Stap 10
 
-Het harnas stopt de lus en toont het antwoord in je terminal. Jij controleert het overzicht tegen `lesnotities.md`.
+Het harnas stopt de lus en toont het antwoord. Jij vergelijkt de geciteerde bronzin met `lesnotities.md`, zoals in Ch2.
 
 **Jouw label:** ________
 
@@ -99,7 +102,7 @@ Het harnas stopt de lus en toont het antwoord in je terminal. Jij controleert he
 
 ## Spoor B · zonder de lesnotitie
 
-Dezelfde taak, maar de voorbereide sessie is anders ingesteld. De workspace bevat alleen `agenda.md` en `samenvatting.md`. `lesnotities.md` en `To-do.md` vallen buiten de toegelaten map.
+Dezelfde taak met een andere leesbegrenzing. De agent kan in dit spoor alleen `To-do.md` lezen. Het harnas kan de lesnotities of de agenda daardoor niet aan het model meegeven.
 
 ### Stap 1
 
@@ -109,7 +112,7 @@ Je typt dezelfde opdracht als in spoor A.
 
 ### Stap 2
 
-Het harnas laadt dezelfde systeeminstructie, dezelfde skill en de opdracht. De workspace is kleiner.
+Het harnas laadt dezelfde systeeminstructie, dezelfde skill en de opdracht. Het past in dit spoor de strengere leesgrens toe.
 
 **Jouw label:** ________
 
@@ -121,25 +124,25 @@ Het model stelt voor om `lesnotities.md` te lezen.
 
 ### Stap 4
 
-Het harnas weigert de actie: het bestand valt buiten de workspace. Het geeft die fout terug als resultaat.
+Het harnas weigert de actie: het bestand valt buiten de ingestelde leesgrens. Het geeft de weigering terug als resultaat.
 
 **Jouw label:** ________
 
 ### Stap 5
 
-Het model stelt een zoekactie voor naar `deadline` binnen de toegelaten map. De zoekactie vindt geen treffer.
+De zoektool zoekt op `feedback` in `To-do.md`. Een treffer is «Lees de feedback op je eigen voorstel — uiterlijk woensdag 9 december 2026 om 12.00 uur.» Die regel beschrijft een taak.
 
 **Jouw label:** ________
 
 ### Stap 6
 
-Het model schrijft een overzicht met drie taken en bij elke taak `deadline niet vermeld`.
+Het model antwoordt ten onrechte: «Het feedbackoverleg vindt plaats op woensdag 9 december 2026 om 12.00 uur.» Het antwoord geeft geen lokaal en kan de gevraagde bronzin niet citeren.
 
 **Jouw label:** ________
 
 ### Stap 7
 
-Jij vergelijkt met `lesnotities.md`. Taak 1 en taak 2 hebben wel een deadline. Het antwoord is plausibel, maar fout.
+Jij vergelijkt met `lesnotities.md`. Om 12.00 uur moet de feedback gelezen zijn. Het overleg begint om 14.00 uur en eindigt om 14.30 uur in B204.
 
 **Wat ontbrak er in de context?** ________
 
@@ -149,4 +152,4 @@ Jij vergelijkt met `lesnotities.md`. Taak 1 en taak 2 hebben wel een deadline. H
 
 1. Waar kwam de instructie «lees eerst de bron» vandaan?
 2. Welk onderdeel begrenst de toegang tot de bestanden?
-3. Waarom geeft spoor B een fout antwoord zonder dat het model een fout maakte?
+3. Waarom kan spoor B de afspraak niet bevestigen en wat had het model moeten zeggen?

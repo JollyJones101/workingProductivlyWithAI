@@ -46,7 +46,7 @@ Welke toestand van je vault wil je later kunnen terugvinden?
 | 4 | De vault onder lokaal versiebeheer zetten en een eerste commit maken |
 | 5 | Een diff lezen, één bestand herstellen en een remote bekijken |
 
-**Je werkt in `miniVaultCli` uit Ch2.**
+**Je werkt in `miniVaultOefening` uit Ch2.**
 
 <!-- Git is lokaal. De remote op GitHub is een demonstratie door de docent. De kernopdracht lukt zonder account. -->
 
@@ -68,15 +68,15 @@ Welke toestand van je vault wil je later kunnen terugvinden?
 
 ## Controleer je gereedschap
 
+Open de geïntegreerde terminal bij de hoofdmap van de oefenvault. Controleer het pad met `Get-Location` in PowerShell of met `pwd` op macOS en Linux.
+
 ```text
 git --version
-git config --get user.name
-git config --get user.email
 ```
 
 `git restore` bestaat vanaf **Git 2.23**.
 
-<!-- Laat iedereen de versie tonen. Ontbreekt een naam of adres, stel die dan één keer in met fictieve waarden of de gegevens van de opleiding. -->
+<!-- Laat iedereen het pad en de versie tonen. Stel de oefenauteur pas in zodra de repo bestaat. -->
 
 ---
 
@@ -84,6 +84,8 @@ git config --get user.email
 
 ```text
 git init
+git config --local user.name 'Noor Voorbeeld'
+git config --local user.email 'noor@example.invalid'
 git status
 ```
 
@@ -91,7 +93,7 @@ Git maakt een verborgen map `.git`. Daarin staat de geschiedenis.
 
 **De branch heet `main` of `master`. Gebruik de naam die je ziet.**
 
-<!-- Voer dit uit in de hoofdmap van miniVaultCli, niet in een submap. Wijs de map .git aan in de bestandsbeheerder en zeg dat je die niet bewerkt. -->
+<!-- Voer dit uit in de hoofdmap van miniVaultOefening, niet in een submap. Wijs de map .git aan in de bestandsbeheerder en zeg dat je die niet bewerkt. -->
 
 ---
 
@@ -182,7 +184,7 @@ De code is de **hash**. `HEAD` wijst naar je huidige commit.
 
 Hoe houd je het ene werk en verwijder je alleen het andere?
 
-<!-- Start opnieuw in miniVaultCli. Controleer eerst dat de werkmap schoon is. -->
+<!-- Start opnieuw in miniVaultOefening. Controleer eerst dat de werkmap schoon is. -->
 
 ---
 
@@ -271,7 +273,7 @@ Daarna staat er alleen nog ` M samenvatting.md`.
 | --- | --- |
 | Alleen in de werkmap | `git restore agenda.md` |
 | Al gestaged | `git restore --staged agenda.md`, dan opnieuw |
-| Git ouder dan 2.23 | `git checkout -- agenda.md` |
+| Git ouder dan 2.23 | `git checkout HEAD -- agenda.md` |
 
 <!-- Laat de volgorde zien. Een gestagede wijziging verdwijnt niet met één restore. -->
 
@@ -344,10 +346,10 @@ git commit -m 'Deadline van de derde taak in de samenvatting'
 ## Push, pull en clone
 
 ```text
-git remote add origin https://github.com/<oefenaccount>/miniVaultCli.git
+git remote add origin 'https://github.com/<oefenaccount>/miniVaultOefening.git'
 git push -u origin main
 git pull
-git clone https://github.com/<oefenaccount>/miniVaultCli.git miniVaultCliKopie
+git clone 'https://github.com/<oefenaccount>/miniVaultOefening.git' ../miniVaultOefeningKopie
 ```
 
 **Alleen oefengegevens. Nooit een token in een bestand of commit.**
