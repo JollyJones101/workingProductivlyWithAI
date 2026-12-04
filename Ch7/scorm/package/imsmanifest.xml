@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="ch7AiAlsPriveLeraar" version="1.2"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+                      http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd
+                      http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+  <organizations default="ch7AiAlsPriveLeraarOrg">
+    <organization identifier="ch7AiAlsPriveLeraarOrg">
+      <title>AI als privéleraar: je eigen kennis versterken</title>
+      <item identifier="itemch7AiAlsPriveLeraar" identifierref="resch7AiAlsPriveLeraar">
+        <title>AI als privéleraar: je eigen kennis versterken</title>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="resch7AiAlsPriveLeraar" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html"/>
+      <file href="assets/style.css"/>
+      <file href="assets/scormApi.js"/>
+      <file href="assets/engine.js"/>
+      <file href="assets/content.js"/>
+    </resource>
+  </resources>
+</manifest>

@@ -12,7 +12,8 @@ SCORM 1.2-pakket voor hoofdstuk 1 van de cursus *Productief werken met AI* (eers
 | `package/index.html` | Startpagina van de SCO. |
 | `package/assets/style.css` | Opmaak, inclusief zichtbare focus en kleur-onafhankelijke feedback. |
 | `package/assets/scormApi.js` | SCORM 1.2-wrapper met lokale preview-modus zonder LMS. |
-| `package/assets/app.js` | Inhoud, navigatie, controlepunten en opslag. |
+| `package/assets/engine.js` | Gedeelde motor: navigatie, controlepunten, opslag, XP en badges. |
+| `package/assets/content.js` | Inhoud van hoofdstuk 1. |
 | `package/downloads/miniVault.zip` | Alleen de oorspronkelijke `lesnotities.md`. |
 | `package/downloads/referentieVault.zip` | De vijf gecontroleerde eindbestanden. |
 | `package/downloads/lesnotities.md` | Losse oefenbron. |
@@ -39,15 +40,17 @@ Vrije antwoorden en het procesbewijs blijven op het toestel van de student. Ze w
 
 Open `package/index.html` rechtstreeks in een browser. Zonder LMS-API verschijnt de melding **Preview zonder LMS** en wordt de voortgang lokaal in de browser bewaard. Zo kan de docent het leerpad vooraf doorlopen.
 
-- Voortgang wissen: verwijder in de browser de localStorage-sleutels `ch1scorm.preview.v1` en `ch1scorm.localAnswers.v1`.
+- Voortgang wissen: verwijder in de browser de localStorage-sleutels `ch1scorm.preview.v1` en `scorm.localAnswers.ch1`.
 - De preview gebruikt dezelfde inhoud en controlepunten als het geïmporteerde pakket.
 
 ## Lokaal uitgevoerde controles
 
-- **Manifest:** XML is welgevormd; één organisatie, één SCO en acht bestandsverwijzingen. Er is geen XSD-validator beschikbaar in de werkomgeving, dus de XSD-validatie zelf is niet uitgevoerd.
+- **Manifest:** XML is welgevormd; één organisatie, één SCO en negen bestandsverwijzingen. Er is geen XSD-validator beschikbaar in de werkomgeving, dus de XSD-validatie zelf is niet uitgevoerd.
 - **Startpagina en scripts:** `index.html` laadt zonder JavaScript-fouten in een DOM-test (jsdom).
 - **Schema's:** elf inline SVG-diagrammen (route, vault, keuze, twee routes, promptonderdelen, vergelijking, tijdlijn, bronlinks, gegevensstroom, formaten en eindcontrole). Elk diagram heeft een `title` en `desc` voor schermlezers en werkt zonder externe afbeeldingen.
 - **Volledig scherm:** knop in de topbalk om volledig scherm te openen en te sluiten. Het label en `aria-pressed` wisselen mee. In een LMS-venster kan de browser fullscreen blokkeren; de knop meldt dan kort “Geblokkeerd”.
+- **Gamification:** elke stap geeft XP en een badge; de topbalk toont XP en niveau, de zijbalk toont behaalde en vergrendelde badges. XP en badges staan in `suspend_data`, maar er wordt geen LMS-score gerapporteerd.
+- **Nieuwe sectie:** de sectie “Wat heb je hieraan?” uit `Ch1/leerpad.md` staat in de intro.
 - **Beide leerroutes:** de chatroute en de offline oefenroute zijn volledig doorlopen tot en met de eindcontrole en de voltooiing.
 - **Controlepunten:** een fout antwoord geeft bruikbare feedback en laat een herkansing toe; een juist antwoord na herkansing wordt aanvaard.
 - **Voltooiing:** `lesson_status` wordt pas `completed` na de eindcontrole. Tussentijds afsluiten en hervatten op de opgeslagen stap werkt, met behoud van afgeronde controlepunten.
@@ -69,9 +72,10 @@ Deze controles vereisen toegang tot een Toledo-proefcursus en zijn hier niet uit
 
 ## Opnieuw bouwen
 
-De zip is opgebouwd uit de inhoud van `package/`, met `imsmanifest.xml` in de hoofdmap:
+De zip wordt opgebouwd met het gedeelde buildscript. Dat kopieert de vaste motor en opmaak en genereert het manifest met alle downloads:
 
 ```sh
-cd Ch1/scorm/package
-zip -r -X ../ch1DoelgerichtWerkenMetAiScorm.zip imsmanifest.xml index.html assets downloads
+sh scorm/build.sh Ch1/scorm ch1DoelgerichtWerkenMetAi "Doelgericht werken met AI" ch1DoelgerichtWerkenMetAiScorm.zip
 ```
+
+De inhoud staat in `Ch1/scorm/package/assets/content.js`. De gedeelde motor staat in `scorm/template/package/assets/engine.js`. Zie `scorm/README.md` voor de volledige werkwijze.

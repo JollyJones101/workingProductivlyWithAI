@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="ch5CodexVeiligGebruiken" version="1.2"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+                      http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd
+                      http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+  <organizations default="ch5CodexVeiligGebruikenOrg">
+    <organization identifier="ch5CodexVeiligGebruikenOrg">
+      <title>Codex veilig gebruiken in je editor</title>
+      <item identifier="itemch5CodexVeiligGebruiken" identifierref="resch5CodexVeiligGebruiken">
+        <title>Codex veilig gebruiken in je editor</title>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="resch5CodexVeiligGebruiken" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html"/>
+      <file href="assets/style.css"/>
+      <file href="assets/scormApi.js"/>
+      <file href="assets/engine.js"/>
+      <file href="assets/content.js"/>
+      <file href="downloads/keuzeproef.zip"/>
+      <file href="downloads/leesMij.md"/>
+      <file href="downloads/testbestandCh5.md"/>
+      <file href="downloads/voorbeeldSessie.md"/>
+      <file href="downloads/wegwerpmap.zip"/>
+    </resource>
+  </resources>
+</manifest>

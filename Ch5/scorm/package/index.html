@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cursus — SCORM</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Naar de inhoud</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-kicker" id="brandKicker">Hoofdstuk</span>
+      <span class="brand-title" id="brandTitle">Cursus</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label" id="progressLabel">Start</div>
+      <div class="progress" id="progressBar" role="progressbar"
+           aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"
+           aria-labelledby="progressLabel">
+        <span id="progressFill"></span>
+      </div>
+    </div>
+    <div class="xp-wrap" id="xpWrap" aria-live="polite">
+      <span class="xp-icon" aria-hidden="true">⚡</span>
+      <span id="xpValue">0 XP</span>
+      <span class="xp-level" id="xpLevel">Starter</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="btnFullscreen" class="btn-fs" type="button" aria-pressed="false"
+              title="Volledig scherm (kan geblokkeerd zijn in een LMS-venster)">
+        <span class="fs-icon" aria-hidden="true">⛶</span>
+        <span class="fs-label">Volledig scherm</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="previewBanner" class="preview-banner" hidden>
+    <strong>Preview zonder LMS.</strong>
+    Je voortgang wordt lokaal in deze browser bewaard. Er is geen verbinding met een leeromgeving.
+  </div>
+
+  <div class="layout">
+    <nav class="steps" id="stepNav" aria-label="Stappen van het leerpad"></nav>
+    <main id="main" class="content" tabindex="-1"></main>
+  </div>
+
+  <footer class="navbar">
+    <button id="btnPrev" class="btn btn-ghost" type="button">← Vorige</button>
+    <div class="nav-status" id="navStatus" aria-live="polite"></div>
+    <button id="btnNext" class="btn btn-primary" type="button">Volgende →</button>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/scormApi.js"></script>
+  <script src="assets/engine.js"></script>
+  <script src="assets/content.js"></script>
+</body>
+</html>

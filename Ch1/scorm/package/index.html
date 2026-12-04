@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Doelgericht werken met AI — Hoofdstuk 1</title>
+  <title>Cursus — SCORM</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -11,8 +11,8 @@
 
   <header class="topbar">
     <div class="brand">
-      <span class="brand-kicker">Hoofdstuk 1 · Elektronica-ICT</span>
-      <span class="brand-title">Doelgericht werken met AI</span>
+      <span class="brand-kicker" id="brandKicker">Hoofdstuk</span>
+      <span class="brand-title" id="brandTitle">Cursus</span>
     </div>
     <div class="progress-wrap">
       <div class="progress-label" id="progressLabel">Start</div>
@@ -21,6 +21,11 @@
            aria-labelledby="progressLabel">
         <span id="progressFill"></span>
       </div>
+    </div>
+    <div class="xp-wrap" id="xpWrap" aria-live="polite">
+      <span class="xp-icon" aria-hidden="true">⚡</span>
+      <span id="xpValue">0 XP</span>
+      <span class="xp-level" id="xpLevel">Starter</span>
     </div>
     <div class="topbar-actions">
       <button id="btnFullscreen" class="btn-fs" type="button" aria-pressed="false"
@@ -47,7 +52,10 @@
     <button id="btnNext" class="btn btn-primary" type="button">Volgende →</button>
   </footer>
 
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script src="assets/scormApi.js"></script>
-  <script src="assets/app.js"></script>
+  <script src="assets/engine.js"></script>
+  <script src="assets/content.js"></script>
 </body>
 </html>

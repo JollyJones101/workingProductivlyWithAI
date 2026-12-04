@@ -6,32 +6,29 @@
   xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
                       http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd
                       http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
-
   <metadata>
     <schema>ADL SCORM</schema>
     <schemaversion>1.2</schemaversion>
   </metadata>
-
-  <organizations default="ch1Org">
-    <organization identifier="ch1Org">
-      <title>Ch1 — Doelgericht werken met AI</title>
-      <item identifier="itemCh1" identifierref="resCh1">
+  <organizations default="ch1DoelgerichtWerkenMetAiOrg">
+    <organization identifier="ch1DoelgerichtWerkenMetAiOrg">
+      <title>Doelgericht werken met AI</title>
+      <item identifier="itemch1DoelgerichtWerkenMetAi" identifierref="resch1DoelgerichtWerkenMetAi">
         <title>Doelgericht werken met AI</title>
       </item>
     </organization>
   </organizations>
-
   <resources>
-    <resource identifier="resCh1" type="webcontent" adlcp:scormtype="sco" href="index.html">
+    <resource identifier="resch1DoelgerichtWerkenMetAi" type="webcontent" adlcp:scormtype="sco" href="index.html">
       <file href="index.html"/>
       <file href="assets/style.css"/>
       <file href="assets/scormApi.js"/>
-      <file href="assets/app.js"/>
-      <file href="downloads/miniVault.zip"/>
-      <file href="downloads/referentieVault.zip"/>
-      <file href="downloads/oefenuitvoer.md"/>
+      <file href="assets/engine.js"/>
+      <file href="assets/content.js"/>
       <file href="downloads/lesnotities.md"/>
+      <file href="downloads/miniVault.zip"/>
+      <file href="downloads/oefenuitvoer.md"/>
+      <file href="downloads/referentieVault.zip"/>
     </resource>
   </resources>
-
 </manifest>
