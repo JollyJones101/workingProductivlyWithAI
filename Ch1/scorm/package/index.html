@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doelgericht werken met AI — Hoofdstuk 1</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Naar de inhoud</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-kicker">Hoofdstuk 1 · Elektronica-ICT</span>
+      <span class="brand-title">Doelgericht werken met AI</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label" id="progressLabel">Start</div>
+      <div class="progress" id="progressBar" role="progressbar"
+           aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"
+           aria-labelledby="progressLabel">
+        <span id="progressFill"></span>
+      </div>
+    </div>
+  </header>
+
+  <div id="previewBanner" class="preview-banner" hidden>
+    <strong>Preview zonder LMS.</strong>
+    Je voortgang wordt lokaal in deze browser bewaard. Er is geen verbinding met een leeromgeving.
+  </div>
+
+  <div class="layout">
+    <nav class="steps" id="stepNav" aria-label="Stappen van het leerpad"></nav>
+    <main id="main" class="content" tabindex="-1"></main>
+  </div>
+
+  <footer class="navbar">
+    <button id="btnPrev" class="btn btn-ghost" type="button">← Vorige</button>
+    <div class="nav-status" id="navStatus" aria-live="polite"></div>
+    <button id="btnNext" class="btn btn-primary" type="button">Volgende →</button>
+  </footer>
+
+  <script src="assets/scormApi.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

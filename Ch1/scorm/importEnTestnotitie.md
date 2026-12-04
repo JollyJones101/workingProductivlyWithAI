@@ -1,0 +1,75 @@
+# Import- en testnotitie — Ch1 Doelgericht werken met AI
+
+SCORM 1.2-pakket voor hoofdstuk 1 van de cursus *Productief werken met AI* (eerstejaars Elektronica-ICT). Eén SCO met alle cursusinhoud, oefendownloads en feedback. Geen externe scripts, geen AI-API en geen chataccount nodig.
+
+## Bestanden
+
+| Bestand | Inhoud |
+| --- | --- |
+| `ch1DoelgerichtWerkenMetAiScorm.zip` | Importeerbaar pakket. `imsmanifest.xml` staat rechtstreeks in de hoofdmap van de zip. |
+| `package/` | Bewerkbare bronbestanden van het pakket. |
+| `package/imsmanifest.xml` | SCORM 1.2-manifest, één organisatie, één SCO. |
+| `package/index.html` | Startpagina van de SCO. |
+| `package/assets/style.css` | Opmaak, inclusief zichtbare focus en kleur-onafhankelijke feedback. |
+| `package/assets/scormApi.js` | SCORM 1.2-wrapper met lokale preview-modus zonder LMS. |
+| `package/assets/app.js` | Inhoud, navigatie, controlepunten en opslag. |
+| `package/downloads/miniVault.zip` | Alleen de oorspronkelijke `lesnotities.md`. |
+| `package/downloads/referentieVault.zip` | De vijf gecontroleerde eindbestanden. |
+| `package/downloads/lesnotities.md` | Losse oefenbron. |
+| `package/downloads/oefenuitvoer.md` | Antwoord A, antwoord B en de fictieve beleidskaart. |
+
+De bestaande cursusbestanden in `Ch1/` zijn niet gewijzigd. Dit pakket staat in `Ch1/scorm/`.
+
+## Importeren in Toledo Ultra
+
+1. Open de proefcursus en kies de import van een SCORM-pakket.
+2. Selecteer `ch1DoelgerichtWerkenMetAiScorm.zip` en kies **SCORM 1.2**.
+3. Laat het pakket als één leerobject (één SCO) importeren.
+4. Zet de voltooiing op basis van de SCORM-status. Het pakket gebruikt geen score.
+
+Het pakket meldt:
+
+- `cmi.core.lesson_location`: de laatst bezochte stap.
+- `cmi.suspend_data`: de gekozen route, de behaalde controlepunten en de hervatpositie.
+- `cmi.core.lesson_status`: `incomplete` bij de start en `completed` pas na alle tien controlepunten en de eindcontrole.
+
+Vrije antwoorden en het procesbewijs blijven op het toestel van de student. Ze worden niet in `suspend_data` opgenomen. Alleen een vlag dat een veld is ingevuld, gaat mee voor de voortgang.
+
+## Lokaal previewen zonder LMS
+
+Open `package/index.html` rechtstreeks in een browser. Zonder LMS-API verschijnt de melding **Preview zonder LMS** en wordt de voortgang lokaal in de browser bewaard. Zo kan de docent het leerpad vooraf doorlopen.
+
+- Voortgang wissen: verwijder in de browser de localStorage-sleutels `ch1scorm.preview.v1` en `ch1scorm.localAnswers.v1`.
+- De preview gebruikt dezelfde inhoud en controlepunten als het geïmporteerde pakket.
+
+## Lokaal uitgevoerde controles
+
+- **Manifest:** XML is welgevormd; één organisatie, één SCO en acht bestandsverwijzingen. Er is geen XSD-validator beschikbaar in de werkomgeving, dus de XSD-validatie zelf is niet uitgevoerd.
+- **Startpagina en scripts:** `index.html` laadt zonder JavaScript-fouten in een DOM-test (jsdom).
+- **Beide leerroutes:** de chatroute en de offline oefenroute zijn volledig doorlopen tot en met de eindcontrole en de voltooiing.
+- **Controlepunten:** een fout antwoord geeft bruikbare feedback en laat een herkansing toe; een juist antwoord na herkansing wordt aanvaard.
+- **Voltooiing:** `lesson_status` wordt pas `completed` na de eindcontrole. Tussentijds afsluiten en hervatten op de opgeslagen stap werkt, met behoud van afgeronde controlepunten.
+- **Route en voortgang:** de gekozen route en de controlepunten worden in `suspend_data` bewaard.
+- **Privacy:** vrije tekst en redenen komen niet in `suspend_data` terecht.
+- **Downloads:** `miniVault.zip` bevat alleen `lesnotities.md`; `referentieVault.zip` bevat de vijf eindbestanden.
+- **Toegankelijkheid:** toetsenbordbediening, zichtbare focus en feedback met tekstlabels (Goed / Nog niet) naast kleur.
+
+## Nog te controleren in Toledo
+
+Deze controles vereisen toegang tot een Toledo-proefcursus en zijn hier niet uitgevoerd:
+
+1. Import van de zip als SCORM 1.2 zonder waarschuwingen.
+2. Starten van de SCO en detectie van de SCORM 1.2-API in de Toledo-speler.
+3. Hervatten na sluiten en heropenen, met de juiste stap en afgeronde controlepunten.
+4. Melding van voltooiing (`completed`) na de eindcontrole en geen score.
+5. Openen van beide zip-downloads vanuit de Toledo-speler.
+6. Weergave op een studentenlaptop, inclusief toetsenbordnavigatie.
+
+## Opnieuw bouwen
+
+De zip is opgebouwd uit de inhoud van `package/`, met `imsmanifest.xml` in de hoofdmap:
+
+```sh
+cd Ch1/scorm/package
+zip -r -X ../ch1DoelgerichtWerkenMetAiScorm.zip imsmanifest.xml index.html assets downloads
+```
