@@ -222,6 +222,12 @@
     id: "ch6",
     kicker: "Hoofdstuk 6 · Elektronica-ICT",
     title: "Geavanceerd prompten en review organiseren",
+    mission: "Laat een agent uitvoeren en een reviewer controleren, maar houd zelf de beslissing.",
+    objectives: [
+      "Schrijf een uitvoeringsprompt.",
+      "Organiseer een onafhankelijke review.",
+      "Verifieer elke bevinding tegen de bron."
+    ],
     intro: {
       eyebrow: "Hoofdstuk 6 · Elektronica-ICT · eerste jaar",
       title: "Geavanceerd prompten en review organiseren",
@@ -938,6 +944,61 @@
         ]
       }
     ],
+    bonus: {
+      title: "Baasuitdaging · De reviewmeester",
+      intro: "Zet de uitvoering en de review in de juiste volgorde, koppel de rollen en verdedig waarom een aparte reviewer nodig is. Versla de baas en word Reviewmeester.",
+      xp: 25,
+      badge: { id: "ch6-baas", label: "Reviewmeester", icon: "🔍" },
+      items: [
+        {
+          type: "order",
+          q: "Zet de volledige werkstroom in de juiste volgorde.",
+          items: [
+            "Schrijf de reviewprompt",
+            "Lees de nieuwe les en benoem de deelresultaten",
+            "Controleer het eerste resultaat zelf tegen de bron",
+            "Verdeel de rollen en de bestanden",
+            "Laat de agent eerst plannen en dan uitvoeren",
+            "Verifieer elke bevinding zelf",
+            "Laat een subagent onafhankelijk reviewen",
+            "Schrijf de uitvoeringsprompt",
+            "Beslis en voer de correcties uit"
+          ],
+          correct: [1, 3, 7, 4, 2, 0, 6, 5, 8],
+          hint: "Eerst de les en de rollen, dan de uitvoeringsprompt, plannen, uitvoeren, zelf controleren, reviewen, verifiëren en ten slotte beslissen.",
+          ok: "Juist. Je scheidt uitvoering en review en verifieert elke bevinding zelf.",
+          no: "Nog niet. De reviewprompt komt pas nadat het eerste resultaat is gecontroleerd."
+        },
+        {
+          type: "match",
+          q: "Koppel elke rol aan de verantwoordelijkheid.",
+          left: ["Uitvoerende agent", "Reviewer", "Jij", "Bron"],
+          right: [
+            "Maakt het eerste resultaat volgens de opdracht",
+            "Bepaalt wat als bevestigde informatie telt",
+            "Controleert onafhankelijk en meldt bevindingen",
+            "Verifieert elke bevinding en beslist wat meegaat"
+          ],
+          correct: [0, 2, 3, 1],
+          hint: "De agent voert uit, de reviewer controleert onafhankelijk, jij beslist en de bron bepaalt de feiten.",
+          ok: "Juist. Uitvoeren, reviewen, beslissen en bron zijn vier verschillende rollen.",
+          no: "Nog niet. De reviewer doet niet de uitvoering en jij neemt niet blind elke bevinding over."
+        },
+        {
+          type: "single",
+          q: "Waarom laat je een aparte reviewer naar het resultaat kijken?",
+          options: [
+            "Een onafhankelijke blik vangt fouten die de uitvoerende agent of jijzelf mist.",
+            "De reviewer voert de opdracht sneller opnieuw uit.",
+            "De reviewer vervangt de broncontrole."
+          ],
+          correct: 0,
+          hint: "De winst zit in een andere blik, niet in snelheid of in het vervangen van de bron.",
+          ok: "Juist. Een aparte reviewer verhoogt de kans dat je een fout of ontbrekend bewijs opmerkt.",
+          no: "Nog niet. De reviewer is een extra controlelaag; de bron blijft de ultieme referentie."
+        }
+      ]
+    },
     final: {
       title: "Eindcontrole",
       body:

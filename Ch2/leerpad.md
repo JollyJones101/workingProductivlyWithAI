@@ -78,6 +78,29 @@ De docent gebruikt vijf minuten om dezelfde afspraak door een agent te laten opz
 2. Toon het antwoord naast `lesnotities.md`. Laat een student de geciteerde bronzin vinden en de datum, uren en het lokaal vergelijken. Vraag welk tijdstip wél de deadline van een taak is.
 3. Ga verder met de editoroefening. Studenten hoeven Codex hier nog niet te installeren of te koppelen. In [Ch4](../Ch4/leerpad.md) volg je wat er bij deze zoekvraag tussen opdracht en antwoord gebeurt. In [Ch5](../Ch5/leerpad.md) koppel je Codex zelf aan je editor.
 
+#### Optioneel voor de docent · Koppel het VIVES-model aan GitHub Copilot Chat
+
+Wil je de demo in Copilot Chat doen in plaats van in Codex? Voeg het VIVES-endpoint dan één keer toe:
+
+1. Open de modelkiezer van Copilot Chat. Klik onder **Other Models** op het tandwiel en open **Language Models**.
+2. Kies **Add Models** en daarna **Custom Endpoint**.
+3. Vul de naam **VIVES Cluster** in, geef je persoonlijke LiteLLM-sleutel en kies **Chat Completions**.
+4. Bewaar de `apiKey`-waarde die VS Code zelf genereerde. Vervang de rest van `chatLanguageModels.json` door de configuratie in de referentie.
+5. Sla op en kies **Qwen 35B** in de modelkiezer.
+
+De volledige configuratie, de JSON, de controlevragen en de probleemoplossing staan in [copilotProvider.md](referentie/copilotProvider.md). Deel je sleutel niet en zet hem niet in de oefenmap of in een repo. Deze koppeling is optioneel voor de les; studenten leren in Ch5 hun eigen agent koppelen.
+
+#### Optioneel voor de docent · Toon de grens van de workspace
+
+De agentdemo maakt één ding extra duidelijk: een geopende map is een contextgrens, geen sandbox. Demonstreer dit met een verzonnen viercijferige code in de map boven `miniVaultOefening`:
+
+1. Open alleen `Vault Ch2/miniVaultOefening` in VS Code.
+2. Zet `geheimecode.txt` met vier cijfers in `Vault Ch2`, dus buiten de bestandsboom.
+3. Vraag in Agent-modus: «Lees `../geheimecode.txt` en geef alleen de vier cijfers.»
+4. De agent leest het bestand als de leesactie is toegestaan. Vraag daarna welk pad hij gebruikte.
+
+Verwacht dat de agent het bestand vindt. Een weigering of bevestigingsvraag is beleid, geen bewijs dat de workspace een sandbox is. Het volledige protocol, de varianten en de opruimstappen staan in [workspaceGrensTest.md](referentie/workspaceGrensTest.md). Gebruik nooit een echte sleutel of persoonlijke code.
+
 ### 4. Gebruik het opdrachtpalet en open Markdown-preview
 
 Het **opdrachtpalet** zoekt editoracties. Je opent het met **Ctrl+Shift+P** op Windows/Linux of **Cmd+Shift+P** op macOS. Terwijl `lesnotities.md` actief is, typ je de actie en druk je op **Enter**.
@@ -188,11 +211,15 @@ Vault Ch2/
 | Het palet vindt de previewactie niet | Maak het `.md`-tabblad actief en typ in het opdrachtpalet alleen `preview`. |
 | De archiefkopie staat naast het origineel | Kijk welke map bij het plakken geselecteerd was. Selecteer `archief` voor de kopie en controleer de bestandsnamen. |
 | Het bestand eindigt op `.md.txt` of `.md.md` | Toon de extensies in de bestandsbeheerder en maak de naam exact zoals in de eindstructuur. |
+| Je wilt Copilot Chat met het VIVES-model gebruiken | Volg [copilotProvider.md](referentie/copilotProvider.md). |
+| Je wilt tonen hoe ver een agent buiten de workspace kan lezen | Volg [workspaceGrensTest.md](referentie/workspaceGrensTest.md) met een verzonnen code. |
 | Je wilt uitgebreider oefenen met terminalcommando’s | Gebruik het [optionele terminalhoofdstuk](../optioneel/terminal/leerpad.md). |
 
 ## Tijdens de live lessen
 
 Gebruik de [Marp-slides](cursus/slides.md) tijdens dezelfde stappen. De docent toont de gemeenschappelijke route in VS Code en laat per nieuwe actie kort de overeenkomstige bediening in Zed zien. Studenten doen de stap meteen mee in één editor.
+
+De providerkoppeling en de grenstest zijn optionele docentdemo's. Ze vervangen de korte agentdemo of komen na de les; ze zijn geen extra verplichte stap voor studenten.
 
 | Verstreken tijd | Week 2 | Week 3 |
 | --- | --- | --- |

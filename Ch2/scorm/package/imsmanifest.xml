@@ -25,13 +25,15 @@
       <file href="assets/scormApi.js"/>
       <file href="assets/engine.js"/>
       <file href="assets/content.js"/>
+      <file href="downloads/To-do.md"/>
       <file href="downloads/agenda.md"/>
+      <file href="downloads/copilotProvider.md"/>
       <file href="downloads/lesnotities.md"/>
       <file href="downloads/miniVaultOefening.zip"/>
       <file href="downloads/procesbewijs.md"/>
       <file href="downloads/samenvatting.md"/>
-      <file href="downloads/To-do.md"/>
       <file href="downloads/voorbeeldAgentZoekactie.md"/>
+      <file href="downloads/workspaceGrensTest.md"/>
     </resource>
   </resources>
 </manifest>

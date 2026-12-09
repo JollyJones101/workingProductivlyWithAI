@@ -145,6 +145,9 @@ Het manifest heeft één organisatie en één resource met `adlcp:scormtype="sco
 | `intro` | ja | `eyebrow`, `title`, `lead`, `body`. |
 | `routes` | nee | Routekeuzes als een stap `requiresRoute` gebruikt. |
 | `steps` | ja | Lijst van stappen. |
+| `mission` | nee | Korte missietekst voor de spelkaart op de startpagina. |
+| `objectives` | nee | Lijst met drie of meer missiedoelen voor de spelkaart. |
+| `bonus` | nee | Optionele baasuitdaging met `title`, `intro`, `items`, `xp` en `badge`. Zonder `bonus` genereert de motor een baasuitdaging uit bestaande quizvragen. |
 | `final` | ja | Eindcontrole met `title`, `body`, `items`, optioneel `completionHtml`. |
 
 Elke stap ondersteunt:
@@ -171,6 +174,11 @@ Elke stap ondersteunt:
 | `number` | `q`, `answer`, `ok`, `no` | Juist getal. |
 | `text` | `q`, `placeholder`, `min` | Minstens `min` tekens. Blijft lokaal. |
 | `choiceReason` | `q`, `options`, `correct` (lijst), `reasonLabel`, `ok`, `no` | Juiste keuze én een reden. Feedback pas na de reden. |
+| `order` | `q`, `items`, `correct` (lijst met indexen), `ok`, `no` | De leerling zet de lijst met pijltjes in de juiste volgorde. |
+| `match` | `q`, `left`, `right`, `correct` (lijst met indexen), `ok`, `no` | De leerling koppelt elk links item aan een rechts item. |
+| `bucket` | `q`, `items`, `categories`, `correct` (lijst met indexen), `ok`, `no` | De leerling verdeelt elk item in de juiste categorie. |
+
+Elk quizitem mag optioneel een `hint` hebben. De hint kost geen XP, maar een stap met een gebruikte hint komt niet in aanmerking voor de perfecte-stapbonus.
 
 Gebruik `selfcheck` voor handelingen buiten het pakket. Het label **Zelfcontrole** maakt duidelijk dat de student dit zelf bevestigt. Een scherm bezoeken rondt niets af.
 
@@ -180,6 +188,13 @@ Gebruik `selfcheck` voor handelingen buiten het pakket. Het label **Zelfcontrole
 - Een badge per stap is optioneel. De motor toont een toast en vult het badge-paneel in de zijbalk.
 - Het niveau volgt uit het percentage van de maximale XP: Starter, Verkenner, Bouwer, Controleur, Meester.
 - XP en badges worden in `suspend_data` bewaard, maar niet als LMS-score gerapporteerd.
+- De startpagina toont een missiekaart met doelen, het aantal stappen, de maximale XP en het aantal badges.
+- De topbalk toont een **reeks**: opeenvolgende juiste quizantwoorden. Bij elke vijfde juiste antwoord komt er bonus-XP.
+- Een quizantwoord dat in één poging juist is, levert de prestatie **Eerste poging raak** op.
+- Een stap waarin alle quizitems in één poging juist zijn en geen hint is gebruikt, levert de **Perfecte stap**-bonus op.
+- De zijbalk toont naast de stapbadges ook **Prestaties** die uit de speelstatistieken volgen.
+- De motor viert een badge of level-up met een korte confettianimatie. Bij `prefers-reduced-motion` staat die animatie uit.
+- De **baasuitdaging** op de eindcontrole is optioneel. Ze geeft extra XP en een eigen badge. Zonder `COURSE.bonus` maakt de motor automatisch een baasuitdaging uit bestaande quizvragen.
 - Houd badges kort en concreet, bijvoorbeeld “Projectmap geopend”, “Diff gelezen”, “Review gedaan”.
 
 ## Routes
@@ -226,6 +241,7 @@ De test:
 - laadt de startpagina zonder JavaScript-fouten;
 - doorloopt alle stappen en de eindcontrole;
 - kiest automatisch de eerste route als die aanwezig is;
+- beantwoordt de optionele baasuitdaging, inclusief `order`-, `match`-, `bucket`- en quizitems;
 - controleert dat foute antwoorden feedback geven en herkansing toelaten;
 - controleert dat voltooiing pas na de eindcontrole komt;
 - controleert dat vrije tekst niet in `suspend_data` staat;
@@ -244,6 +260,7 @@ De test:
 - [ ] Elke stap heeft minstens één controlepunt.
 - [ ] Elke stap heeft een badge en een passende `xp`.
 - [ ] De eindcontrole heeft een badge en `completionHtml`.
+- [ ] De optionele `bonus`-baasuitdaging heeft minstens twee items en een eigen badge.
 - [ ] `downloads/` bevat de startbestanden of een zip daarvan.
 - [ ] `./scorm/build.sh` is uitgevoerd.
 - [ ] `node scorm/test/run.js` slaagt.

@@ -38,6 +38,8 @@ Uitgevoerd op 2026-12-04.
 | `imsmanifest.xml` in de hoofdmap van de zip | Aanwezig. |
 | Alle downloads in het manifest | Aanwezig: `keuzeproef.zip`, `leesMij.md`, `testbestandCh5.md`, `voorbeeldSessie.md`, `wegwerpmap.zip`. |
 | Vrije tekst in `cmi.suspend_data` | Niet aanwezig; de test bevestigt dit. |
+| Spellaag | Missiekaart, reeks-teller, bonus-XP, prestaties, confetti, level-upmelding en optionele baasuitdaging met eigen badge. |
+| Baasuitdaging | `order`-, `match`- en `single`-opdrachten; automatisch beantwoord in de test en als **Verslagen** gemeld. |
 | Bestaande cursusbestanden en gedeelde template/engine | Niet gewijzigd. |
 
 ## Nog te doen in Toledo Ultra

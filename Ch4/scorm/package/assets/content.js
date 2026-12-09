@@ -152,6 +152,12 @@
     id: "ch4",
     kicker: "Hoofdstuk 4 · Elektronica-ICT",
     title: "Onderdelen van een AI-systeem",
+    mission: "Ontleed de zoekactie van Ch2 en wijs elk onderdeel van het AI-systeem aan.",
+    objectives: [
+      "Label model, context, agent, harnas, tool en skill.",
+      "Verklaar waarom het antwoord verandert als de bron uit de context verdwijnt.",
+      "Bewijs je analyse in het procesbewijs."
+    ],
     intro: {
       eyebrow: "Hoofdstuk 4 · Elektronica-ICT · eerste jaar",
       title: "Onderdelen van een AI-systeem",
@@ -727,6 +733,55 @@
         ]
       }
     ],
+    bonus: {
+      title: "Baasuitdaging · Het systeem uit elkaar gehaald",
+      intro: "Koppel de zes onderdelen aan hun rol en zet de agentlus in de juiste volgorde. Versla de baas en word Systeemarchitect.",
+      xp: 25,
+      badge: { id: "ch4-baas", label: "Systeemarchitect", icon: "🧩" },
+      items: [
+        {
+          type: "match",
+          q: "Koppel elk onderdeel aan zijn rol.",
+          left: ["Model", "Context", "Agent", "Harnas", "Tool", "Skill"],
+          right: [
+            "De tekst met instructies die de agent stap voor stap volgt",
+            "Het taalmodel dat een voorstel per beurt levert",
+            "De regels, rechten en het venster waarbinnen de agent werkt",
+            "De lus die het voorstel opvolgt en opnieuw laat beslissen",
+            "Eén concrete functie die een actie uitvoert",
+            "De informatie die het model bij deze opdracht mag gebruiken"
+          ],
+          correct: [1, 5, 3, 2, 4, 0],
+          hint: "Model levert tekst, context is wat het mag lezen, agent is de lus, harnas zijn de regels, tool voert uit en skill is instructietekst.",
+          ok: "Juist. Je onderscheidt model, context, agent, harnas, tool en skill.",
+          no: "Nog niet. Vraag per onderdeel: levert het tekst, bepaalt het regels, voert het een actie uit of geeft het instructies?"
+        },
+        {
+          type: "order",
+          q: "Zet de agentlus in de juiste volgorde.",
+          items: [
+            "De agent leest de opdracht en de context",
+            "Het model stelt een antwoord of actie voor",
+            "Het resultaat gaat terug naar de agent",
+            "Het harnas controleert de actie en de rechten",
+            "De tool voert de actie uit"
+          ],
+          correct: [0, 1, 3, 4, 2],
+          hint: "Lezen, voorstellen, controleren, uitvoeren en het resultaat terugvoeren naar de agent.",
+          ok: "Juist. De agentlus is lezen, voorstellen, controleren, uitvoeren en terugkoppelen.",
+          no: "Nog niet. De tool voert pas uit nadat het harnas de actie heeft gecontroleerd."
+        },
+        {
+          type: "single",
+          q: "Welk onderdeel bepaalt of de agent een bestand mag lezen?",
+          options: ["Het harnas", "Het model", "De skill"],
+          correct: 0,
+          hint: "Het model en de skill beschrijven wat kan; de rechten en regels staan in het harnas.",
+          ok: "Juist. Het harnas begrenst de acties en de rechten van de agent.",
+          no: "Nog niet. Het model levert tekst en een skill is instructietekst; de toegang hoort bij het harnas."
+        }
+      ]
+    },
     final: {
       title: "Eindcontrole",
       body:

@@ -7,6 +7,7 @@
   "use strict";
 
   var COURSE = null;
+  var BONUS = null;
   var TOTAL_STEPS = 0;
   var FINAL_SCREEN = 0;
   var LOCAL_KEY = "scorm.localAnswers";
@@ -23,7 +24,15 @@
     completed: false,
     xp: 0,
     badges: {},
-    awarded: {}
+    awarded: {},
+    streak: 0,
+    maxStreak: 0,
+    bonusXp: 0,
+    firstTry: false,
+    perfectSteps: {},
+    hints: {},
+    bonusDone: false,
+    metaSeen: {}
   };
 
   /* ------------------------------------------------------------------ */
@@ -99,10 +108,112 @@
     toastTimer = setTimeout(function () { el.classList.remove("show"); }, 3400);
   }
 
+  function burstConfetti(count) {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    var host = document.getElementById("confetti");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "confetti";
+      host.setAttribute("aria-hidden", "true");
+      document.body.appendChild(host);
+    }
+    var colors = ["#6fe0cf", "#f6c85f", "#ff7a7a", "#8ec5ff", "#c7a2ff", "#ffb86b"];
+    var total = count || 24;
+    for (var i = 0; i < total; i++) {
+      var bit = document.createElement("span");
+      bit.className = "confetti-bit";
+      bit.style.left = Math.random() * 100 + "vw";
+      bit.style.background = colors[Math.floor(Math.random() * colors.length)];
+      bit.style.animationDelay = (Math.random() * 0.25) + "s";
+      bit.style.animationDuration = (0.9 + Math.random() * 0.7) + "s";
+      bit.style.transform = "rotate(" + Math.random() * 360 + "deg)";
+      host.appendChild(bit);
+      setTimeout((function (el) {
+        return function () { if (el.parentNode) { el.parentNode.removeChild(el); } };
+      })(bit), 1900);
+    }
+  }
+
+  function bonusBadge() {
+    if (BONUS && BONUS.badge) { return BONUS.badge; }
+    return { id: "bonus-baas", label: "Baas verslagen", icon: "🐉" };
+  }
+
+  function addBonus(points, label, badge, confetti) {
+    if (!points) { return; }
+    var before = levelFor(state.xp);
+    state.bonusXp += points;
+    state.xp += points;
+    var after = levelFor(state.xp);
+    if (after !== before) {
+      showToast("Level omhoog: " + after + " · +" + points + " XP", { icon: "🚀" });
+      burstConfetti(36);
+    } else {
+      showToast("+" + points + " XP · " + label, badge);
+      if (confetti) { burstConfetti(confetti); }
+    }
+    renderGamification();
+    checkMeta();
+    saveState();
+  }
+
+  function checkMeta() {
+    var fresh = metaBadgeDefs().filter(function (b) { return !state.metaSeen[b.id]; });
+    if (!fresh.length) { return; }
+    fresh.forEach(function (b) { state.metaSeen[b.id] = true; });
+    showToast("Prestatie: " + fresh[0].label, fresh[0]);
+    burstConfetti(14);
+    renderBadges();
+    saveState();
+  }
+
+  function metaBadgeDefs() {
+    var defs = [];
+    if (state.firstTry) {
+      defs.push({ id: "meta-first", label: "Eerste poging raak", icon: "🎯" });
+    }
+    if (state.maxStreak >= 5) {
+      defs.push({ id: "meta-streak", label: "Reeks van 5", icon: "🔥" });
+    }
+    if (Object.keys(state.perfectSteps).length) {
+      defs.push({ id: "meta-perfect", label: "Perfecte stap", icon: "💎" });
+    }
+    if (state.bonusDone) {
+      defs.push({ id: "meta-boss", label: "Baas verslagen", icon: "🐉" });
+    }
+    if (state.completed) {
+      defs.push({ id: "meta-complete", label: "Hoofdstuk voltooid", icon: "🏆" });
+    }
+    if (state.completed && Object.keys(state.hints).length === 0) {
+      defs.push({ id: "meta-solo", label: "Zonder hints", icon: "🧠" });
+    }
+    return defs;
+  }
+
+  function recordCorrect(key, firstTry) {
+    state.streak += 1;
+    if (state.streak > state.maxStreak) { state.maxStreak = state.streak; }
+    if (firstTry) { state.firstTry = true; }
+    if (state.streak > 0 && state.streak % 5 === 0) {
+      addBonus(10, "Reeks van 5", { id: "meta-streak", label: "Reeks van 5", icon: "🔥" }, 18);
+    } else {
+      checkMeta();
+    }
+    renderGamification();
+  }
+
+  function recordWrong() {
+    state.streak = 0;
+    renderGamification();
+  }
+
   function award(step) {
     if (state.awarded[step]) { return; }
     var c = step === FINAL_SCREEN ? COURSE.final : COURSE.steps[step - 1];
     var xp = stepXp(step);
+    var before = levelFor(state.xp);
     state.awarded[step] = true;
     state.xp += xp;
     var parts = ["+" + xp + " XP"];
@@ -110,15 +221,21 @@
       state.badges[c.badge.id] = true;
       parts.push("Badge: " + c.badge.label);
     }
+    if (levelFor(state.xp) !== before) { parts.push("Level: " + levelFor(state.xp)); }
     showToast(parts.join(" · "), c.badge);
+    burstConfetti(20);
     renderGamification();
   }
 
   function renderGamification() {
     var xpValue = document.getElementById("xpValue");
     var xpLevel = document.getElementById("xpLevel");
+    var streakValue = document.getElementById("streakValue");
+    var streakWrap = document.getElementById("streakWrap");
     if (xpValue) { xpValue.textContent = state.xp + " XP"; }
     if (xpLevel) { xpLevel.textContent = levelFor(state.xp); }
+    if (streakValue) { streakValue.textContent = String(state.streak); }
+    if (streakWrap) { streakWrap.classList.toggle("hot", state.streak >= 3); }
     renderBadges();
   }
 
@@ -130,9 +247,11 @@
       if (s.badge && s.badge.id) { items.push(s.badge); }
     });
     if (COURSE.final.badge && COURSE.final.badge.id) { items.push(COURSE.final.badge); }
-    if (!items.length) { box.hidden = true; return; }
+    if (BONUS && BONUS.badge && BONUS.badge.id) { items.push(BONUS.badge); }
+    var meta = metaBadgeDefs();
+    if (!items.length && !meta.length) { box.hidden = true; return; }
     box.hidden = false;
-    box.innerHTML = "<h2>Badges</h2>";
+    box.innerHTML = items.length ? "<h2>Badges</h2>" : "";
     items.forEach(function (b) {
       var unlocked = !!state.badges[b.id];
       var div = document.createElement("div");
@@ -143,6 +262,20 @@
         '<span class="badge-state">' + (unlocked ? "behaald" : "vergrendeld") + "</span>";
       box.appendChild(div);
     });
+    if (meta.length) {
+      var heading = document.createElement("h2");
+      heading.textContent = "Prestaties";
+      box.appendChild(heading);
+      meta.forEach(function (b) {
+        var div = document.createElement("div");
+        div.className = "badge unlocked";
+        div.innerHTML =
+          '<span class="badge-icon" aria-hidden="true">' + b.icon + "</span>" +
+          '<span class="badge-label">' + b.label + "</span>" +
+          '<span class="badge-state">behaald</span>';
+        box.appendChild(div);
+      });
+    }
   }
 
   /* ------------------------------------------------------------------ */
@@ -217,7 +350,15 @@
         completed: state.completed,
         xp: state.xp,
         badges: state.badges,
-        awarded: state.awarded
+        awarded: state.awarded,
+        streak: state.streak,
+        maxStreak: state.maxStreak,
+        bonusXp: state.bonusXp,
+        firstTry: state.firstTry,
+        perfectSteps: state.perfectSteps,
+        hints: state.hints,
+        bonusDone: state.bonusDone,
+        metaSeen: state.metaSeen
       })
     );
     if (commitNow) {
@@ -245,6 +386,14 @@
           if (typeof d.xp === "number") { state.xp = d.xp; }
           if (d.badges && typeof d.badges === "object") { state.badges = d.badges; }
           if (d.awarded && typeof d.awarded === "object") { state.awarded = d.awarded; }
+          if (typeof d.streak === "number") { state.streak = d.streak; }
+          if (typeof d.maxStreak === "number") { state.maxStreak = d.maxStreak; }
+          if (typeof d.bonusXp === "number") { state.bonusXp = d.bonusXp; }
+          state.firstTry = !!d.firstTry;
+          if (d.perfectSteps && typeof d.perfectSteps === "object") { state.perfectSteps = d.perfectSteps; }
+          if (d.hints && typeof d.hints === "object") { state.hints = d.hints; }
+          state.bonusDone = !!d.bonusDone;
+          if (d.metaSeen && typeof d.metaSeen === "object") { state.metaSeen = d.metaSeen; }
         }
       } catch (e) { /* ongeldige suspend_data negeren */ }
     }
@@ -273,6 +422,9 @@
       case "single":
       case "multi":
       case "number":
+      case "order":
+      case "match":
+      case "bucket":
         return !!(a && a.correct);
       case "choiceReason":
         return !!(
@@ -287,6 +439,103 @@
 
   function contentFor(step) {
     return step === FINAL_SCREEN ? COURSE.final : COURSE.steps[step - 1];
+  }
+
+  function buildBonus() {
+    if (COURSE.bonus && COURSE.bonus.items && COURSE.bonus.items.length) {
+      return COURSE.bonus;
+    }
+    var pool = [];
+    COURSE.steps.forEach(function (step) {
+      (step.items || []).forEach(function (item) {
+        if ((item.type === "single" || item.type === "multi") && item.q) {
+          pool.push(item);
+        }
+      });
+    });
+    var picked = [];
+    var seen = {};
+    for (var i = pool.length - 1; i >= 0 && picked.length < 3; i--) {
+      if (!seen[pool[i].q]) {
+        seen[pool[i].q] = true;
+        picked.push(pool[i]);
+      }
+    }
+    return {
+      title: "Baasuitdaging",
+      intro: "Versla de baas met drie vragen uit dit hoofdstuk. Je krijgt extra XP en een badge.",
+      xp: 25,
+      badge: { id: "bonus-baas", label: "Baas verslagen", icon: "🐉" },
+      items: picked
+    };
+  }
+
+  function isBonusComplete() {
+    if (!BONUS || !BONUS.items || !BONUS.items.length) { return true; }
+    for (var i = 0; i < BONUS.items.length; i++) {
+      if (!itemSatisfied(BONUS.items[i], "b" + i)) { return false; }
+    }
+    return true;
+  }
+
+  function bonusHits() {
+    if (!BONUS || !BONUS.items) { return 0; }
+    var hits = 0;
+    BONUS.items.forEach(function (item, i) {
+      if (itemSatisfied(item, "b" + i)) { hits++; }
+    });
+    return hits;
+  }
+
+  function updateBonusMeter() {
+    if (!BONUS) { return; }
+    var hp = BONUS.items.length;
+    var hits = bonusHits();
+    var fill = document.getElementById("bonusHpFill");
+    var label = document.getElementById("bonusHpLabel");
+    var stateEl = document.getElementById("bonusState");
+    var bar = document.querySelector(".boss-hp");
+    if (fill) { fill.style.width = (hp ? (hits / hp) * 100 : 0) + "%"; }
+    if (label) { label.textContent = hits + " / " + hp; }
+    if (bar) { bar.setAttribute("aria-valuenow", String(hits)); }
+    if (stateEl) { stateEl.textContent = hits >= hp ? "Verslagen" : "Nog niet verslagen"; }
+  }
+
+  function updateBonus() {
+    updateBonusMeter();
+    if (!BONUS || !isBonusComplete() || state.bonusDone) { return; }
+    state.bonusDone = true;
+    var xp = typeof BONUS.xp === "number" ? BONUS.xp : 25;
+    var before = levelFor(state.xp);
+    state.bonusXp += xp;
+    state.xp += xp;
+    if (BONUS.badge && BONUS.badge.id) { state.badges[BONUS.badge.id] = true; }
+    showToast("+" + xp + " XP · Baas verslagen", BONUS.badge);
+    burstConfetti(44);
+    if (levelFor(state.xp) !== before) {
+      showToast("Level omhoog: " + levelFor(state.xp) + " · +" + xp + " XP", { icon: "🚀" });
+    }
+    checkMeta();
+    saveState();
+    renderGamification();
+  }
+
+  function stepPerfect(step) {
+    var c = contentFor(step);
+    if (!c || !c.items) { return false; }
+    var seen = false;
+    for (var i = 0; i < c.items.length; i++) {
+      var item = c.items[i];
+      if (["single", "multi", "number", "choiceReason", "order", "match", "bucket"].indexOf(item.type) === -1) {
+        continue;
+      }
+      seen = true;
+      var key = "s" + step + "i" + i;
+      if (state.hints[key]) { return false; }
+      if ((state.attempts[key] || 0) !== 1) { return false; }
+      if (!itemSatisfied(item, key)) { return false; }
+    }
+    return seen;
   }
 
   function isStepComplete(step) {
@@ -313,7 +562,13 @@
   function updateCheckpoint(step) {
     var done = isStepComplete(step);
     state.checkpoints[step] = done;
-    if (done) { award(step); }
+    if (done) {
+      award(step);
+      if (!state.perfectSteps[step] && stepPerfect(step)) {
+        state.perfectSteps[step] = true;
+        addBonus(5, "Perfecte stap", { id: "meta-perfect", label: "Perfecte stap", icon: "💎" }, 12);
+      }
+    }
     var badge = document.getElementById("cpState");
     if (badge) {
       badge.textContent = done ? "Afgerond" : "Nog niet afgerond";
@@ -325,12 +580,21 @@
     updateNavStatus();
   }
 
+  function afterChange(step) {
+    if (step === "bonus") {
+      updateBonus();
+    } else {
+      updateCheckpoint(step);
+    }
+  }
+
   function maybeRevealSolution(step) {
+    if (step === "bonus") { return; }
     var c = contentFor(step);
     if (!c || !c.solution) { return; }
     var keys = [];
     c.items.forEach(function (it, i) {
-      if (it.type === "single" || it.type === "multi" || it.type === "number") {
+      if (["single", "multi", "number", "order", "match", "bucket", "choiceReason"].indexOf(it.type) !== -1) {
         keys.push("s" + step + "i" + i);
       }
     });
@@ -351,10 +615,257 @@
       "</div>";
   }
 
+  function addHint(wrap, item, key) {
+    if (!item.hint) { return; }
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn-small btn-ghost hint-btn";
+    btn.textContent = "💡 Hint";
+    var slot = document.createElement("div");
+    slot.className = "hint-slot";
+    function show() {
+      slot.innerHTML = '<p class="hint-box">💡 ' + item.hint + "</p>";
+      btn.disabled = true;
+      state.hints[key] = true;
+      saveState();
+    }
+    btn.addEventListener("click", show);
+    if (state.hints[key]) { show(); }
+    wrap.appendChild(btn);
+    wrap.appendChild(slot);
+  }
+
+  function renderMatchLike(item, key, step) {
+    var wrap = document.createElement("div");
+    wrap.className = "item";
+    var stored = state.answers[key];
+    var isBucket = !!item.categories;
+    var left = item.left || item.items || [];
+    var right = item.right || item.categories || [];
+    var current = [];
+    if (stored && Array.isArray(stored.value) && stored.value.length === left.length) {
+      current = stored.value.slice();
+    } else {
+      for (var n = 0; n < left.length; n++) { current.push(-1); }
+    }
+    var locked = !!(stored && stored.correct);
+
+    var q = document.createElement("p");
+    q.className = "item-q";
+    q.textContent = item.q;
+    wrap.appendChild(q);
+
+    var rows = document.createElement("div");
+    rows.className = "match-grid";
+    var selects = [];
+    left.forEach(function (labelText, idx) {
+      var row = document.createElement("label");
+      row.className = "match-row";
+      var label = document.createElement("span");
+      label.className = "match-left";
+      label.textContent = labelText;
+      var select = document.createElement("select");
+      select.className = "match-select";
+      select.setAttribute("aria-label", (isBucket ? "Categorie voor " : "Koppeling voor ") + labelText);
+      var empty = document.createElement("option");
+      empty.value = "";
+      empty.textContent = isBucket ? "Kies een categorie…" : "Kies een koppeling…";
+      select.appendChild(empty);
+      right.forEach(function (opt, i) {
+        var o = document.createElement("option");
+        o.value = String(i);
+        o.textContent = opt;
+        select.appendChild(o);
+      });
+      select.value = current[idx] >= 0 ? String(current[idx]) : "";
+      select.disabled = locked;
+      select.addEventListener("change", function () {
+        current[idx] = select.value === "" ? -1 : parseInt(select.value, 10);
+      });
+      row.appendChild(label);
+      row.appendChild(select);
+      rows.appendChild(row);
+      selects.push(select);
+    });
+    wrap.appendChild(rows);
+    addHint(wrap, item, key);
+
+    var actions = document.createElement("div");
+    actions.className = "item-actions";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn-small btn-primary";
+    btn.textContent = "Controleer antwoord";
+    btn.disabled = locked;
+    actions.appendChild(btn);
+    wrap.appendChild(actions);
+
+    var slot = document.createElement("div");
+    slot.setAttribute("aria-live", "polite");
+    wrap.appendChild(slot);
+    if (locked) { showFeedback(slot, true, item.ok); }
+
+    btn.addEventListener("click", function () {
+      if (current.indexOf(-1) !== -1) {
+        showFeedback(slot, false, isBucket ? "Kies voor elk item een categorie." : "Kies voor elk item een koppeling.");
+        return;
+      }
+      var firstTry = (state.attempts[key] || 0) === 0;
+      state.attempts[key] = (state.attempts[key] || 0) + 1;
+      var correct = current.every(function (v, i) { return v === item.correct[i]; });
+      state.answers[key] = { value: current.slice(), correct: correct };
+      if (correct) {
+        recordCorrect(key, firstTry);
+        selects.forEach(function (s) { s.disabled = true; });
+        btn.disabled = true;
+        showFeedback(slot, true, item.ok);
+      } else {
+        recordWrong();
+        showFeedback(slot, false, item.no);
+      }
+      saveState();
+      afterChange(step);
+      maybeRevealSolution(step);
+    });
+    return wrap;
+  }
+
   function renderItem(item, key, step) {
     var wrap = document.createElement("div");
     wrap.className = "item";
     var stored = state.answers[key];
+
+    if (item.type === "match" || item.type === "bucket") {
+      return renderMatchLike(item, key, step);
+    }
+
+    if (item.type === "order") {
+      var qOrder = document.createElement("p");
+      qOrder.className = "item-q";
+      qOrder.textContent = item.q;
+      wrap.appendChild(qOrder);
+
+      var currentOrder = [];
+      if (stored && Array.isArray(stored.value) && stored.value.length === item.items.length) {
+        currentOrder = stored.value.slice();
+      } else {
+        for (var oi = 0; oi < item.items.length; oi++) { currentOrder.push(oi); }
+      }
+      var lockedOrder = !!(stored && stored.correct);
+      var list = document.createElement("ol");
+      list.className = "order-list";
+      var dragFrom = -1;
+
+      function paintOrder() {
+        list.innerHTML = "";
+        currentOrder.forEach(function (itemIdx, pos) {
+          var li = document.createElement("li");
+          li.className = "order-item";
+          li.draggable = !lockedOrder;
+          li.addEventListener("dragstart", function (e) {
+            dragFrom = pos;
+            li.classList.add("dragging");
+            if (e.dataTransfer) {
+              e.dataTransfer.effectAllowed = "move";
+              e.dataTransfer.setData("text/plain", String(pos));
+            }
+          });
+          li.addEventListener("dragend", function () {
+            li.classList.remove("dragging");
+            dragFrom = -1;
+          });
+          li.addEventListener("dragover", function (e) {
+            if (!lockedOrder) {
+              e.preventDefault();
+              li.classList.add("drop-target");
+            }
+          });
+          li.addEventListener("dragleave", function () {
+            li.classList.remove("drop-target");
+          });
+          li.addEventListener("drop", function (e) {
+            e.preventDefault();
+            li.classList.remove("drop-target");
+            if (lockedOrder || dragFrom < 0 || dragFrom === pos) { return; }
+            var moved = currentOrder.splice(dragFrom, 1)[0];
+            currentOrder.splice(pos, 0, moved);
+            dragFrom = -1;
+            paintOrder();
+          });
+          var txt = document.createElement("span");
+          txt.className = "order-text";
+          txt.textContent = item.items[itemIdx];
+          var controls = document.createElement("span");
+          controls.className = "order-controls";
+          var up = document.createElement("button");
+          up.type = "button";
+          up.textContent = "↑";
+          up.setAttribute("aria-label", "Zet " + item.items[itemIdx] + " een plaats hoger");
+          up.disabled = lockedOrder || pos === 0;
+          up.addEventListener("click", function () {
+            var tmp = currentOrder[pos - 1];
+            currentOrder[pos - 1] = currentOrder[pos];
+            currentOrder[pos] = tmp;
+            paintOrder();
+          });
+          var down = document.createElement("button");
+          down.type = "button";
+          down.textContent = "↓";
+          down.setAttribute("aria-label", "Zet " + item.items[itemIdx] + " een plaats lager");
+          down.disabled = lockedOrder || pos === currentOrder.length - 1;
+          down.addEventListener("click", function () {
+            var tmp = currentOrder[pos + 1];
+            currentOrder[pos + 1] = currentOrder[pos];
+            currentOrder[pos] = tmp;
+            paintOrder();
+          });
+          controls.appendChild(up);
+          controls.appendChild(down);
+          li.appendChild(txt);
+          li.appendChild(controls);
+          list.appendChild(li);
+        });
+      }
+      paintOrder();
+      wrap.appendChild(list);
+      addHint(wrap, item, key);
+
+      var actionsOrder = document.createElement("div");
+      actionsOrder.className = "item-actions";
+      var btnOrder = document.createElement("button");
+      btnOrder.type = "button";
+      btnOrder.className = "btn btn-small btn-primary";
+      btnOrder.textContent = "Controleer volgorde";
+      btnOrder.disabled = lockedOrder;
+      actionsOrder.appendChild(btnOrder);
+      wrap.appendChild(actionsOrder);
+      var slotOrder = document.createElement("div");
+      slotOrder.setAttribute("aria-live", "polite");
+      wrap.appendChild(slotOrder);
+      if (lockedOrder) { showFeedback(slotOrder, true, item.ok); }
+
+      btnOrder.addEventListener("click", function () {
+        var firstTry = (state.attempts[key] || 0) === 0;
+        state.attempts[key] = (state.attempts[key] || 0) + 1;
+        var expected = item.correct || item.items.map(function (_, i) { return i; });
+        var correct = currentOrder.every(function (v, i) { return v === expected[i]; });
+        state.answers[key] = { value: currentOrder.slice(), correct: correct };
+        if (correct) {
+          recordCorrect(key, firstTry);
+          lockedOrder = true;
+          btnOrder.disabled = true;
+          paintOrder();
+          showFeedback(slotOrder, true, item.ok);
+        } else {
+          recordWrong();
+          showFeedback(slotOrder, false, item.no);
+        }
+        saveState();
+        afterChange(step);
+        maybeRevealSolution(step);
+      });
+      return wrap;
+    }
 
     if (item.type === "selfcheck") {
       var lbl = document.createElement("label");
@@ -369,7 +880,7 @@
       cb.addEventListener("change", function () {
         state.answers[key] = cb.checked;
         saveState();
-        updateCheckpoint(step);
+        afterChange(step);
       });
       wrap.appendChild(lbl);
       return wrap;
@@ -395,7 +906,7 @@
         var ok = ta.value.trim().length >= (item.min || 1);
         status.textContent = ok ? "✔ Genoteerd." : "";
         saveState();
-        updateCheckpoint(step);
+        afterChange(step);
       }
       ta.addEventListener("input", updText);
       if (
@@ -433,6 +944,7 @@
         inputs.push({ input: inp, label: label });
       });
       wrap.appendChild(opts);
+      addHint(wrap, item, key);
 
       var actions = document.createElement("div");
       actions.className = "item-actions";
@@ -484,6 +996,7 @@
           showFeedback(slot, false, "Kies eerst een antwoord.");
           return;
         }
+        var firstTry = (state.attempts[key] || 0) === 0;
         state.attempts[key] = (state.attempts[key] || 0) + 1;
         var correct;
         if (item.type === "single") {
@@ -499,15 +1012,17 @@
         };
         inputs.forEach(function (o) { o.label.classList.remove("correct", "incorrect"); });
         if (correct) {
+          recordCorrect(key, firstTry);
           markCorrect();
           showFeedback(slot, true, item.ok);
           applyLock();
         } else {
+          recordWrong();
           selected.forEach(function (i) { inputs[i].label.classList.add("incorrect"); });
           showFeedback(slot, false, item.no);
         }
         saveState();
-        updateCheckpoint(step);
+        afterChange(step);
         maybeRevealSolution(step);
       });
 
@@ -525,6 +1040,7 @@
       num.setAttribute("aria-label", item.q);
       if (stored && typeof stored.value !== "undefined") { num.value = stored.value; }
       wrap.appendChild(num);
+      addHint(wrap, item, key);
       var actions3 = document.createElement("div");
       actions3.className = "item-actions";
       var btn3 = document.createElement("button");
@@ -548,19 +1064,22 @@
           showFeedback(slot3, false, "Vul eerst een getal in.");
           return;
         }
+        var firstTry = (state.attempts[key] || 0) === 0;
         state.attempts[key] = (state.attempts[key] || 0) + 1;
         var val = parseInt(num.value, 10);
         var correct = val === item.answer;
         state.answers[key] = { value: val, correct: correct };
         if (correct) {
+          recordCorrect(key, firstTry);
           showFeedback(slot3, true, item.ok);
           num.disabled = true;
           btn3.disabled = true;
         } else {
+          recordWrong();
           showFeedback(slot3, false, item.no);
         }
         saveState();
-        updateCheckpoint(step);
+        afterChange(step);
         maybeRevealSolution(step);
       });
       return wrap;
@@ -600,6 +1119,7 @@
       reason.placeholder = "Schrijf kort je reden.";
       if (stored && typeof stored.reason === "string") { reason.value = stored.reason; }
       wrap.appendChild(reason);
+      addHint(wrap, item, key);
 
       var actions4 = document.createElement("div");
       actions4.className = "item-actions";
@@ -639,11 +1159,13 @@
           showFeedback(slot4, false, "Schrijf eerst een reden. Daarna krijg je feedback.");
           return;
         }
+        var firstTry = (state.attempts[key] || 0) === 0;
         state.attempts[key] = (state.attempts[key] || 0) + 1;
         var correct = item.correct.indexOf(chosen) !== -1;
         state.answers[key] = { choice: chosen, reason: reasonText, correct: correct };
         inputs4.forEach(function (o) { o.label.classList.remove("correct", "incorrect"); });
         if (correct) {
+          recordCorrect(key, firstTry);
           inputs4.forEach(function (o, i) {
             if (item.correct.indexOf(i) !== -1) { o.label.classList.add("correct"); }
           });
@@ -651,11 +1173,12 @@
           inputs4.forEach(function (o) { o.input.disabled = true; });
           btn4.disabled = true;
         } else {
+          recordWrong();
           inputs4[chosen].label.classList.add("incorrect");
           showFeedback(slot4, false, item.no);
         }
         saveState();
-        updateCheckpoint(step);
+        afterChange(step);
       });
       return wrap;
     }
@@ -714,6 +1237,51 @@
       (c.lead ? '<p class="lead">' + c.lead + "</p>" : "") +
       (c.body || "");
     main.appendChild(card);
+
+    var missionText = typeof COURSE.mission === "string"
+      ? COURSE.mission
+      : "Doorloop de stappen, houd je reeks juiste antwoorden vast en versla de baas voor extra XP.";
+    var objectives = Array.isArray(COURSE.objectives) && COURSE.objectives.length
+      ? COURSE.objectives
+      : [
+        "Doorloop alle stappen en controlepunten.",
+        "Houd je reeks juiste antwoorden vast.",
+        "Versla de baas voor extra XP en een badge."
+      ];
+    var badgeTotal = 0;
+    COURSE.steps.forEach(function (s) { if (s.badge && s.badge.id) { badgeTotal++; } });
+    if (COURSE.final.badge && COURSE.final.badge.id) { badgeTotal++; }
+    if (BONUS && BONUS.badge && BONUS.badge.id) { badgeTotal++; }
+    var maxXp = totalXp() + (BONUS && typeof BONUS.xp === "number" ? BONUS.xp : 0);
+
+    var mission = document.createElement("div");
+    mission.className = "mission-card";
+    mission.innerHTML =
+      '<div class="mission-head"><span class="mission-icon" aria-hidden="true">🎯</span>' +
+      '<div><p class="mission-eyebrow">Jouw missie</p><h2>Missiekaart</h2></div></div>' +
+      "<p>" + missionText + "</p>" +
+      '<ul class="mission-objectives">' +
+      objectives.map(function (o) { return "<li>" + o + "</li>"; }).join("") +
+      "</ul>" +
+      '<div class="mission-stats">' +
+      '<span class="mission-chip">🧩 <strong>' + TOTAL_STEPS + "</strong> stappen</span>" +
+      '<span class="mission-chip">⚡ <strong>' + maxXp + "</strong> XP te verdienen</span>" +
+      '<span class="mission-chip">🏅 <strong>' + badgeTotal + "</strong> badges</span>" +
+      '<span class="mission-chip">🐉 <strong>1</strong> baas</span>' +
+      "</div>";
+    var start = document.createElement("button");
+    start.type = "button";
+    start.className = "btn btn-primary mission-start";
+    start.textContent = "Start de missie →";
+    start.addEventListener("click", next);
+    mission.appendChild(start);
+
+    var titleEl = card.querySelector("h1");
+    if (titleEl) {
+      titleEl.insertAdjacentElement("afterend", mission);
+    } else {
+      card.appendChild(mission);
+    }
   }
 
   function buildStep(step) {
@@ -761,6 +1329,33 @@
     maybeRevealSolution(step);
   }
 
+  function buildBonusSection() {
+    if (!BONUS || !BONUS.items || !BONUS.items.length) { return null; }
+    var section = document.createElement("section");
+    section.className = "card bonus-card";
+    section.innerHTML =
+      '<p class="eyebrow">Bonusmissie</p>' +
+      '<div class="boss-head">' +
+      '<span class="boss-icon" aria-hidden="true">' + (bonusBadge().icon || "🐉") + "</span>" +
+      "<div><h2>" + (BONUS.title || "Baasuitdaging") + "</h2>" +
+      "<p>" + (BONUS.intro || "Versla de baas met de vragen hieronder.") + "</p></div>" +
+      "</div>" +
+      '<div class="boss-meter">' +
+      '<div class="boss-hp" role="progressbar" aria-label="Voortgang baasuitdaging" aria-valuemin="0" aria-valuemax="' + BONUS.items.length + '" aria-valuenow="' + bonusHits() + '">' +
+      '<span id="bonusHpFill"></span></div>' +
+      '<span id="bonusHpLabel">' + bonusHits() + " / " + BONUS.items.length + "</span>" +
+      '<span id="bonusState" class="boss-state" aria-live="polite">' + (state.bonusDone ? "Verslagen" : "Nog niet verslagen") + "</span>" +
+      "</div>" +
+      '<p class="field-help">Deze bonus is optioneel. Je kunt ook meteen de eindcontrole voltooien.</p>';
+    var cp = document.createElement("div");
+    cp.className = "bonus-checkpoint";
+    BONUS.items.forEach(function (item, i) {
+      cp.appendChild(renderItem(item, "b" + i, "bonus"));
+    });
+    section.appendChild(cp);
+    return section;
+  }
+
   function buildFinal() {
     var c = COURSE.final;
     var main = document.getElementById("main");
@@ -778,13 +1373,22 @@
       if (c.badge && c.badge.id && state.badges[c.badge.id]) {
         badgeList.push('<span class="badge-chip">' + (c.badge.icon || "★") + " " + c.badge.label + "</span>");
       }
+      if (state.bonusDone && BONUS && BONUS.badge) {
+        badgeList.push('<span class="badge-chip">' + (BONUS.badge.icon || "★") + " " + BONUS.badge.label + "</span>");
+      }
       doneCard.innerHTML =
         '<p class="big">🏆</p>' +
         "<h1>Je bent klaar</h1>" +
         "<p>Je hebt alle " + TOTAL_STEPS + " controlepunten en de eindcontrole afgerond.</p>" +
         '<div class="xp-summary"><span class="level-chip">' + levelFor(state.xp) + "</span> " +
         state.xp + " XP</div>" +
+        '<div class="run-stats">' +
+        "<span>🔥 Reeks: <strong>" + state.maxStreak + "</strong></span>" +
+        "<span>💎 Perfecte stappen: <strong>" + Object.keys(state.perfectSteps).length + "</strong></span>" +
+        "<span>🎯 Eerste poging: <strong>" + (state.firstTry ? "ja" : "nog niet") + "</strong></span>" +
+        "</div>" +
         (badgeList.length ? '<div class="badge-summary">' + badgeList.join("") + "</div>" : "") +
+        (state.bonusDone ? '<p class="bonus-summary">🐉 Baas verslagen · +' + (BONUS.xp || 25) + " XP</p>" : "") +
         (c.completionHtml || "");
       main.appendChild(doneCard);
       return;
@@ -807,6 +1411,12 @@
       cp.appendChild(renderItem(item, "s" + FINAL_SCREEN + "i" + i, FINAL_SCREEN));
     });
     main.appendChild(cp);
+
+    var bonusSection = buildBonusSection();
+    if (bonusSection) {
+      main.appendChild(bonusSection);
+      updateBonusMeter();
+    }
   }
 
   /* ------------------------------------------------------------------ */
@@ -907,7 +1517,9 @@
         next.disabled = !fd;
         next.textContent = "Voltooien";
         status.textContent = fd
-          ? "Eindcontrole afgerond. Je kunt het pakket voltooien."
+          ? (state.bonusDone
+            ? "Eindcontrole en baas afgerond. Je kunt het pakket voltooien."
+            : "Eindcontrole afgerond. De baas is optioneel; je kunt ook meteen voltooien.")
           : "Rond de eindcontrole af om het pakket te voltooien.";
       }
     }
@@ -952,6 +1564,8 @@
     state.completed = true;
     state.checkpoints[FINAL_SCREEN] = true;
     award(FINAL_SCREEN);
+    checkMeta();
+    burstConfetti(48);
     Scorm.set("cmi.core.lesson_status", "completed");
     saveState(true);
     Scorm.commit();
@@ -1088,6 +1702,7 @@
     }
     TOTAL_STEPS = COURSE.steps.length;
     FINAL_SCREEN = TOTAL_STEPS + 1;
+    BONUS = buildBonus();
     LOCAL_KEY = "scorm.localAnswers." + (COURSE.id || "course");
 
     var kicker = document.getElementById("brandKicker");

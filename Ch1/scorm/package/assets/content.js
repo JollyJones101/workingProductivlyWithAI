@@ -390,6 +390,12 @@
     id: "ch1",
     kicker: "Hoofdstuk 1 · Elektronica-ICT",
     title: "Doelgericht werken met AI",
+    mission: "Haal uit één rommelige lesnotitie drie betrouwbare bestanden en versla de verleiding om ontbrekende afspraken zelf in te vullen.",
+    objectives: [
+      "Maak een samenvatting, takenlijst en agenda.",
+      "Controleer elke afspraak tegen de bron.",
+      "Bewijs dat je een foute presentatierij durft te schrappen."
+    ],
     intro: {
       eyebrow: "Hoofdstuk 1 · Elektronica-ICT · eerste jaar",
       title: "Doelgericht werken met AI",
@@ -428,7 +434,12 @@
         "<tr><td>120–135 min</td><td>Pauze</td></tr>" +
         "<tr><td>135–190 min</td><td>6–7 · Broncontrole, opslag en links testen</td></tr>" +
         "<tr><td>190–240 min</td><td>8–10 · Datastroom, formaten en eindcontrole</td></tr>" +
-        "</table></div></details>"
+        "</table></div></details>" +
+        '<details class="solution"><summary>Voor de docent · draaiboek en vaste antwoorden</summary>' +
+        "<p>Geeft je het OPO voor het eerst? Het docentdraaiboek legt per slide uit wat je doet, wat je vraagt en welk antwoord je mag verwachten. Het bevat ook de tijdsindeling, veelgemaakte fouten en een verkorte route voor één lesuur.</p>" +
+        "<p><strong>Vaste antwoorden:</strong> B204 hoort bij het feedbackoverleg op woensdag 9 december 2026, 14.00–14.30 uur. De gegevens van de definitieve presentatie ontbreken. Taak 3 heeft geen deadline.</p>" +
+        '<p><a href="downloads/docentdraaiboek.md" download>⬇ Download het docentdraaiboek</a></p>' +
+        "</details>"
     },
     routes: [
       {
@@ -1064,6 +1075,57 @@
         ]
       }
     ],
+    bonus: {
+      title: "Baasuitdaging · De bron verslaat de twijfel",
+      intro: "Drie opdrachten scheiden wat de bron bevestigt van wat je brein zelf invult. Versla de baas en word Bronbewaker.",
+      xp: 25,
+      badge: { id: "ch1-baas", label: "Bronbewaker", icon: "🛡️" },
+      items: [
+        {
+          type: "order",
+          q: "Zet de werkwijze in de juiste volgorde.",
+          items: [
+            "Controleer de uitvoer tegen de bron",
+            "Bepaal doel en publiek",
+            "Bewaar de drie bestanden",
+            "Schrijf de precieze opdracht",
+            "Kies de bron"
+          ],
+          correct: [1, 4, 3, 0, 2],
+          hint: "Eerst bepaal je waarvoor je het antwoord nodig hebt. Daarna kies je de bron, schrijf je de opdracht en pas op het einde bewaar je.",
+          ok: "Juist. Je vertrekt van doel en bron en controleert pas daarna de uitvoer.",
+          no: "Nog niet. Denk aan de volgorde: doel bepalen, bron kiezen, opdracht schrijven, controleren, bewaren."
+        },
+        {
+          type: "bucket",
+          q: "Verdeel deze gegevens: staan ze bevestigd in de bron of niet?",
+          items: [
+            "Feedbackoverleg: woensdag 9 december 2026, 14.00–14.30 uur, B204",
+            "Definitieve presentatie: vrijdag 11 december 2026, 16.00 uur, B204",
+            "Taak 1: voorstel plaatsen, uiterlijk dinsdag 8 december 2026, 18.00 uur",
+            "Taak 3: gekozen feedback verwerken, deadline vrijdag 11 december"
+          ],
+          categories: ["Bevestigd in de bron", "Niet bevestigd"],
+          correct: [0, 1, 0, 1],
+          hint: "B204 staat alleen bij het feedbackoverleg. Voor de presentatie en de derde taak geeft de bron geen datum of deadline.",
+          ok: "Juist. Alleen het feedbackoverleg en de eerste taak hebben in de bron een bevestigde datum of deadline.",
+          no: "Nog niet. Controleer per rij de gebeurtenis én de bronzin. Een bestaand lokaal of uur maakt een andere bewering niet juist."
+        },
+        {
+          type: "single",
+          q: "Welk detail maakt de foutieve presentatierij in oefenuitvoer B onbetrouwbaar?",
+          options: [
+            "De presentatie krijgt een datum, tijd en lokaal die niet in de bron staan.",
+            "Het feedbackoverleg staat in B204.",
+            "De taak over feedback heeft een deadline van 12.00 uur."
+          ],
+          correct: 0,
+          hint: "Lees de bronzin bij de presentatie. Staat daar een datum, uur of lokaal?",
+          ok: "Juist. De presentatiegegevens zijn verzonnen; B204 hoort bij het feedbackoverleg.",
+          no: "Nog niet. De fout zit in de presentatierij: de bron bevestigt die datum, tijd en plaats niet."
+        }
+      ]
+    },
     final: {
       title: "Eindcontrole",
       body:

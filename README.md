@@ -2,12 +2,14 @@
 
 Cursusvoorstel voor het eerste jaar bachelor Elektronica-ICT, VIVES Brugge. Het voorgestelde traject van 5 ECTS omvat één doorlopende live build. De docent bouwt een Life Organization Platform in Obsidian op. Studenten bouwen mee en gebruiken de map om doelgericht opdracht te geven, AI veilig in te zetten en het resultaat te controleren. Het [cursusvoorstel](cursusvoorstel.md) bevat het leerpad, de weekplanning en de voorgestelde evaluatie.
 
+Alle SCORM-pakketten delen dezelfde spellaag: een missiekaart, XP en niveau, een reeks juiste antwoorden, badges, prestaties, hints, confetti en een optionele baasuitdaging per hoofdstuk.
+
 ## Ch1 — Doelgericht werken met AI
 
 Start met het [leerpad](Ch1/leerpad.md). Je kunt alle stappen zelfstandig doorlopen of tijdens de les meedoen terwijl de docent ze voordoet. Het leerpad bevat de uitleg, prompts, controlepunten en oefenroute zonder chataccount.
 
 - [Mini-vault met fictieve lesnotities](Ch1/startbestanden/miniVault/)
-- [Ondersteunende Marp-slides](Ch1/cursus/slides.md)
+- [Ondersteunende Marp-slides](Ch1/cursus/slides.md) en [docentdraaiboek voor wie het OPO voor het eerst geeft](Ch1/referentie/docentdraaiboek.md)
 
 Studenten bouwen tijdens de demonstratie mee. Ze gebruiken één fictieve lesnotitie over een groepspresentatie om `samenvatting.md`, `To-do.md` en `agenda.md` te vullen. Bewaar de map. In Ch2 open je dezelfde bestanden in een editor.
 
@@ -17,6 +19,8 @@ Volg het [leerpad](Ch2/leerpad.md) in twee lessen of zelfstandig. Open een oefen
 
 - [Referentievault als je Ch1-vault nog niet klaar is](Ch1/referentie/)
 - [Ondersteunende Marp-slides](Ch2/cursus/slides.md)
+- [Docent · VIVES-model koppelen aan GitHub Copilot Chat](Ch2/referentie/copilotProvider.md)
+- [Docent · Grenstest: kan een agent buiten de workspace lezen?](Ch2/referentie/workspaceGrensTest.md)
 
 ## Ch3 — Basis Git
 

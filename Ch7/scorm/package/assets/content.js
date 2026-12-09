@@ -386,6 +386,12 @@
     id: "ch7",
     kicker: "Hoofdstuk 7 · Elektronica-ICT",
     title: "AI als privéleraar: je eigen kennis versterken",
+    mission: "Gebruik AI als privéleraar zonder je eigen denkwerk uit te besteden.",
+    objectives: [
+      "Probeer eerst zelf.",
+      "Vraag gerichte hints.",
+      "Leg de oplossing zelf uit en controleer met een nieuwe oefening."
+    ],
     intro: {
       eyebrow: "Hoofdstuk 7 · Elektronica-ICT · eerste jaar",
       title: "AI als privéleraar: je eigen kennis versterken",
@@ -1055,6 +1061,56 @@
         ]
       }
     ],
+    bonus: {
+      title: "Baasuitdaging · De leermeester in je hoofd",
+      intro: "Zet het leergesprek in de juiste volgorde, koppel elk vraagttype aan de juiste aanpak en bewijs dat je eerst zelf denkt. Versla de baas en word Leerstrateg.",
+      xp: 25,
+      badge: { id: "ch7-baas", label: "Leerstrateg", icon: "🧠" },
+      items: [
+        {
+          type: "order",
+          q: "Zet het leergesprek in de juiste volgorde.",
+          items: [
+            "Vraag één gerichte hint",
+            "Probeer eerst zelf een antwoord",
+            "Controleer met een nieuwe oefening",
+            "Leg de oplossing in eigen woorden uit",
+            "Zoek je eigen denkfout"
+          ],
+          correct: [1, 0, 4, 3, 2],
+          hint: "Eerst zelf proberen, dan één hint, dan je denkfout zoeken, dan zelf uitleggen en ten slotte controleren.",
+          ok: "Juist. Je leert actief: zelf denken, hint, denkfout, uitleggen en controleren.",
+          no: "Nog niet. Je begint niet met een hint; je probeert eerst zelf en zoekt daarna gericht je fout."
+        },
+        {
+          type: "match",
+          q: "Koppel elk vraagttype aan de juiste aanpak.",
+          left: ["Theorievraag", "Kleine oefening", "Grote taak"],
+          right: [
+            "Vraag om een plan en controleer elke tussenstap",
+            "Vraag om een korte uitleg en test met een voorbeeld",
+            "Vraag om één tussenstap per keer"
+          ],
+          correct: [1, 2, 0],
+          hint: "Bij theorie vraag je om uitleg, bij een kleine oefening om één stap, bij een grote taak om een plan.",
+          ok: "Juist. Je past de vraagvorm aan de grootte van de taak aan.",
+          no: "Nog niet. Een grote taak vraagt een plan, een kleine oefening vraagt één tussenstap en theorie vraagt uitleg."
+        },
+        {
+          type: "single",
+          q: "Wat is de beste eerste stap als je AI om hulp vraagt bij een oefening?",
+          options: [
+            "Zelf eerst proberen en je eigen aanpak opschrijven.",
+            "Meteen de volledige oplossing vragen.",
+            "De oefening zonder nadenken in de chat plakken."
+          ],
+          correct: 0,
+          hint: "Je wil eerst weten wat je zelf al begrijpt, zodat je de hint of fout gericht kunt gebruiken.",
+          ok: "Juist. Eerst zelf denken maakt de hulp van AI veel gerichter.",
+          no: "Nog niet. Als je meteen de oplossing vraagt, verlies je het leereffect en weet je niet waar je fout zit."
+        }
+      ]
+    },
     final: {
       title: "Eindcontrole",
       body:

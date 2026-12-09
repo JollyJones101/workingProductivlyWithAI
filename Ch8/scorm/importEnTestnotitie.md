@@ -58,7 +58,8 @@ Open `package/index.html` rechtstreeks in een browser. Zonder LMS-API verschijnt
 - **Volledige doorloop:** alle elf stappen en de eindcontrole zijn automatisch beantwoord; het voltooiingsscherm verschijnt en `cmi.core.lesson_status` wordt `completed`.
 - **Controlepunten:** een fout antwoord geeft bruikbare feedback en laat een herkansing toe; een juist antwoord na herkansing wordt aanvaard.
 - **Voltooiing:** `lesson_status` wordt pas `completed` na de eindcontrole. Tussentijds afsluiten en hervatten op de opgeslagen stap werkt, met behoud van afgeronde controlepunten.
-- **Gamification:** elke stap geeft XP en een badge; de topbalk toont XP en niveau, de zijbalk toont behaalde en vergrendelde badges. XP en badges staan in `suspend_data`, maar er wordt geen LMS-score gerapporteerd.
+- **Gamification:** elke stap geeft XP en een badge; de topbalk toont XP, niveau en de reeks juiste antwoorden. De zijbalk toont badges en prestaties. XP, reeks en badges staan in `suspend_data`, maar er wordt geen LMS-score gerapporteerd.
+- **Spellaag:** de startpagina heeft een missiekaart met doelen en statistieken. De motor geeft bonus-XP voor een reeks van vijf, een eerste poging en een perfecte stap, toont confetti en een level-upmelding. De optionele baasuitdaging op de eindcontrole heeft een eigen badge en gebruikt `order`-, `match`- en `single`-opdrachten.
 - **Privacy:** vrije tekst en redenen komen niet in `suspend_data` terecht.
 - **Downloads:** `mijnAgentsRepo.zip` bevat de drie startbestanden; `vaultAgents.md` is los beschikbaar.
 - **Toegankelijkheid:** toetsenbordbediening, zichtbare focus en feedback met tekstlabels (Goed / Nog niet) naast kleur.

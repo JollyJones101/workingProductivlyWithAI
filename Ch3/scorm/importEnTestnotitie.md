@@ -11,6 +11,8 @@
 | Opslag | `cmi.core.lesson_status` wordt `completed`; vrije tekst en redenen staan niet in `suspend_data` |
 | Hervatten | Test hervat op stap 2 met een afgerond controlepunt |
 | Fout antwoord | Fout antwoord geeft feedback en laat herkansing toe |
+| Spellaag | Missiekaart, reeks-teller, bonus-XP, prestaties, confetti, level-upmelding en optionele baasuitdaging met eigen badge |
+| Baasuitdaging | `match`-, `order`- en `single`-opdrachten; automatisch beantwoord in de test en als **Verslagen** gemeld |
 
 ## Inhoud
 

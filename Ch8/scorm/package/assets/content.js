@@ -320,6 +320,12 @@
     id: "ch8",
     kicker: "Hoofdstuk 8 · Elektronica-ICT",
     title: "Een persoonlijke AGENTS-repo",
+    mission: "Bouw een persoonlijke AGENTS-repo met afspraken die een nieuwe sessie echt toepast.",
+    objectives: [
+      "Schrijf korte, testbare afspraken.",
+      "Leg werkbesluiten vast in een journal.",
+      "Test de afspraak in een nieuwe sessie."
+    ],
     intro: {
       eyebrow: "Hoofdstuk 8 · Elektronica-ICT · eerste jaar",
       title: "Een persoonlijke AGENTS-repo",
@@ -980,6 +986,59 @@
         ]
       }
     ],
+    bonus: {
+      title: "Baasuitdaging · De afsprakenarchitect",
+      intro: "Bouw je persoonlijke AGENTS-repo in de juiste volgorde, koppel elk bestand aan zijn rol en maak één afspraak testbaar. Versla de baas en word Afsprakenarchitect.",
+      xp: 25,
+      badge: { id: "ch8-baas", label: "Afsprakenarchitect", icon: "📜" },
+      items: [
+        {
+          type: "order",
+          q: "Zet de route naar een persoonlijke AGENTS-repo in de juiste volgorde.",
+          items: [
+            "Test de afspraak in een nieuwe sessie",
+            "Maak de repo buiten de vault",
+            "Plaats een AGENTS.md in de vault",
+            "Schrijf korte, testbare afspraken in AGENTS.md",
+            "Herstel of behoud en leg je beslissing vast",
+            "Leg een werkbesluit vast in het journal",
+            "Maak één prompt herbruikbaar"
+          ],
+          correct: [1, 3, 5, 6, 2, 0, 4],
+          hint: "Eerst de repo en de afspraken, dan journal en prompt, daarna de vault, testen en ten slotte herstellen of behouden.",
+          ok: "Juist. Je bouwt de repo op en test de afspraak pas in een nieuwe sessie.",
+          no: "Nog niet. De test in een nieuwe sessie komt op het einde, niet meteen na het schrijven van de afspraken."
+        },
+        {
+          type: "match",
+          q: "Koppel elk bestand aan zijn rol.",
+          left: ["AGENTS.md", "journal", "prompt", "vault AGENTS.md"],
+          right: [
+            "Korte afspraken die een agent bij de start leest",
+            "Lokale afspraken binnen de vault",
+            "Append-only verslag van werkbesluiten",
+            "Herbruikbare opdracht met vaste vorm"
+          ],
+          correct: [0, 2, 3, 1],
+          hint: "AGENTS.md stuurt de agent, het journal bewaart besluiten, de prompt is een herbruikbare opdracht en de vault heeft een lokale variant.",
+          ok: "Juist. Je onderscheidt de vier bestanden en hun rol.",
+          no: "Nog niet. Het journal is een verslag, de prompt is een opdracht en de vaultversie geldt alleen binnen de vault."
+        },
+        {
+          type: "single",
+          q: "Wat maakt een afspraak in AGENTS.md testbaar?",
+          options: [
+            "Ze zegt concreet wat de agent doet en waaraan je het resultaat controleert.",
+            "Ze is zo lang mogelijk en noemt alle uitzonderingen.",
+            "Ze blijft vaag, zodat de agent zelf kan kiezen."
+          ],
+          correct: 0,
+          hint: "Een testbare afspraak heeft een waarneembare actie en een controlepunt.",
+          ok: "Juist. Concreet gedrag plus een controlepunt maakt de afspraak testbaar.",
+          no: "Nog niet. Een lange of vage afspraak kun je achteraf niet eenduidig controleren."
+        }
+      ]
+    },
     final: {
       title: "Eindcontrole",
       body:

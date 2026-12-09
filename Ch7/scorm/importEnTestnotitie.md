@@ -26,6 +26,8 @@ Resultaat: **PASS**.
 
 De test doorloopt alle 11 stappen en de eindcontrole, beantwoordt elk controlepunt, controleert dat «Volgende» pas actief wordt na afronding, dat de LMS-status pas na de eindcontrole `completed` wordt, dat vrije tekst en redenen niet in `suspend_data` staan, en dat hervatten op een eerdere stap werkt. Een fout antwoord geeft feedback en laat herkansen toe.
 
+De spellaag voegt een missiekaart, reeks-teller, bonus-XP, prestaties, confetti, een level-upmelding en een optionele baasuitdaging met eigen badge toe. De baasuitdaging gebruikt `order`-, `match`- en `single`-opdrachten en wordt in de test automatisch beantwoord.
+
 ## Inhoud
 
 - 11 stappen in de volgorde van het leerpad: drie inleidende secties, de zes opgaven, de herbruikbare prompt en het afronden met procesbewijs.

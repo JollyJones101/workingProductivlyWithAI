@@ -59,7 +59,7 @@ function answerItem(item) {
   const radios = Array.from(item.querySelectorAll("input[type=radio]"));
   const checks = Array.from(item.querySelectorAll("input[type=checkbox]"));
   const number = item.querySelector("input[type=number]");
-  const btn = item.querySelector("button");
+  const btn = item.querySelector(".item-actions button");
 
   if (number) {
     for (let n = 0; n <= 10; n++) {
@@ -115,6 +115,56 @@ function answerStep(doc) {
   return items.map(answerItem).every(Boolean);
 }
 
+function orderTexts(itemEl) {
+  return Array.from(itemEl.querySelectorAll(".order-text")).map((el) => el.textContent);
+}
+
+function answerOrder(itemEl, item) {
+  const expected = item.correct
+    ? item.correct.map((idx) => item.items[idx])
+    : item.items.slice();
+  for (let target = 0; target < expected.length; target++) {
+    let texts = orderTexts(itemEl);
+    let idx = texts.indexOf(expected[target]);
+    if (idx < 0) { return false; }
+    while (idx > target) {
+      const rows = Array.from(itemEl.querySelectorAll(".order-item"));
+      const up = rows[idx].querySelector(".order-controls button");
+      up.click();
+      texts = orderTexts(itemEl);
+      idx = texts.indexOf(expected[target]);
+    }
+  }
+  const btn = itemEl.querySelector(".item-actions button");
+  btn.click();
+  return !!itemEl.querySelector(".feedback.ok");
+}
+
+function answerBonus(doc) {
+  const bonus = doc.defaultView.COURSE.bonus;
+  if (!bonus || !bonus.items || !bonus.items.length) { return true; }
+  const els = Array.from(doc.querySelectorAll(".bonus-checkpoint .item"));
+  if (els.length !== bonus.items.length) { return false; }
+  for (let i = 0; i < bonus.items.length; i++) {
+    const item = bonus.items[i];
+    const el = els[i];
+    if (item.type === "order") {
+      if (!answerOrder(el, item)) { return false; }
+    } else if (item.type === "match" || item.type === "bucket") {
+      const selects = Array.from(el.querySelectorAll("select"));
+      item.correct.forEach((value, index) => {
+        selects[index].value = String(value);
+        fire(selects[index], "change");
+      });
+      el.querySelector(".item-actions button").click();
+      if (!el.querySelector(".feedback.ok")) { return false; }
+    } else if (item.type === "single" || item.type === "multi" || item.type === "number" || item.type === "choiceReason") {
+      if (!answerItem(el)) { return false; }
+    }
+  }
+  return true;
+}
+
 async function run() {
   const store = {};
   const { dom, errors } = load(store, true);
@@ -131,6 +181,8 @@ async function run() {
   }
 
   assert(doc.querySelector("h1"), "intro titel zichtbaar");
+  assert(doc.querySelector(".mission-card"), "missiekaart zichtbaar");
+  assert(doc.getElementById("streakWrap"), "reeks-teller zichtbaar");
   assert(doc.getElementById("btnNext").textContent.includes("Start"), "startknop");
   doc.getElementById("btnNext").click();
   await wait(10);
@@ -155,6 +207,10 @@ async function run() {
   assert(doc.getElementById("btnNext").disabled, "voltooiing geblokkeerd voor eindcontrole");
   assert(answerStep(doc), "eindcontrole-items beantwoord");
   await wait(10);
+  assert(doc.querySelector(".bonus-card"), "bonusmissie zichtbaar");
+  assert(answerBonus(doc), "bonusmissie beantwoord");
+  await wait(20);
+  assert(doc.getElementById("bonusState").textContent.includes("Verslagen"), "baas verslagen");
   assert(!doc.getElementById("btnNext").disabled, "voltooien actief");
   doc.getElementById("btnNext").click();
   await wait(10);

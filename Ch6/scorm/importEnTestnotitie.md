@@ -85,7 +85,8 @@ Open `package/index.html` rechtstreeks in een browser. Zonder LMS-API verschijnt
 - **Test:** `node scorm/test/run.js Ch6/scorm/package` geeft **PASS**. De test doorloopt alle dertien stappen en de eindcontrole, beantwoordt elk controlepunt, controleert de geblokkeerde voltooiing vóór de eindcontrole, de LMS-status `completed`, het bewaren van checkpoints en XP, het weren van vrije tekst uit `suspend_data`, het hervatten op een eerdere stap en de herkansing na een fout antwoord.
 - **Startpagina en scripts:** `index.html` laadt zonder JavaScript-fouten in een DOM-test (jsdom).
 - **Controlepunten:** elke stap heeft minstens één interactief controlepunt (selfcheck, single, multi of number). Handelingen buiten het pakket gebruiken `selfcheck`.
-- **Gamification:** elke stap heeft `xp: 10` en een badge; de eindcontrole heeft `xp: 50` en een badge.
+- **Gamification:** elke stap heeft `xp: 10` en een badge; de eindcontrole heeft `xp: 50` en een badge. De topbalk toont ook de reeks juiste antwoorden; de zijbalk toont badges en prestaties.
+- **Spellaag:** de startpagina heeft een missiekaart met doelen en statistieken. De motor geeft bonus-XP voor een reeks van vijf, een eerste poging en een perfecte stap, toont confetti en een level-upmelding. De optionele baasuitdaging op de eindcontrole heeft een eigen badge en gebruikt `order`-, `match`- en `single`-opdrachten.
 - **Downloads:** de zip bevat de drie startbestanden, de drie referentiebestanden en `githubOefenrepo.zip` met de twee fictieve bestanden.
 - **Privacy:** vrije tekst en redenen komen niet in `suspend_data` terecht.
 - **Toegankelijkheid:** toetsenbordbediening, zichtbare focus en feedback met tekstlabels (Goed / Nog niet) naast kleur.

@@ -178,6 +178,12 @@
     id: "ch3",
     kicker: "Hoofdstuk 3 · Elektronica-ICT",
     title: "Basis Git",
+    mission: "Leg de oefenvault vast als Git-checkpoint en herstel één ongewenste wijziging zonder de rest te raken.",
+    objectives: [
+      "Maak een eerste commit.",
+      "Lees een diff.",
+      "Herstel alleen het juiste bestand."
+    ],
     intro: {
       eyebrow: "Hoofdstuk 3 · Elektronica-ICT · eerste jaar",
       title: "Basis Git",
@@ -829,6 +835,60 @@
         ]
       }
     ],
+    bonus: {
+      title: "Baasuitdaging · De Git-tijdmachine",
+      intro: "Herken commando's, zet de checkpointroute in volgorde en bewijs dat je staging en commit uit elkaar houdt. Versla de baas en word Gitgids.",
+      xp: 25,
+      badge: { id: "ch3-baas", label: "Gitgids", icon: "🌿" },
+      items: [
+        {
+          type: "match",
+          q: "Koppel elk commando aan zijn doel.",
+          left: ["git status", "git add agenda.md", "git commit -m \"...\"", "git log --oneline", "git diff", "git restore agenda.md"],
+          right: [
+            "Leg de staging vast als checkpoint",
+            "Toon het verschil in de werkmap",
+            "Bekijk welke wijzigingen klaarstaan",
+            "Zet één bestand terug naar de vorige versie",
+            "Toon de commits in één regel",
+            "Zet één bestand in de staging"
+          ],
+          correct: [2, 5, 0, 4, 1, 3],
+          hint: "Status kijkt rond, add zet klaar, commit legt vast, log toont de geschiedenis, diff toont verschillen en restore draait terug.",
+          ok: "Juist. Je kent de rol van status, add, commit, log, diff en restore.",
+          no: "Nog niet. Kijk naar de kern van elk commando: kijken, klaarzetten, vastleggen, geschiedenis, verschil of terugdraaien."
+        },
+        {
+          type: "order",
+          q: "Zet de checkpointroute in de juiste volgorde.",
+          items: [
+            "Stage de gewenste bestanden",
+            "Controleer de beginsituatie met git status",
+            "Herstel alleen agenda.md",
+            "Leg de commit vast",
+            "Lees de diff",
+            "Bekijk de geschiedenis met git log"
+          ],
+          correct: [1, 0, 3, 5, 4, 2],
+          hint: "Eerst kijken, dan klaarzetten, vastleggen, geschiedenis bekijken, verschil lezen en pas daarna gericht herstellen.",
+          ok: "Juist. Je bouwt een checkpoint op en herstelt pas na het lezen van de diff.",
+          no: "Nog niet. Je kunt niet herstellen voor je weet wat er gewijzigd is. Lees eerst de diff."
+        },
+        {
+          type: "single",
+          q: "Wat is het verschil tussen de staging en een commit?",
+          options: [
+            "De staging is de klaargezette selectie; de commit legt die selectie vast als checkpoint.",
+            "De staging is de geschiedenis; de commit is de werkmap.",
+            "De staging en een commit zijn hetzelfde."
+          ],
+          correct: 0,
+          hint: "Staging is de wachtrij. De commit is de foto die je van die wachtrij neemt.",
+          ok: "Juist. Je zet bestanden klaar in de staging en legt ze daarna vast met een commit.",
+          no: "Nog niet. De staging is nog niet vastgelegd; pas de commit maakt er een checkpoint van."
+        }
+      ]
+    },
     final: {
       title: "Eindcontrole",
       body:

@@ -12,9 +12,9 @@
   </metadata>
   <organizations default="ch7AiAlsPriveLeraarOrg">
     <organization identifier="ch7AiAlsPriveLeraarOrg">
-      <title>AI als privéleraar: je eigen kennis versterken</title>
+      <title>AI als privéleraar</title>
       <item identifier="itemch7AiAlsPriveLeraar" identifierref="resch7AiAlsPriveLeraar">
-        <title>AI als privéleraar: je eigen kennis versterken</title>
+        <title>AI als privéleraar</title>
       </item>
     </organization>
   </organizations>
