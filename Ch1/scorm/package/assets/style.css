@@ -920,3 +920,7 @@ details.solution[open] { padding-bottom: .8rem; }
 :root[data-theme="dark"] .option.incorrect { background: var(--err-soft); }
 :root[data-theme="dark"] .route-option.selected { background: var(--accent-soft); }
 :root[data-theme="dark"] .step-link.done .step-dot { background: var(--ok); }
+
+/* Codeblok in een lijst of tabel: geen inline-codestijl. */
+pre code,
+:root[data-theme="dark"] pre code { background: transparent; color: inherit; padding: 0; border-radius: 0; font-size: inherit; }
