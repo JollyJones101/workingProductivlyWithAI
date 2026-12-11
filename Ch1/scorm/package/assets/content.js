@@ -398,6 +398,20 @@
   <text x="420" y="170" font-size="13" fill="#14232b">• Drie bestanden in labo/</text>
 </svg>`;
 
+  function opdracht(items, route, offline) {
+    var html = '<div class="block note"><h3>Opdracht</h3><ol>' +
+      items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ol>";
+    if (offline) {
+      html += route === "offline"
+        ? '<p><strong>Jij volgt de oefenroute:</strong> ' + offline + "</p>"
+        : '<p class="field-help">Zonder chat (oefenroute): ' + offline + "</p>";
+    }
+    return html + "</div>";
+  }
+  function hulp(title, html) {
+    return '<details class="solution"><summary>' + title + "</summary>" + html + "</details>";
+  }
+
   window.COURSE = {
     id: "ch1",
     kicker: "Hoofdstuk 1 · Elektronica-ICT",
@@ -466,21 +480,21 @@
     steps: [
       {
         title: "Open je werkmap",
-        learn:
-          "Een <strong>vault</strong> is gewoon een map met notities die je in Obsidian opent. De notities zijn Markdown-bestanden: tekst met een paar tekens voor structuur. <code>#</code> met een spatie begint een titel, <code>- [ ]</code> met een spatie maakt een afvinktaak.",
+        learn: "Je zet de bron klaar waarmee je de hele les werkt.",
         do:
-          "<ol>" +
-          "<li>Download <code>miniVault.zip</code> en pak de map uit naar een plek waar je mag schrijven, bijvoorbeeld je documentenmap." +
-          '<p><a class="btn-download" href="downloads/miniVault.zip" download>⬇ Download miniVault.zip</a></p>' +
-          '<p class="field-help">Lukt uitpakken niet? <a href="downloads/lesnotities.md" download>Download lesnotities.md</a> en zet het in een zelfgemaakte map <code>miniVault</code>.</p></li>' +
-          '<li>Heb je Obsidian nog niet, <a href="https://obsidian.md/help/install" target="_blank" rel="noopener">installeer het</a> of gebruik een gewone teksteditor.</li>' +
-          "<li>Kies in Obsidian <strong>Open folder as vault</strong>, selecteer <code>miniVault</code> en klik op <strong>Open</strong>. Open links <code>lesnotities</code>.</li>" +
-          "</ol>" +
-          '<div class="block warn"><h3>Gaat er iets mis?</h3><ul>' +
-          "<li>Lege zijbalk? Dan opende je waarschijnlijk de map erboven.</li>" +
-          "<li>Heet je bestand <code>lesnotities.md.txt</code>? Hernoem het naar <code>lesnotities.md</code>.</li>" +
-          "</ul></div>" +
-          fig(SVG_VAULT, "De map miniVault met de bron. De andere bestanden maak je zelf in stap 6."),
+          opdracht([
+            'Download <code>miniVault.zip</code> en pak het uit in je documentenmap.<p><a class="btn-download" href="downloads/miniVault.zip" download>⬇ Download miniVault.zip</a></p>',
+            "Open Obsidian en kies <strong>Open folder as vault</strong>. Selecteer <code>miniVault</code> en klik op <strong>Open</strong>.",
+            "Klik links op <code>lesnotities</code>."
+          ]) +
+          hulp("Hulp bij deze stap",
+            "<ul>" +
+            '<li>Geen Obsidian? <a href="https://obsidian.md/help/install" target="_blank" rel="noopener">Installeer het</a> of open <code>lesnotities.md</code> in een gewone teksteditor.</li>' +
+            '<li>Lukt uitpakken niet? <a href="downloads/lesnotities.md" download>Download lesnotities.md</a> en zet het in een zelfgemaakte map <code>miniVault</code>.</li>' +
+            "<li>Lege zijbalk? Dan opende je de map erboven.</li>" +
+            "<li>Heet je bestand <code>lesnotities.md.txt</code>? Hernoem het naar <code>lesnotities.md</code>.</li>" +
+            "</ul><p>Een <strong>vault</strong> is gewoon een map met Markdown-notities. <code>#</code> begint een titel, <code>- [ ]</code> maakt een afvinktaak.</p>" +
+            fig(SVG_VAULT, "De map miniVault met de bron. De andere bestanden maak je zelf in stap 6.")),
         success:
           "Je ziet de titel «Samenwerken aan een groepspresentatie».",
         xp: 10,
@@ -498,11 +512,13 @@
       },
       {
         title: "Kies waar AI helpt",
-        learn:
-          "AI is snel in ordenen en herformuleren. Een feit opzoeken dat letterlijk in de bron staat, doe je sneller zelf. En wat niet in de bron staat, kan geen enkele AI voor je weten.",
+        learn: "AI is snel in ordenen. Een feit dat letterlijk in de bron staat, vind je sneller zelf. Wat niet in de bron staat, kan geen AI weten.",
         do:
-          "<p>Lees de notitie één keer. Kies dan per taak: <strong>zelf doen</strong>, <strong>AI laten helpen en controleren</strong> of <strong>eerst een bevestigde bron zoeken</strong>.</p>" +
-          fig(SVG_DECISION, "AI ordent en jij controleert; feiten uit de bron zoek je zelf of in een bevestigde bron."),
+          opdracht([
+            "Lees <code>lesnotities.md</code> één keer helemaal.",
+            "Beantwoord hieronder bij het controlepunt de drie vragen: zelf doen, AI met controle, of eerst een andere bron zoeken?"
+          ]) +
+          hulp("Schema", fig(SVG_DECISION, "AI ordent en jij controleert; feiten uit de bron zoek je zelf of in een bevestigde bron.")),
         success:
           "De indeling is AI-werk met controle. B204 vind je sneller zelf met Ctrl+F. De presentatie staat nergens in de notitie.",
         xp: 10,
@@ -536,29 +552,28 @@
       },
       {
         title: "Probeer een vage opdracht",
-        learn:
-          "Zodra je tekst naar een chatdienst verstuurt, kan de dienst die verwerken. Gebruik daarom alleen de fictieve tekst uit <code>lesnotities.md</code>.",
+        learn: "Je ziet wat er gebeurt als je de chat laat raden wat je wil.",
         requiresRoute: true,
         do: function (route) {
-          var instr;
+          var body;
           if (!route) {
-            instr = '<p class="field-help">Kies eerst je route hierboven.</p>';
+            body = '<p class="field-help">Kies eerst hierboven of je met een chatdienst of met de oefenroute werkt.</p>';
           } else if (route === "chat") {
-            instr =
-              "<p>Open een <strong>nieuw gesprek</strong> in de toegelaten chatdienst. Typ de opdracht hieronder, plak de notitie eronder en verstuur. Laat het antwoord openstaan.</p>";
+            body = opdracht([
+              "Open een <strong>nieuw gesprek</strong> in de toegelaten chatdienst.",
+              "Typ deze opdracht:" + cb(PROMPT_VAGUE),
+              "Plak eronder de volledige tekst van <code>lesnotities.md</code> en verstuur.",
+              "Laat het antwoord openstaan. Je hebt het in stap 4 nodig."
+            ]);
           } else {
-            instr =
-              "<p>Je werkt zonder chatdienst en verstuurt niets. Lees antwoord A.</p>" +
-              '<details class="solution"><summary>Antwoord A · Vage vraag</summary><p>' +
-              ANSWER_A +
-              "</p></details>";
+            body = opdracht([
+              "Lees antwoord A hieronder. Dat is wat een chat antwoordt op «" + PROMPT_VAGUE + "».",
+              "Beantwoord de vraag bij het controlepunt."
+            ]) + '<blockquote>' + ANSWER_A + "</blockquote>";
           }
-          return (
-            '<div id="routeSlot"></div>' +
-            cb(PROMPT_VAGUE) +
-            instr +
-            fig(SVG_ROUTES, "Beide routes leiden naar dezelfde bestanden.")
-          );
+          return '<div id="routeSlot"></div>' + body +
+            hulp("Waarom alleen fictieve tekst?", "<p>Wat je verstuurt, kan de dienst verwerken. Plak daarom alleen de fictieve notitie, nooit je echte vault of studiegegevens.</p>" +
+              fig(SVG_ROUTES, "Beide routes leiden naar dezelfde bestanden."));
         },
         success:
           "Je krijgt een nette alinea, maar geen takenlijst en geen agenda. De chat moest zelf raden voor wie het is en welke vorm je wil.",
@@ -581,25 +596,32 @@
       },
       {
         title: "Bouw een precieze opdracht",
-        learn:
-          "Een goede <strong>prompt</strong> zegt wat je wil, voor wie, op basis van welke bron, in welke vorm, en waaraan jij het resultaat achteraf controleert. Die laatste eigenschappen heten <strong>acceptatiecriteria</strong>: bijvoorbeeld «precies één afvinkitem per taak».",
+        learn: "Een goede prompt zegt voor wie, op basis van welke bron, in welke vorm, en waaraan jij het resultaat controleert.",
         do: function (route) {
+          var steps = route === "offline"
+            ? [
+                "Beantwoord eerst de twee voorspelvragen bij het controlepunt: hoeveel taken en afspraken staan er in de notitie?",
+                "Open antwoord B hieronder. Dat is wat een chat antwoordt op de prompt.",
+                "Tel in antwoord B de taken en afspraken. Klopte je voorspelling?"
+              ]
+            : [
+                "Beantwoord eerst de twee voorspelvragen bij het controlepunt: hoeveel taken en afspraken staan er in de notitie?",
+                "Open een <strong>nieuw gesprek</strong>.",
+                "Kopieer de prompt hieronder. Vervang <code>[Plak hier ...]</code> door de volledige tekst van <code>lesnotities.md</code>. Verstuur.",
+                "Kreeg je geen drie aparte blokken? Vraag dan: «Herschrijf alleen <code>To-do.md</code> met één afvinkitem per taak.»"
+              ];
           return (
-            fig(SVG_PROMPT, "Vijf onderdelen die je in de precieze opdracht vastlegt.") +
-            "<p>Voorspel eerst hieronder: hoeveel taken en afspraken staan er in de notitie? Kopieer dan de prompt en vervang de regel tussen vierkante haken door de volledige notitie.</p>" +
-            cb(PROMPT_PRECISE) +
-            "<p>" +
-            (route === "chat"
-              ? "Verstuur de prompt in een <strong>nieuw gesprek</strong>. Zet de chat iets in een alinea dat een lijst moest zijn, vraag dan gewoon: «Herschrijf alleen <code>To-do.md</code> met één afvinkitem per taak.»"
-              : "Je werkt zonder chatdienst. Lees antwoord B hieronder.") +
-            "</p>" +
-            '<details class="solution"><summary>Antwoord B · Uitgewerkte opdracht</summary>' +
-            "<p>Kopieer per bestand de inhoud van het blok. Let op: er zit een fout in die je in stap 5 gaat zoeken.</p>" +
-            "<h3>samenvatting.md</h3>" + cb(ANSWER_B_SAMENVATTING) +
-            "<h3>To-do.md</h3>" + cb(ANSWER_B_TODO) +
-            "<h3>agenda.md</h3>" + cb(ANSWER_B_AGENDA) +
-            "</details>" +
-            fig(SVG_COMPARE, "De vage opdracht levert één blok; de precieze opdracht levert drie aparte bestanden.")
+            opdracht(steps) +
+            "<h3>De prompt</h3>" + cb(PROMPT_PRECISE) +
+            hulp("Antwoord B · uitvoer van deze prompt" + (route === "offline" ? "" : " (als je chat niet lukt)"),
+              "<p>Kopieer per bestand de inhoud van het blok. Let op: er zit een fout in die je in stap 5 zoekt.</p>" +
+              "<h3>samenvatting.md</h3>" + cb(ANSWER_B_SAMENVATTING) +
+              "<h3>To-do.md</h3>" + cb(ANSWER_B_TODO) +
+              "<h3>agenda.md</h3>" + cb(ANSWER_B_AGENDA)) +
+            hulp("Waarom werkt deze prompt beter?",
+              "<p>De regels achteraan heten <strong>acceptatiecriteria</strong>: eigenschappen die je achteraf kunt nakijken, zoals «precies één afvinkitem per taak».</p>" +
+              fig(SVG_PROMPT, "Vijf onderdelen die je in de precieze opdracht vastlegt.") +
+              fig(SVG_COMPARE, "De vage opdracht levert één blok; de precieze opdracht levert drie aparte bestanden."))
           );
         },
         success:
@@ -629,17 +651,17 @@
       },
       {
         title: "Vind de fout",
-        learn:
-          "Antwoord B ziet er verzorgd uit, maar er zit een fout in die je groep naar het verkeerde moment zou sturen. De lastigste fouten zijn die waarin alles er echt uitziet: een bestaand lokaal, een plausibel uur.",
+        learn: "De lastigste AI-fouten zien er echt uit: een bestaand lokaal, een plausibel uur, maar bij de verkeerde afspraak.",
         do:
-          "<p>Hier is de agenda uit antwoord B. Controleer per rij: staan die datum, dat uur en die plaats in de bron <strong>bij deze afspraak</strong>? Probeer het eerst zelf.</p>" +
-          cb(ANSWER_B_AGENDA) +
-          "<p>Verbeter daarna je drie blokken, uit je live chat of uit B:</p><ul>" +
-          "<li><strong>agenda.md:</strong> alleen het feedbackoverleg. Schrijf onder de tabel: «Datum, tijd en plaats van de definitieve presentatie staan niet in de lesnotities.»</li>" +
-          "<li><strong>To-do.md:</strong> taak 3 heeft geen deadline. «Na het overleg» is een volgorde, geen datum.</li>" +
-          "<li><strong>samenvatting.md:</strong> rolverdeling, feedbackronde en versieafspraak komen alle drie terug.</li>" +
-          "</ul>" +
-          fig(SVG_TIMELINE, "Twee bevestigde deadlines, één bevestigd overleg en één onbevestigde presentatie."),
+          opdracht([
+            "Bekijk de agenda uit antwoord B hieronder. Eén rij wordt <strong>niet</strong> bevestigd door de notitie.",
+            "Zoek per rij in <code>lesnotities.md</code> (met <strong>Ctrl+F</strong>) of die datum, dat uur en die plaats <strong>bij deze afspraak</strong> staan.",
+            "Kies bij het controlepunt de foute rij.",
+            "Schrap die rij in je agenda en schrijf eronder: «Datum, tijd en plaats van de definitieve presentatie staan niet in de lesnotities.»",
+            "Kijk of de derde taak in je <code>To-do.md</code> «deadline niet vermeld» heeft."
+          ]) +
+          "<h3>Agenda uit antwoord B</h3>" + cb(ANSWER_B_AGENDA) +
+          hulp("Schema van wat de bron echt zegt", fig(SVG_TIMELINE, "Twee bevestigde deadlines, één bevestigd overleg en één onbevestigde presentatie.")),
         success:
           "Je kunt de zin aanwijzen die B204 aan het feedbackoverleg koppelt, en je agenda bevat alleen die ene afspraak.",
         xp: 10,
@@ -664,16 +686,19 @@
       },
       {
         title: "Bewaar je bestanden en je prompt",
-        learn:
-          "Je bewaart de drie verbeterde blokken als aparte Markdown-bestanden naast de ongewijzigde bron, en je prompt als <code>prompt.md</code>. Die prompt is wat je meeneemt naar de volgende gemiste les.",
+        learn: "Je prompt in <code>prompt.md</code> is wat je meeneemt naar de volgende gemiste les.",
         do:
-          "<ol>" +
-          "<li>Maak in Obsidian een nieuwe notitie met <strong>Ctrl+N</strong> (macOS: <strong>Cmd+N</strong>) en noem ze <code>samenvatting</code>. Plak het verbeterde blok. Kopieer alleen wat tussen de buitenste drie backticks staat. Doe hetzelfde voor <code>To-do</code> (hoofdletter <strong>T</strong>) en <code>agenda</code>.</li>" +
-          "<li>Schakel met <strong>Ctrl+E</strong> (macOS: <strong>Cmd+E</strong>) naar de leesweergave en klik op <strong>Lesnotities</strong> onderaan. Kom je terug bij de bron, dan werkt de link.</li>" +
-          "<li>Maak <code>prompt.md</code> en plak daarin je prompt uit stap 4, met de bijsturing die je in de chat nog moest vragen. Laat de regel <code>[Plak hier ...]</code> staan voor de volgende notitie.</li>" +
-          "</ol>" +
-          '<p><a class="btn-download" href="downloads/referentieVault.zip" download>⬇ Referentievault (vergelijken of hervatten)</a></p>' +
-          fig(SVG_LINKS, "De drie resultaten linken naar dezelfde bron. prompt.md is herbruikbaar."),
+          opdracht([
+            "Druk in Obsidian op <strong>Ctrl+N</strong> (macOS: <strong>Cmd+N</strong>), typ <code>samenvatting</code> en druk op <strong>Enter</strong>. Plak het verbeterde blok, zonder de buitenste drie backticks.",
+            "Doe hetzelfde voor <code>To-do</code> (hoofdletter <strong>T</strong>) en <code>agenda</code>.",
+            "Druk op <strong>Ctrl+E</strong> (macOS: <strong>Cmd+E</strong>) en klik onderaan op <strong>Lesnotities</strong>. Je moet terugkomen bij de bron.",
+            "Maak een notitie <code>prompt</code> en plak de prompt uit stap 4, met de bijsturing die je in de chat nog moest vragen. Laat <code>[Plak hier ...]</code> staan."
+          ]) +
+          hulp("Hulp bij deze stap",
+            "<ul><li>In een teksteditor bewaar je elk bestand met <code>.md</code> naast <code>lesnotities.md</code>.</li>" +
+            "<li>Zie je de hele notitie als code? Dan plakte je de buitenste backticks mee.</li></ul>" +
+            '<p><a class="btn-download" href="downloads/referentieVault.zip" download>⬇ Referentievault (vergelijken of hervatten)</a></p>' +
+            fig(SVG_LINKS, "De drie resultaten linken naar dezelfde bron. prompt.md is herbruikbaar.")),
         success:
           "Je map bevat <code>lesnotities.md</code>, <code>samenvatting.md</code>, <code>To-do.md</code>, <code>agenda.md</code> en <code>prompt.md</code>.",
         xp: 10,
@@ -684,26 +709,26 @@
         ]
       },
       {
-        title: "Twee keuzes voor je iets deelt of bewaart",
-        learn:
-          "Vanaf het versturen verwerkt de dienst je tekst op afstand. Wat ze <strong>bewaart</strong> en of ze je tekst <strong>hergebruikt</strong>, zijn twee aparte vragen. En het formaat kies je op basis van waar de tekst naartoe gaat.",
+        title: "Kijk waar je tekst naartoe gaat",
+        learn: "Vanaf het versturen verwerkt de dienst je tekst op afstand. Hoelang ze die bewaart en of ze die hergebruikt, zijn twee aparte vragen.",
         do: function (route) {
           return (
-            fig(SVG_DATAFLOW, "De tekst verlaat je toestel bij het versturen. Daarna kan de dienst verwerken, bewaren en hergebruiken.") +
-            "<p>" +
-            (route === "offline"
-              ? "Je hebt niets verzonden. Gebruik de fictieve beleidskaart hieronder."
-              : 'Zoek op wat jouw dienst bewaart en of ze je tekst hergebruikt. Als voorbeeld: <a href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt" target="_blank" rel="noopener">ChatGPT-gegevensinstellingen</a> · <a href="https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt" target="_blank" rel="noopener">chat- en bestandsbewaring</a>.') +
-            "</p>" +
-            '<details class="solution"><summary>Fictieve beleidskaart</summary><p>' + POLICY + "</p></details>" +
-            "<p>Zet onderaan <code>prompt.md</code> één regel die je later helpt kiezen:</p>" +
-            cb(PROMPT_FOOTER) +
-            "<p><strong>Formaat:</strong> Markdown voor je vault, HTML voor een webpagina, Word voor een opgelegd sjabloon. Een extensie hernoemen verandert het formaat niet.</p>" +
-            fig(SVG_FORMATS, "Dezelfde versieafspraak in Markdown, HTML en Word.")
+            opdracht([
+              route === "offline"
+                ? "Lees de fictieve beleidskaart hieronder: hoelang bewaart de dienst je tekst, en gebruikt ze die om modellen te verbeteren?"
+                : 'Zoek voor jouw chatdienst op: hoelang bewaart ze je tekst, en gebruikt ze die om modellen te verbeteren? Voorbeeld: <a href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt" target="_blank" rel="noopener">ChatGPT-gegevensinstellingen</a> · <a href="https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt" target="_blank" rel="noopener">chat- en bestandsbewaring</a>.',
+              "Zet onderaan <code>prompt.md</code> deze regel en vul hem in:" + cb(PROMPT_FOOTER),
+              "Beantwoord de twee vragen bij het controlepunt."
+            ]) +
+            hulp("Fictieve beleidskaart", "<p>" + POLICY + "</p>") +
+            hulp("Meer uitleg: gegevensstroom en formaat",
+              fig(SVG_DATAFLOW, "De tekst verlaat je toestel bij het versturen. Daarna kan de dienst verwerken, bewaren en hergebruiken.") +
+              "<p>Markdown voor je vault, HTML voor een webpagina, Word voor een opgelegd sjabloon. Een extensie hernoemen verandert het formaat niet.</p>" +
+              fig(SVG_FORMATS, "Dezelfde versieafspraak in Markdown, HTML en Word."))
           );
         },
         success:
-          "Je weet wat je dienst met je tekst kan doen, en waarom je vault in Markdown staat.",
+          "<code>prompt.md</code> heeft onderaan een regel over je dienst en wat die met je tekst doet.",
         xp: 10,
         badge: { id: "ch1-datastroom", label: "Gegevens en formaat", icon: "🛰️" },
         items: [
@@ -760,19 +785,19 @@
     final: {
       title: "Uitdaging · een nieuwe notitie in een kwartier",
       body:
-        '<p class="lead">Nu blijkt of je prompt werkt. Je krijgt de notitie van een gemist labo, met nieuwe afspraken en nieuwe valkuilen. Zet een timer op 15 minuten.</p>' +
-        "<ol>" +
-        "<li>Download <code>labo.zip</code> en pak de map <code>labo</code> uit in je <code>miniVault</code>." +
-        '<p><a class="btn-download" href="downloads/labo.zip" download>⬇ Download labo.zip</a></p></li>' +
-        "<li>Plak de labonotitie in je prompt uit <code>prompt.md</code> en verstuur ze in een nieuw gesprek. Zonder chat gebruik je antwoord C hieronder.</li>" +
-        "<li>Zoek de fouten. In antwoord C zitten er <strong>twee</strong>.</li>" +
-        "<li>Bewaar de drie verbeterde bestanden in <code>labo/</code>. De bronlink werkt meteen, omdat de notitie in dezelfde map staat.</li>" +
-        "</ol>" +
-        "<p>Heb je eigen notities van een echte les, zonder persoonlijke gegevens? Gebruik die gerust, met een toegelaten dienst.</p>" +
-        '<details class="solution"><summary>Antwoord C · To-do en agenda voor het labo</summary>' +
-        "<h3>To-do.md</h3>" + cb(ANSWER_C_TODO) +
-        "<h3>agenda.md</h3>" + cb(ANSWER_C_AGENDA) +
-        "</details>" +
+        '<p class="lead">Nu blijkt of je prompt werkt. Je krijgt de notitie van een gemist labo, met nieuwe valkuilen.</p>' +
+        opdracht([
+          "Zet een timer op 15 minuten.",
+          'Download <code>labo.zip</code> en pak de map <code>labo</code> uit in je <code>miniVault</code>.<p><a class="btn-download" href="downloads/labo.zip" download>⬇ Download labo.zip</a></p>',
+          "Open een nieuw gesprek. Plak je prompt uit <code>prompt.md</code>, met de labonotitie op de plaats van <code>[Plak hier ...]</code>. Verstuur.",
+          "Controleer elke datum, elk uur en elk lokaal tegen de labonotitie, zoals in stap 5.",
+          "Bewaar de drie verbeterde bestanden in de map <code>labo</code>.",
+          "Duid bij het controlepunt de fouten aan die je vond."
+        ], null, null) +
+        '<p class="field-help">Zonder chat (oefenroute): open antwoord C hieronder in plaats van stap 3. Er zitten <strong>twee</strong> fouten in. Heb je notities van een echte les zonder persoonlijke gegevens? Gebruik die gerust, met een toegelaten dienst.</p>' +
+        hulp("Antwoord C · To-do en agenda voor het labo",
+          "<h3>To-do.md</h3>" + cb(ANSWER_C_TODO) +
+          "<h3>agenda.md</h3>" + cb(ANSWER_C_AGENDA)) +
         fig(SVG_FINAL, "Je mini-vault en de uitdaging."),
       xp: 50,
       badge: { id: "ch1-meester", label: "Prompt getest", icon: "🏆" },
