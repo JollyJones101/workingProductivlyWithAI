@@ -34,64 +34,6 @@
     "- Elke prompt noemt doel, context, formaat en acceptatiecriteria.\n" +
     "- Een prompt bevat geen echte persoonsgegevens, tokens of sleutels.";
 
-  var JOURNAL_TEMPLATE =
-    "# Journal · december 2026\n" +
-    "\n" +
-    "## 2026-12-02 · Ch8 · Persoonlijke AGENTS-repo\n" +
-    "\n" +
-    "- **Probleem.** De agent maakte in Ch6 een tweede takenlijst aan naast `bord.md`. De taken stonden daarna op twee plaatsen.\n" +
-    "- **Oplossing.** Ik leg in `AGENTS.md` vast dat het bord altijd `bord.md` in de hoofdmap van de vault is en dat nieuwe taken onder `## Te doen` komen.\n" +
-    "- **Reden.** Eén vaste plek is in de diff te controleren. Een tweede bestand splitst de taken en maakt de review onbetrouwbaar.\n" +
-    "\n" +
-    "## 2026-12-02 · Ch8 · Repo buiten de vault\n" +
-    "\n" +
-    "- **Probleem.** De afspraken golden alleen in de oefenvault.\n" +
-    "- **Oplossing.** Ik bewaar de gedeelde afspraken in een aparte repo buiten de vault.\n" +
-    "- **Reden.** Dezelfde regels gelden dan ook in een volgend project, zonder de vault te vervuilen.";
-
-  var PROMPT_TEMPLATE =
-    "# Prompt · Lesnotitie samenvatten\n" +
-    "\n" +
-    "## Doel\n" +
-    "\n" +
-    "Een afwezige medestudent laten terugvinden wat die moet onthouden, doen en plannen.\n" +
-    "\n" +
-    "## Context\n" +
-    "\n" +
-    "- Gebruik alleen de lesnotitie die ik hieronder noem als bron.\n" +
-    "- De notitie staat in de oefenvault `miniVaultOefening`.\n" +
-    "- Andere notities in de vault zijn geen bron voor deze opdracht.\n" +
-    "\n" +
-    "## Formaat\n" +
-    "\n" +
-    "- Markdown, met drie blokken: `samenvatting`, `taken` en `afspraken`.\n" +
-    "- Eén afvinkitem per expliciete taak.\n" +
-    "- Een tabel met datum, tijd, afspraak en plaats voor bevestigde afspraken.\n" +
-    "\n" +
-    "## Acceptatiecriteria\n" +
-    "\n" +
-    "- Elke bewering is terug te vinden in de bron.\n" +
-    "- Een ontbrekende datum, tijd of plaats staat als `niet vermeld`.\n" +
-    "- Onder elk blok staat de bronlink `[Lesnotities](lesnotities.md)`.\n" +
-    "\n" +
-    "## Kopieerbare opdracht\n" +
-    "\n" +
-    "```text\n" +
-    "Vat de lesnotitie hieronder samen voor een afwezige medestudent.\n" +
-    "Gebruik alleen deze notitie als bron.\n" +
-    "\n" +
-    "Geef drie Markdown-blokken: samenvatting, taken en afspraken.\n" +
-    "- Eén afvinkitem per expliciete taak.\n" +
-    "- Neem een deadline alleen over als de bron die bij de taak noemt.\n" +
-    "- Neem alleen afspraken op met een datum of tijd uit de bron.\n" +
-    "- Schrijf 'niet vermeld' voor elk ontbrekend gegeven.\n" +
-    "- Zet onder elk blok de link [Lesnotities](lesnotities.md).\n" +
-    "\n" +
-    "BEGIN BRON\n" +
-    "[Plak hier de volledige tekst van de lesnotitie.]\n" +
-    "EINDE BRON\n" +
-    "```";
-
   var VAULT_TEMPLATE =
     "# Werkafspraken voor deze vault\n" +
     "\n" +
@@ -124,110 +66,12 @@
     "Stel voor om uitsluitend ontbrekende taken toe te voegen, zonder dubbels.\n" +
     "Noem het doelbestand en de kop. Wijzig nog niets.";
 
-  var START_COMMANDS =
-    "# Windows PowerShell\n" +
-    "Get-Location\n" +
-    "Get-ChildItem -Name\n" +
-    "git status\n" +
-    "\n" +
-    "# macOS en Linux\n" +
-    "pwd\n" +
-    "ls\n" +
-    "git status";
-
-  var REPO_COMMANDS =
-    "# Windows PowerShell\n" +
-    "New-Item -ItemType Directory -Path '.\\mijnAgentsRepo\\journal', '.\\mijnAgentsRepo\\prompts'\n" +
-    "Set-Location -LiteralPath '.\\mijnAgentsRepo'\n" +
-    "git init\n" +
-    "\n" +
-    "# macOS en Linux\n" +
-    "mkdir -p mijnAgentsRepo/journal mijnAgentsRepo/prompts\n" +
-    "cd mijnAgentsRepo\n" +
-    "git init";
-
-  var JOURNAL_COMMANDS =
-    "# Windows PowerShell\n" +
-    "Add-Content -LiteralPath '.\\journal\\2026-12.md' -Encoding UTF8 -Value @(\n" +
-    "    ''\n" +
-    "    '## 2026-12-02 · Ch8 · Repo buiten de vault'\n" +
-    "    ''\n" +
-    "    '- **Probleem.** De afspraken golden alleen in de oefenvault.'\n" +
-    "    '- **Oplossing.** Ik bewaar de gedeelde afspraken in een aparte repo buiten de vault.'\n" +
-    "    '- **Reden.** Dezelfde regels gelden dan ook in een volgend project, zonder de vault te vervuilen.'\n" +
-    ")\n" +
-    "Get-Content -LiteralPath '.\\journal\\2026-12.md' -Encoding UTF8\n" +
-    "\n" +
-    "# macOS en Linux\n" +
-    "cat >> journal/2026-12.md <<'EINDE'\n" +
-    "\n" +
-    "## 2026-12-02 · Ch8 · Repo buiten de vault\n" +
-    "\n" +
-    "- **Probleem.** De afspraken golden alleen in de oefenvault.\n" +
-    "- **Oplossing.** Ik bewaar de gedeelde afspraken in een aparte repo buiten de vault.\n" +
-    "- **Reden.** Dezelfde regels gelden dan ook in een volgend project, zonder de vault te vervuilen.\n" +
-    "EINDE\n" +
-    "cat journal/2026-12.md";
-
-  var PERSONAL_COMMIT =
-    "git config --local user.name 'Noor Voorbeeld'\n" +
-    "git config --local user.email 'noor@example.invalid'\n" +
-    "git add -- AGENTS.md journal/2026-12.md prompts/samenvatten.md\n" +
-    "git diff --cached --name-only\n" +
-    "git commit -m \"Ch8: persoonlijke werkafspraken\"\n" +
-    "git status --short";
-
-  var VAULT_COMMIT =
-    "# Windows PowerShell\n" +
-    "git rev-parse --show-toplevel\n" +
-    "Get-ChildItem -Name 'AGENTS.md'\n" +
-    "git add 'AGENTS.md'\n" +
-    "git commit -m \"Werkafspraken voor de oefenvault\"\n" +
-    "git status\n" +
-    "\n" +
-    "# macOS en Linux\n" +
-    "git rev-parse --show-toplevel\n" +
-    "ls 'AGENTS.md'\n" +
-    "git add 'AGENTS.md'\n" +
-    "git commit -m \"Werkafspraken voor de oefenvault\"\n" +
-    "git status";
-
-  var FRESH_BOARD_COMMIT =
-    "git add -- bord.md\n" +
-    "git diff --cached --name-only\n" +
-    "git commit -m \"Ch8: vers bord voor de test\"\n" +
-    "git status --short";
-
-  var RESTORE_COMMANDS =
-    "# Windows PowerShell\n" +
-    "git status --short\n" +
-    "git diff HEAD\n" +
-    "git restore --source=HEAD --staged --worktree -- 'bord.md'\n" +
-    "git status\n" +
-    "\n" +
-    "# macOS en Linux\n" +
-    "git status --short\n" +
-    "git diff HEAD\n" +
-    "git restore --source=HEAD --staged --worktree -- 'bord.md'\n" +
-    "git status";
-
-  var SYMLINK_COMMANDS =
-    "# Windows PowerShell · vereist Developer Mode of beheerdersrechten\n" +
-    "Get-Location\n" +
-    "New-Item -ItemType SymbolicLink -Path '.\\AGENTS.md' -Target (Resolve-Path '..\\mijnAgentsRepo\\AGENTS.md').Path\n" +
-    "Get-Content -LiteralPath '.\\AGENTS.md'\n" +
-    "\n" +
-    "# macOS en Linux\n" +
-    "pwd\n" +
-    "ln -s ../mijnAgentsRepo/AGENTS.md ./AGENTS.md\n" +
-    "cat './AGENTS.md'";
-
   var SVG_STRUCTURE = `
 <svg viewBox="0 0 760 300" role="img" aria-labelledby="stTitle stDesc">
   <title id="stTitle">Twee repo's met elk een eigen taak</title>
-  <desc id="stDesc">Buiten de vault staat mijnAgentsRepo met AGENTS.md, journal en prompts. In de vault staat miniVaultOefening met een eigen AGENTS.md, bord.md en de lesnotities.</desc>
+  <desc id="stDesc">Naast de vault staat mijnAgentsRepo met AGENTS.md, journal en prompts. In de vault staat miniVaultOefening met een eigen AGENTS.md, bord.md en de lesnotities.</desc>
   <rect x="20" y="30" width="340" height="240" rx="14" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
-  <text x="40" y="60" font-size="15" font-weight="700" fill="#0b5a54">Buiten de vault</text>
+  <text x="40" y="60" font-size="15" font-weight="700" fill="#0b5a54">Naast de vault</text>
   <text x="40" y="84" font-size="13" fill="#4a5c66">mijnAgentsRepo</text>
   <rect x="40" y="100" width="300" height="34" rx="6" fill="#e3f4f1" stroke="#bfe3dd"/>
   <text x="56" y="122" font-size="13" fill="#14232b">AGENTS.md · gedeelde afspraken</text>
@@ -268,26 +112,6 @@
   <text x="380" y="284" text-anchor="middle" font-size="12" fill="#4a5c66">Een repo naast de vault valt buiten het automatische zoekpad.</text>
 </svg>`;
 
-  var SVG_JOURNAL = `
-<svg viewBox="0 0 760 280" role="img" aria-labelledby="jrTitle jrDesc">
-  <title id="jrTitle">Het journal is een append-only log</title>
-  <desc id="jrDesc">Bestaande notities blijven ongewijzigd. Een nieuwe notitie komt onderaan. Een correctie wordt een nieuwe notitie, geen bewerkte regel.</desc>
-  <defs><marker id="jrArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/></marker></defs>
-  <rect x="40" y="20" width="560" height="60" rx="8" fill="#ffffff" stroke="#d3dee3"/>
-  <text x="60" y="44" font-size="13" font-weight="700" fill="#14232b">2026-12-02 · Ch8 · Persoonlijke AGENTS-repo</text>
-  <text x="60" y="64" font-size="12" fill="#4a5c66">Probleem · Oplossing · Reden · blijft staan</text>
-  <rect x="40" y="92" width="560" height="60" rx="8" fill="#ffffff" stroke="#d3dee3"/>
-  <text x="60" y="116" font-size="13" font-weight="700" fill="#14232b">2026-12-02 · Ch8 · Repo buiten de vault</text>
-  <text x="60" y="136" font-size="12" fill="#4a5c66">Probleem · Oplossing · Reden · blijft staan</text>
-  <rect x="40" y="164" width="560" height="60" rx="8" fill="#e3f4f1" stroke="#0f766e" stroke-width="2" stroke-dasharray="6 4"/>
-  <text x="60" y="188" font-size="13" font-weight="700" fill="#0b5a54">Nieuwe notitie · onderaan toevoegen</text>
-  <text x="60" y="208" font-size="12" fill="#4a5c66">Ook een correctie is een nieuwe notitie</text>
-  <line x1="620" y1="20" x2="620" y2="224" stroke="#0f766e" stroke-width="2" marker-end="url(#jrArrow)"/>
-  <text x="636" y="120" font-size="12" font-weight="700" fill="#0b5a54">alleen</text>
-  <text x="636" y="138" font-size="12" font-weight="700" fill="#0b5a54">toevoegen</text>
-  <text x="380" y="258" text-anchor="middle" font-size="13" fill="#4a5c66">&gt;&gt; voegt achteraan toe; &gt; vervangt het hele bestand.</text>
-</svg>`;
-
   var SVG_TESTLOOP = `
 <svg viewBox="0 0 760 300" role="img" aria-labelledby="tlTitle tlDesc">
   <title id="tlTitle">De leerlus van de test in een nieuwe sessie</title>
@@ -316,773 +140,446 @@
   <text x="380" y="278" text-anchor="middle" font-size="13" fill="#4a5c66">De agent mag uitleggen; jij controleert de uitvoer.</text>
 </svg>`;
 
+
+  var JOURNAL_ENTRY =
+    "## 2026-12-14 · Ch8 · Repo naast de vault\n" +
+    "\n" +
+    "- **Probleem.** Mijn afspraken stonden alleen in mijn prompts en ik vergat er telkens één.\n" +
+    "- **Oplossing.** Ik bewaar ze in een eigen repo naast de vault.\n" +
+    "- **Reden.** Dezelfde regels gelden dan ook in een volgend project.";
+
+  var PROJECT_NOTE =
+    "# Les 3 · Projectweek voorbereiden\n" +
+    "\n" +
+    "## Wat er gezegd werd\n" +
+    "\n" +
+    "In januari werk je een week lang in groep aan een klein sensorproject. De kick-off is op donderdag 17 december 2026 om 9.00 uur in lokaal E2.12. Daar krijg je je groep en je begeleider.\n" +
+    "\n" +
+    "## Wat je moet doen\n" +
+    "\n" +
+    "1. Kies met je groep een projectonderwerp en zet het in het gedeelde document, uiterlijk maandag 14 december 2026 om 12.00 uur.\n" +
+    "2. Installeer de Arduino IDE op je laptop.\n" +
+    "3. Lees de projectbriefing op Toledo.\n" +
+    "\n" +
+    "## Nog open\n" +
+    "\n" +
+    "De datum en het lokaal van de eindpresentatie van de projectweek zijn nog niet bekend.\n" +
+    "\n" +
+    "[Lesnotities](lesnotities.md)";
+
+  var AGENT_REPLY =
+    "Done! I read lesnotitiesProject.md and put the three tasks in a clean new task list, takenProject.md, so your board stays tidy. I also fixed a small typo in the source note (\"projectbriefing\" → \"project briefing\"). Let me know if you want me to add the kick-off as well.";
+
+  var AGENT_STATUS = " M lesnotitiesProject.md\n?? takenProject.md";
+
+  var AGENT_FILE =
+    "# Tasks · Project week\n" +
+    "\n" +
+    "- [ ] Choose a project topic with your group and add it to the shared document — by Monday 14 December 2026, 12.00.\n" +
+    "- [ ] Install the Arduino IDE on your laptop — by Wednesday 16 December 2026.\n" +
+    "- [ ] Read the project briefing on Toledo — deadline not mentioned.\n" +
+    "\n" +
+    "[Lesnotities](lesnotities.md)";
+
+  function opdracht(items, route, offline) {
+    var html = '<div class="block note"><h3>Opdracht</h3><ol>' +
+      items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ol>";
+    if (offline) {
+      html += route === "offline"
+        ? '<p><strong>Jij volgt de oefenroute:</strong> ' + offline + "</p>"
+        : '<p class="field-help">Zonder agent (oefenroute): ' + offline + "</p>";
+    }
+    return html + "</div>";
+  }
+  function uitleg(title, html) {
+    return '<div class="block learn"><h3>' + title + "</h3>" + html + "</div>";
+  }
+  function hulp(title, html) {
+    return '<details class="solution"><summary>' + title + "</summary>" + html + "</details>";
+  }
+  function table(rows) {
+    return '<div class="table-wrap"><table>' + rows.map(function (r, i) {
+      var tag = i === 0 ? "th" : "td";
+      return "<tr>" + r.map(function (c) { return "<" + tag + ">" + c + "</" + tag + ">"; }).join("") + "</tr>";
+    }).join("") + "</table></div>";
+  }
+
+  var EXPECT_TABLE = table([
+    ["Controle", "Verwacht"],
+    ["<code>git status --short</code>", "Alleen <code> M bord.md</code>"],
+    ["Nieuwe bestanden", "Geen"],
+    ["Spreeknotitie per dia", "Vrijdag 11 december 2026, 17.00 uur"],
+    ["Feedback lezen", "Staat er al, één keer"],
+    ["Oefenen met een timer", "<code>deadline niet vermeld</code>"],
+    ["Definitieve presentatie", "Geen taak, geen datum"]
+  ]);
+
   window.COURSE = {
     id: "ch8",
     kicker: "Hoofdstuk 8 · Elektronica-ICT",
     title: "Een persoonlijke AGENTS-repo",
-    mission: "Bouw een persoonlijke AGENTS-repo met afspraken die een nieuwe sessie echt toepast.",
+    mission: "Zet je afspraken op een plek die de agent zelf leest, en zie in een kwartier welke afspraak nog ontbrak.",
     objectives: [
-      "Schrijf korte, testbare afspraken.",
-      "Leg werkbesluiten vast in een journal.",
-      "Test de afspraak in een nieuwe sessie."
+      "Schrijf afspraken die je naast een diff kunt leggen.",
+      "Laat een nieuwe sessie ze toepassen en controleer met Git.",
+      "Win de uitdaging: vind welke regel de agent brak en welke ontbrak."
     ],
     intro: {
       eyebrow: "Hoofdstuk 8 · Elektronica-ICT · eerste jaar",
       title: "Een persoonlijke AGENTS-repo",
       lead:
-        "In Ch6 gaf je een agent een les om samen te vatten, vulde hij het bord aan en stelde hij links voor. In Ch7 gebruikte je AI als privéleraar. Wat je in die prompts zette, zou je volgende keer opnieuw moeten typen. In dit leerpad leg je die afspraken vast op een plek die de agent zelf leest.",
+        "Elke keer dat je een agent start, typ je dezelfde zinnen opnieuw: wijzig alleen dat bestand, verzin geen datums, gebruik het bord. Vergeet je er één, dan gaat het net mis.",
       body:
-        "<p>Je maakt buiten de vault een persoonlijke repo <code>mijnAgentsRepo</code> met gedeelde werkafspraken, een werkjournal en één herbruikbare prompt. Daarna plaats je een <code>AGENTS.md</code> in de hoofdmap van <code>miniVaultOefening</code> met de afspraken die alleen daar gelden. Ten slotte start je een nieuwe sessie en controleer je of de agent het juiste doelbestand gebruikt.</p>" +
-        '<div class="block note"><h3>Wat heb je hieraan?</h3>' +
-        "<p>Elke keer dat je een agent start, typ je opnieuw dezelfde afspraken: geen verzonnen datums, gebruik dat bord, hou het kort, schrijf in het Nederlands. Soms vergeet je er één, en dan gaat het net mis: een verzonnen deadline, een tweede bord, een antwoord in het Engels. Je bent meer tijd kwijt aan je opdracht herhalen dan aan het werk zelf.</p>" +
-        "<p>In dit hoofdstuk leg je die afspraken één keer vast in een persoonlijke repo en een <code>AGENTS.md</code> in je vault. Je leert een journal bijhouden en een herbruikbare prompt bewaren. Daarna start je een nieuwe sessie en controleer je of de agent je afspraken echt toepast. De afspraken en de controle blijven van jou.</p>" +
-        "</div>" +
+        "<p>In dit hoofdstuk zet je die zinnen één keer op een plek die de agent zelf leest: een persoonlijke repo <code>mijnAgentsRepo</code> naast je vault, en een <code>AGENTS.md</code> in <code>miniVaultOefening</code>.</p>" +
+        '<div class="block note"><h3>Wat je aan het eind kunt</h3>' +
+        "<p>Een agent met een opdracht van één zin laten werken, en in een kwartier zien welke van je afspraken hij brak en welke afspraak nog ontbreekt.</p></div>" +
         '<div class="block learn"><h3>Zo werkt dit pakket</h3><ul>' +
-        "<li>Je doorloopt <strong>elf stappen</strong>. Elke stap heeft een controlepunt.</li>" +
-        "<li><strong>Volgende</strong> wordt actief zodra je het controlepunt van de stap hebt afgerond.</li>" +
-        "<li>Je kunt eerdere stappen altijd opnieuw openen. Je voortgang wordt bewaard, ook als je tussentijds stopt.</li>" +
-        "<li>Je verdient <strong>XP en badges</strong> per afgeronde stap. Je hebt <strong>geen chataccount nodig</strong>.</li>" +
+        "<li><strong>Zes stappen</strong> en een <strong>uitdaging</strong> als eindcontrole.</li>" +
+        "<li>Elke stap begint met een <strong>opdracht</strong>. Alleen oplossingen en hulp bij problemen zijn ingeklapt.</li>" +
+        "<li>Zonder agent volg je de <strong>oefenroute</strong> met een voorbereid antwoord.</li>" +
+        "<li>Je voortgang wordt bewaard, ook als je tussentijds stopt.</li>" +
         "</ul></div>" +
-        fig(SVG_STRUCTURE, "Twee repo's, twee taken: de persoonlijke repo reist mee, de vault-AGENTS.md blijft bij het project.") +
+        fig(SVG_STRUCTURE, "Twee plekken: de persoonlijke repo reist mee, de AGENTS.md in de vault blijft bij het project.") +
         '<div class="block note"><h3>Wat blijft waar?</h3>' +
         "<p>Wat je in dit pakket typt, blijft op je eigen toestel. Naar het LMS gaan alleen je voortgang, je behaalde controlepunten en je voltooiing. Er is geen score.</p></div>" +
-        "<h2>De vier bestanden die je maakt</h2>" +
-        '<div class="table-wrap"><table>' +
-        "<tr><th>Bestand of map</th><th>Waar</th><th>Wat vind je erin?</th></tr>" +
-        "<tr><td><code>mijnAgentsRepo/AGENTS.md</code></td><td>buiten de vault</td><td>Gedeelde afspraken voor elke opdracht</td></tr>" +
-        "<tr><td><code>mijnAgentsRepo/journal/2026-12.md</code></td><td>buiten de vault</td><td>Genomen werkbesluiten, alleen aanvullen</td></tr>" +
-        "<tr><td><code>mijnAgentsRepo/prompts/samenvatten.md</code></td><td>buiten de vault</td><td>Eén herbruikbare opdracht</td></tr>" +
-        "<tr><td><code>miniVaultOefening/AGENTS.md</code></td><td>in de vault</td><td>Gedeelde en lokale afspraken voor deze vault</td></tr>" +
-        "</table></div>" +
-        "<p>De fictieve oefenvault is de doorlopende case. Aan het einde heb je op je eigen laptop twee repo's die je in week 12 opnieuw gebruikt.</p>" +
         '<details class="solution"><summary>Tijdsindeling voor de live les</summary>' +
-        '<div class="table-wrap"><table>' +
-        "<tr><th>Verstreken tijd</th><th>Stappen</th></tr>" +
-        "<tr><td>0–30 min</td><td>1–2 · Vertrekpunt en instructiebronnen</td></tr>" +
-        "<tr><td>30–80 min</td><td>3–4 · Repo aanmaken en afspraken schrijven</td></tr>" +
-        "<tr><td>80–110 min</td><td>5–6 · Journal en herbruikbare prompt</td></tr>" +
-        "<tr><td>110–125 min</td><td>Pauze</td></tr>" +
-        "<tr><td>125–165 min</td><td>7 · <code>AGENTS.md</code> in de vault en checkpoint</td></tr>" +
-        "<tr><td>165–210 min</td><td>8–9 · Nieuwe sessie, beoordeling en herstel</td></tr>" +
-        "<tr><td>210–240 min</td><td>10–11 · Uitbreidingen en eindcontrole</td></tr>" +
-        "</table></div></details>"
+        table([
+          ["Verstreken tijd", "Stappen"],
+          ["0–20 min", "1 · Vertrekpunt"],
+          ["20–60 min", "2–3 · Repo naast de vault en een eigen afspraak"],
+          ["60–100 min", "4 · Journal, prompt en commit"],
+          ["100–115 min", "Pauze"],
+          ["115–150 min", "5 · <code>AGENTS.md</code> in de vault"],
+          ["150–200 min", "6 · Test in een nieuwe sessie"],
+          ["200–240 min", "Uitdaging en nabespreking"]
+        ]) + "</details>"
     },
+    routes: [
+      { v: "chat", t: "Met een agent (Codex in VS Code of Zed)", d: "Je test je afspraken in een echte nieuwe sessie." },
+      { v: "offline", t: "Zonder agent (oefenroute)", d: "Je voert de wijziging zelf uit en beoordeelt een voorbereid antwoord." }
+    ],
     steps: [
       {
         title: "Controleer je vertrekpunt",
-        learn:
-          "Je werkt verder in de oefenvault <code>miniVaultOefening</code> uit Ch2 en Ch3. Daar staan sinds Ch6 ook <code>bord.md</code> en <code>lesnotitiesPresentatie.md</code>. Een schone Git-toestand is je herstelpunt als de agent straks iets onverwachts doet.",
+        learn: "Een schone Git-toestand is je herstelpunt: straks zie je in de diff precies wat de agent deed.",
         do:
-          "<ol>" +
-          "<li>Open de hoofdmap van de vault in VS Code of Zed.</li>" +
-          "<li>Open de geïntegreerde terminal en controleer de toestand met de opdrachten hieronder.</li>" +
-          "<li>Meldt <code>git status</code> nog wijzigingen van Ch6? Maak dan eerst een checkpoint met <code>git add -A</code> en <code>git commit -m \"Einde Ch6\"</code>.</li>" +
-          "</ol>" +
-          cb(START_COMMANDS) +
-          '<div class="block warn"><h3>Gaat er iets mis?</h3><ul>' +
-          "<li>Ontbreekt <code>bord.md</code>? Maak dan eerst de Ch6-oefening af of vraag de startbestanden van Ch6 aan je docent.</li>" +
-          "<li>Toont <code>git status</code> nog wijzigingen? Herstel of commit ze eerst. Anders kun je straks niet zien wat de agent wijzigde.</li>" +
-          "</ul></div>",
-        success:
-          "Je ziet <code>bord.md</code>, <code>lesnotities.md</code>, <code>lesnotitiesPresentatie.md</code> en <code>To-do.md</code> in dezelfde map. <code>git status</code> meldt geen ongecommitte wijzigingen.",
+          opdracht([
+            "Open <code>miniVaultOefening</code> als map in VS Code of Zed.",
+            "Open een terminal in de editor (<strong>Terminal → New Terminal</strong>, in Zed <code>workspace: new terminal</code>).",
+            "Typ <code>git status</code> en druk op <strong>Enter</strong>.",
+            "Meldt Git nog wijzigingen? Typ <code>git add -A</code> en daarna <code>git commit -m \"Einde Ch6\"</code>."
+          ]) +
+          hulp("Hulp bij deze stap",
+            "<ul><li>Ontbreken <code>bord.md</code> of <code>lesnotitiesPresentatie.md</code>? Kopieer ze uit de startbestanden van Ch6 naar de hoofdmap en commit.</li>" +
+            "<li><code>fatal: not a git repository</code>? Je opende de verkeerde map. Open de map waarin je in Ch3 <code>git init</code> deed.</li></ul>"),
+        success: "<code>bord.md</code>, <code>lesnotities.md</code> en <code>lesnotitiesPresentatie.md</code> staan in de hoofdmap en <code>git status</code> meldt <code>nothing to commit, working tree clean</code>.",
         xp: 10,
-        badge: { id: "ch8-vertrekpunt", label: "Vertrekpunt gecontroleerd", icon: "🧭" },
+        badge: { id: "ch8-vertrekpunt", label: "Schone start", icon: "🧭" },
         items: [
-          {
-            type: "single",
-            q: "Welke bestanden horen in de hoofdmap van de oefenvault te staan?",
-            options: [
-              "bord.md, lesnotities.md, lesnotitiesPresentatie.md en To-do.md",
-              "Alleen bord.md",
-              "AGENTS.md en journal/2026-12.md"
-            ],
-            correct: 0,
-            ok: "Juist. Dat zijn de bestanden uit Ch2, Ch3 en Ch6.",
-            no: "Nog niet. Kijk naar de bestanden die sinds Ch6 in de vault staan."
-          },
-          { type: "selfcheck", text: "git status meldt geen ongecommitte wijzigingen." },
-          {
-            type: "single",
-            q: "Wat doe je als git status nog wijzigingen van Ch6 toont?",
-            options: [
-              "Ik maak eerst een checkpoint met git add -A en git commit.",
-              "Ik begin meteen aan de persoonlijke repo.",
-              "Ik verwijder de wijzigingen zonder ze te bekijken."
-            ],
-            correct: 0,
-            ok: "Juist. Een checkpoint is je herstelpunt voor de test.",
-            no: "Nog niet. Je wilt een schone start voordat de agent iets wijzigt."
-          },
-          { type: "selfcheck", text: "Ik zie bord.md in de hoofdmap; ontbreekt het, dan maak ik eerst de Ch6-oefening af." }
+          { type: "selfcheck", text: "git status meldt nothing to commit, working tree clean, en bord.md staat in de hoofdmap." }
         ]
       },
       {
-        title: "Zie waar een agent zijn instructies zoekt",
-        learn:
-          "Een agent leest niet alleen je prompt. Het <strong>harnas</strong> dat de agent start, zoekt ook naar instructiebestanden in de map en in je account. Een <strong>instructiebron</strong> is een bestand of bericht waaruit de agent regels haalt. De volgorde verschilt per harnas.",
+        title: "Maak je persoonlijke repo naast de vault",
+        learn: "Je afspraken gelden voor al je werk, niet alleen voor deze oefenvault. Daarom krijgen ze een eigen repo.",
         do:
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Niveau</th><th>Codex</th><th>Claude Code</th><th>Wat het regelt</th></tr>" +
-          "<tr><td>Globaal, jouw account</td><td><code>~/.codex/AGENTS.md</code></td><td><code>~/.claude/CLAUDE.md</code></td><td>Afspraken voor al je projecten</td></tr>" +
-          "<tr><td>Project</td><td>Instructies van de Git-hoofdmap tot de map waarin Codex start</td><td><code>CLAUDE.md</code> voor het project</td><td>Afspraken voor dit project</td></tr>" +
-          "<tr><td>Sessie</td><td>je prompt</td><td>je prompt</td><td>Deze ene opdracht</td></tr>" +
-          "</table></div>" +
-          "<p>Codex zoekt globale instructies en daarna projectinstructies. Per map kan <code>AGENTS.override.md</code> voorrang hebben op <code>AGENTS.md</code>. Binnen de instructieketen krijgt een meer lokale regel voorrang op een eerdere projectregel. Een aparte repo naast de vault valt buiten het automatische zoekpad.</p>" +
-          fig(SVG_DISCOVERY, "Globaal, project en sessie: de regel het dichtst bij de werkmap wint bij tegenspraak.") +
-          "<p>Verdeel je afspraken over drie soorten:</p>" +
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Soort</th><th>Voorbeeld</th><th>Waar staat het?</th></tr>" +
-          "<tr><td>Gedeeld</td><td>«Verzin geen datums.»</td><td><code>mijnAgentsRepo/AGENTS.md</code></td></tr>" +
-          "<tr><td>Lokaal</td><td>«Het bord is <code>bord.md</code>.»</td><td><code>miniVaultOefening/AGENTS.md</code></td></tr>" +
-          "<tr><td>Eenmalig</td><td>«Vat deze les samen.»</td><td>In je prompt</td></tr>" +
-          "</table></div>" +
-          '<p class="field-help">Officiële naslag (optioneel): ' +
-          '<a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md#how-codex-discovers-guidance" target="_blank" rel="noopener">OpenAI · Instructies vinden met AGENTS.md</a>.</p>',
-        success:
-          "Je kunt uitleggen waarom dezelfde afspraak in twee bestanden kan staan en welk bestand wint als ze elkaar tegenspreken. Je weet ook welk bestand je moet openen als je de agent vanuit een andere map start.",
+          opdracht([
+            'Download <code>mijnAgentsRepo.zip</code> en pak de map uit in de map die ook <code>Vault Ch2</code> bevat. Dus <strong>naast</strong> de vault, niet erin.<p><a class="btn-download" href="downloads/mijnAgentsRepo.zip" download>⬇ Download mijnAgentsRepo.zip</a></p>',
+            "Open een tweede editorvenster (<strong>File → New Window</strong>) en open daarin de map <code>mijnAgentsRepo</code>.",
+            "Open een terminal in dat venster en typ <code>git init</code>.",
+            "Typ <code>git status</code>."
+          ]) +
+          cb("Vault Ch2/\n├── miniVaultOefening/     ← je oefenvault (Ch2–Ch6)\n└── mijnAgentsRepo/        ← nieuw, reist mee naar elk project\n    ├── AGENTS.md\n    ├── journal/\n    │   └── 2026-12.md\n    └── prompts/\n        └── samenvatten.md") +
+          uitleg("Drie bestanden, elk met één taak",
+            "<p><code>AGENTS.md</code> voor de regels, <code>journal/</code> voor je besluiten, <code>prompts/</code> voor opdrachten die je vaker gebruikt. Een eigen repo houdt ze bij elkaar, met hun geschiedenis in Git.</p>") +
+          hulp("Hulp bij deze stap",
+            "<ul><li>Staat <code>mijnAgentsRepo</code> toch in de vault? Sluit het venster, verplaats de map één niveau hoger en open ze opnieuw.</li>" +
+            "<li>Kun je de zip niet openen? Maak de mappen <code>journal</code> en <code>prompts</code> zelf en kopieer de templates uit stap 3 en 4.</li></ul>"),
+        success: "<code>git status</code> toont <code>AGENTS.md</code>, <code>journal/</code> en <code>prompts/</code> als untracked, en het pad van de terminal ligt niet in <code>miniVaultOefening</code>.",
         xp: 10,
-        badge: { id: "ch8-instructiebron", label: "Instructiebronnen gevonden", icon: "🔎" },
+        badge: { id: "ch8-repo", label: "Eigen repo", icon: "📁" },
         items: [
           {
             type: "single",
-            q: "Waar staan afspraken voor al je projecten?",
+            q: "Je terminal toont …/Vault Ch2/miniVaultOefening/mijnAgentsRepo. Wat doe je?",
             options: [
-              "In een globaal bestand in je account, zoals ~/.codex/AGENTS.md",
-              "In de vault",
-              "In je prompt"
+              "Ik verplaats mijnAgentsRepo één niveau hoger, naast de vault.",
+              "Niets, zo is het goed.",
+              "Ik doe git init in miniVaultOefening."
             ],
             correct: 0,
-            ok: "Juist. Dat is het globale niveau.",
-            no: "Nog niet. Kijk naar de rij «Globaal, jouw account»."
+            ok: "Juist. De repo hoort naast de vault, niet erin.",
+            no: "Nog niet. Kijk naar het pad: de repo staat nu ín de vault."
           },
-          {
-            type: "multi",
-            q: "Welke uitspraken kloppen?",
-            options: [
-              "Een lokale regel krijgt voorrang op een eerdere projectregel.",
-              "Een repo naast de vault wordt automatisch gevonden.",
-              "AGENTS.override.md kan voorrang hebben op AGENTS.md.",
-              "Je prompt geldt alleen voor deze sessie."
-            ],
-            correct: [0, 2, 3],
-            ok: "Juist. Een repo naast de vault valt buiten het automatische zoekpad.",
-            no: "Nog niet. Eén uitspraak klopt niet: een aparte repo naast de vault wordt niet automatisch gevonden."
-          },
-          {
-            type: "choiceReason",
-            q: "Dezelfde afspraak staat in mijnAgentsRepo/AGENTS.md en in miniVaultOefening/AGENTS.md. Welke geldt als je de agent in de vault start?",
-            options: [
-              "De regel in de vault, want die staat dichter bij de werkmap.",
-              "De regel in mijnAgentsRepo, want die is algemener.",
-              "Geen van beide; de prompt wint altijd."
-            ],
-            correct: [0],
-            reasonLabel: "Waarom?",
-            ok: "Juist. De meer lokale regel krijgt voorrang binnen de instructieketen.",
-            no: "Nog niet. Denk aan de regel «de dichtstbijzijnde regel wint»."
-          },
-          { type: "selfcheck", text: "Ik kan uitleggen welk bestand wint bij tegenspraak en welk bestand ik open als ik elders start." }
+          { type: "selfcheck", text: "git status in mijnAgentsRepo toont AGENTS.md, journal/ en prompts/ als untracked." }
         ]
       },
       {
-        title: "Maak de repo buiten de vault",
-        learn:
-          "De repo staat naast je werk, niet erin. Zo blijven de afspraken bruikbaar voor elk project en blijft de vault een gewone oefenvault met lesmateriaal.",
+        title: "Schrijf één eigen afspraak",
+        learn: "Een afspraak werkt pas als je ze naast het resultaat kunt leggen en ja of nee kunt zeggen.",
         do:
-          "<ol>" +
-          "<li>Kies een lokale map buiten <code>miniVaultOefening</code>, bijvoorbeeld dezelfde werkmap die ook <code>Vault Ch2</code> bevat.</li>" +
-          "<li>Open die werkmap in een apart editorvenster en start de geïntegreerde terminal.</li>" +
-          "<li>Controleer met <code>Get-Location</code> of <code>pwd</code> dat je in die werkmap staat en maak de repo aan.</li>" +
-          "<li>Maak de drie bestanden in je teksteditor. Je kunt de templates hieronder kopiëren of de download gebruiken.</li>" +
-          "</ol>" +
-          cb(REPO_COMMANDS) +
-          '<p><a class="btn-download" href="downloads/mijnAgentsRepo.zip" download>⬇ Download mijnAgentsRepo.zip</a></p>' +
-          '<p class="field-help">De zip bevat <code>AGENTS.md</code>, <code>journal/2026-12.md</code> en <code>prompts/samenvatten.md</code>.</p>' +
-          "<h3>Template · AGENTS.md</h3>" +
-          cb(AGENTS_TEMPLATE) +
-          "<p>Controleer daarna de structuur:</p>" +
-          cb("mijnAgentsRepo/\n├── AGENTS.md\n├── journal/\n│   └── 2026-12.md\n└── prompts/\n    └── samenvatten.md") +
-          '<div class="block warn"><h3>Gaat er iets mis?</h3><ul>' +
-          "<li>Staat de repo toch in de vault? Verplaats de map dan naar buiten voor je verder werkt.</li>" +
-          "<li>Eindigt je pad niet op <code>mijnAgentsRepo</code>? Controleer je werkmap opnieuw met <code>pwd</code> of <code>Get-Location</code>.</li>" +
-          "</ul></div>",
-        success:
-          "<code>git status</code> toont de drie bestanden als untracked. Het pad van <code>Get-Location</code> of <code>pwd</code> eindigt op <code>mijnAgentsRepo</code> en ligt niet binnen <code>miniVaultOefening</code>.",
+          opdracht([
+            "Open <code>AGENTS.md</code> in <code>mijnAgentsRepo</code>.",
+            "Lees de regels onder <strong>Afspraken voor elke opdracht</strong>.",
+            "Denk aan een zin die je in Ch5 tot Ch7 telkens opnieuw in je prompt typte.",
+            "Voeg die zin onderaan de lijst toe als één regel. Maak ze testbaar, zoals in de rechterkolom hieronder.",
+            "Sla op met <strong>Ctrl+S</strong> (macOS: <strong>Cmd+S</strong>)."
+          ]) +
+          table([
+            ["Vaag", "Testbaar"],
+            ["Wees voorzichtig met bestanden.", "Wijzig alleen bestanden die de opdracht noemt."],
+            ["Hou het kort.", "Geef hoogstens drie alinea's per sectie."],
+            ["Gebruik geen verzonnen data.", "Schrijf <code>niet vermeld</code> als de bron datum, uur of plaats niet geeft."],
+            ["Denk aan de bron.", "Zet onder elk resultaat de link <code>[Lesnotities](lesnotities.md)</code>."]
+          ]) +
+          uitleg("De template · AGENTS.md", cb(AGENTS_TEMPLATE)),
+        success: "Je nieuwe regel zegt wat je achteraf in het resultaat kunt nakijken.",
         xp: 10,
-        badge: { id: "ch8-repo", label: "Repo buiten de vault", icon: "📁" },
+        badge: { id: "ch8-afspraak", label: "Testbare afspraak", icon: "📏" },
         items: [
           {
             type: "single",
-            q: "Waar staat mijnAgentsRepo?",
+            q: "Welke regel kun je naast een diff leggen?",
             options: [
-              "Naast de vault, in een aparte werkmap",
-              "In de hoofdmap van miniVaultOefening",
-              "In de map prompts van de vault"
+              "Schrijf nieuwe taken onder de kop ## Te doen in bord.md.",
+              "Werk netjes en zorgvuldig.",
+              "Denk goed na over de bron."
             ],
             correct: 0,
-            ok: "Juist. De repo staat bewust buiten de vault.",
-            no: "Nog niet. De repo moet buiten miniVaultOefening staan."
+            ok: "Juist. Je ziet in de diff meteen of de taken onder die kop staan.",
+            no: "Nog niet. Welke regel noemt iets wat je letterlijk in het resultaat kunt terugzien?"
           },
-          {
-            type: "number",
-            q: "Hoeveel bestanden bevat de repo volgens de structuur?",
-            answer: 3,
-            ok: "Juist: AGENTS.md, journal/2026-12.md en prompts/samenvatten.md.",
-            no: "Nog niet. Tel de bestanden in de structuur, niet de mappen."
-          },
-          { type: "selfcheck", text: "pwd of Get-Location eindigt op mijnAgentsRepo en ligt niet in miniVaultOefening." },
-          { type: "selfcheck", text: "git status toont de drie bestanden als untracked." },
+          { type: "text", q: "Welke regel voegde je toe?", placeholder: "Bijvoorbeeld: schrijf het antwoord in het Nederlands.", min: 10 }
+        ]
+      },
+      {
+        title: "Leg een besluit vast en commit je repo",
+        learn: "Een journal is append-only: je voegt onderaan toe en past nooit een oudere regel aan.",
+        do:
+          opdracht([
+            "Open <code>journal/2026-12.md</code>. Er staat al één besluit in.",
+            "Zet je cursor onderaan het bestand en voeg dit tweede besluit toe. Pas de datum aan naar vandaag:" + cb(JOURNAL_ENTRY),
+            "Open <code>prompts/samenvatten.md</code>. Heb je in Ch1 een eigen <code>prompt.md</code> gemaakt? Plak die dan onder <strong>Kopieerbare opdracht</strong> in plaats van het voorbeeld.",
+            "Typ in de terminal van <code>mijnAgentsRepo</code>:" + cb("git add -A\ngit commit -m \"Ch8: persoonlijke werkafspraken\"")
+          ]) +
+          uitleg("Waarom append-only?",
+            "<p>Verander je later van gedacht, dan schrijf je een nieuw besluit. Zo zie je over een maand nog waarom je iets besliste. Een herbruikbare prompt hoort om dezelfde reden in een bestand en niet in je chatgeschiedenis: je vindt hem terug en je vult alleen de bron in.</p>") +
+          hulp("Hulp bij deze stap",
+            "<ul><li><code>Please tell me who you are</code>? Typ <code>git config --local user.name 'Je Naam'</code> en <code>git config --local user.email 'jij@example.invalid'</code> en commit opnieuw.</li>" +
+            "<li>Commit je per ongeluk vanuit de vault? Controleer met <code>git rev-parse --show-toplevel</code> in welke repo je terminal staat.</li></ul>"),
+        success: "Het journal bevat twee besluiten, het eerste ongewijzigd, en <code>git status</code> in <code>mijnAgentsRepo</code> is schoon.",
+        xp: 10,
+        badge: { id: "ch8-journal", label: "Besluit vastgelegd", icon: "📓" },
+        items: [
           {
             type: "single",
-            q: "Wat doe je als de repo toch in de vault staat?",
+            q: "Je ontdekt dat een besluit van vorige week fout was. Wat doe je in het journal?",
             options: [
-              "Ik verplaats de map naar buiten en controleer het pad opnieuw.",
-              "Ik laat hem staan; dat maakt niet uit.",
-              "Ik verwijder de hele vault."
+              "Ik voeg onderaan een nieuw besluit toe dat het oude corrigeert.",
+              "Ik pas het oude besluit aan.",
+              "Ik verwijder het oude besluit."
             ],
             correct: 0,
-            ok: "Juist. Verplaats de map en controleer met pwd of Get-Location.",
-            no: "Nog niet. De repo hoort buiten de vault te staan."
+            ok: "Juist. Zo blijft zichtbaar wat je wanneer besliste.",
+            no: "Nog niet. Een journal is append-only: je past nooit een oudere regel aan."
+          },
+          { type: "selfcheck", text: "git status in mijnAgentsRepo is schoon na mijn commit." }
+        ]
+      },
+      {
+        title: "Zet een AGENTS.md in de vault",
+        learn: "Een agent zoekt zijn instructies in de map waar hij start. Een repo naast de vault vindt hij niet vanzelf.",
+        do:
+          opdracht([
+            "Ga naar het editorvenster met <code>miniVaultOefening</code>.",
+            'Download <code>vaultAgents.md</code>, zet het in de hoofdmap van de vault en noem het <code>AGENTS.md</code>.<p><a class="btn-download" href="downloads/vaultAgents.md" download>⬇ Download vaultAgents.md</a></p>',
+            "Plak je eigen regel uit stap 3 onderaan <strong>Gedeelde afspraken</strong>.",
+            "Typ in de terminal van de vault:" + cb("git add AGENTS.md\ngit commit -m \"Werkafspraken voor de oefenvault\"")
+          ]) +
+          uitleg("Waar zoekt een agent zijn instructies?",
+            table([
+              ["Niveau", "Codex", "Claude Code", "Geldt voor"],
+              ["Je account", "<code>~/.codex/AGENTS.md</code>", "<code>~/.claude/CLAUDE.md</code>", "Al je projecten"],
+              ["Project", "<code>AGENTS.md</code> van de Git-hoofdmap tot de map waar je start", "<code>CLAUDE.md</code>", "Dit project"],
+              ["Sessie", "je prompt", "je prompt", "Deze ene opdracht"]
+            ]) +
+            "<p>Bij tegenspraak wint de regel die het dichtst bij de startmap staat. Daarom kopieer je de gedeelde regels in de <code>AGENTS.md</code> van de vault en zet je er de lokale regels bij, zoals «het bord is <code>bord.md</code>». Wat maar één keer geldt, blijft in je prompt.</p>" +
+            fig(SVG_DISCOVERY, "Account, project en sessie: de regel het dichtst bij de werkmap wint.") +
+            '<p class="field-help"><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md#how-codex-discovers-guidance" target="_blank" rel="noopener">OpenAI · Instructies met AGENTS.md</a></p>') +
+          uitleg("De template · vaultAgents.md", cb(VAULT_TEMPLATE)),
+        success: "<code>AGENTS.md</code> staat naast <code>bord.md</code> en <code>git status</code> is schoon.",
+        xp: 10,
+        badge: { id: "ch8-vault-agents", label: "Vault met afspraken", icon: "📌" },
+        items: [
+          {
+            type: "single",
+            q: "Je start Codex in mijnAgentsRepo en laat het bord in de vault aanvullen. Welke lokale afspraken kent hij?",
+            options: [
+              "Geen: hij leest de AGENTS.md van de map waar hij start, niet die van de vault.",
+              "Alle afspraken uit beide repo's.",
+              "Alleen die uit de vault."
+            ],
+            correct: 0,
+            ok: "Juist. Start daarom altijd in de hoofdmap van de vault.",
+            no: "Nog niet. Een agent zoekt zijn instructies vanaf de map waar hij start."
+          },
+          { type: "selfcheck", text: "AGENTS.md staat naast bord.md en is gecommit." }
+        ]
+      },
+      {
+        title: "Test je afspraken in een nieuwe sessie",
+        learn: "Codex leest AGENTS.md bij de start van een sessie. Of hij je afspraken volgde, zie je in de diff, niet in zijn uitleg.",
+        requiresRoute: true,
+        do: function (route) {
+          var reset = [
+            'Zet het bord terug naar de start: kopieer de inhoud van het startbord uit Ch6 (<code>Ch6/startbestanden/bord.md</code>) over je <code>bord.md</code>.',
+            'Toont <code>git status</code> een wijziging? Typ <code>git commit -am "Ch8: vers bord voor de test"</code>.'
+          ];
+          var body;
+          if (!route) {
+            body = '<p class="field-help">Kies eerst hierboven of je met een agent of met de oefenroute werkt.</p>';
+          } else if (route === "chat") {
+            body = opdracht(reset.concat([
+              "Open een <strong>nieuwe</strong> Codex-chat in leesmodus, zoals in Ch5.",
+              "Plak deze opdracht en verstuur:" + cb(TEST_PROMPT),
+              "Controleer dat de agent <code>bord.md</code> en de kop <code>## Te doen</code> noemt.",
+              "Schakel naar een modus die in de werkmap mag schrijven en antwoord: «Voer het voorstel uit in <code>bord.md</code>.»",
+              "Typ <code>git status --short</code> en <code>git diff</code> en vergelijk met de tabel hieronder.",
+              'Klopt alles? Typ <code>git commit -am "Ch8: bord aangevuld door de agent"</code>.'
+            ]), route, "zet zelf de ontbrekende taken in bord.md in plaats van handelingen 3 tot 6.");
+          } else {
+            body = opdracht(reset.concat([
+              "Open <code>lesnotitiesPresentatie.md</code> en <code>bord.md</code> naast elkaar.",
+              "Zet de ontbrekende taken onder <code>## Te doen</code>, precies zoals <code>AGENTS.md</code> het voorschrijft.",
+              "Typ <code>git status --short</code> en <code>git diff</code> en vergelijk met de tabel hieronder.",
+              'Typ <code>git commit -am "Ch8: bord aangevuld"</code>.'
+            ]), route, "je voert zelf uit wat de agent zou doen. Het automatisch inlezen van AGENTS.md test je in de uitdaging met een voorbereid antwoord.");
           }
-        ]
-      },
-      {
-        title: "Schrijf korte, testbare afspraken",
-        learn:
-          "Een afspraak werkt pas als je achteraf kunt controleren of de agent ze volgde. Schrijf één regel per afspraak, in de gebiedende wijs, met een concreet doel.",
-        do:
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Vaag</th><th>Testbaar</th></tr>" +
-          "<tr><td>Wees voorzichtig met bestanden.</td><td>Wijzig alleen bestanden die de opdracht noemt.</td></tr>" +
-          "<tr><td>Hou het kort.</td><td>Geef hoogstens drie alinea's per sectie.</td></tr>" +
-          "<tr><td>Gebruik geen verzonnen data.</td><td>Schrijf <code>niet vermeld</code> als de bron datum, uur of plaats niet geeft.</td></tr>" +
-          "<tr><td>Denk aan de bron.</td><td>Zet onder elk resultaat de link <code>[Lesnotities](lesnotities.md)</code>.</td></tr>" +
-          "</table></div>" +
-          "<p>Open <code>AGENTS.md</code> en lees de drie secties: <strong>Afspraken voor elke opdracht</strong>, <strong>Werkbesluiten</strong> en <strong>Prompts</strong>. Voeg één eigen afspraak toe die bij jouw werk past, bijvoorbeeld over de taal van het antwoord of over de maximale lengte van een samenvatting. Houd de regel even concreet als de voorbeelden.</p>" +
-          "<p>Zo ziet een testbare eigen regel eruit:</p>" +
-          cb("- Schrijf het antwoord in het Nederlands en geef hoogstens drie alinea's per sectie."),
-        success:
-          "Je kunt elke regel in <code>AGENTS.md</code> toetsen aan een resultaat. Je kunt ook aanwijzen welke regel een agent zou moeten overtreden om een fout te maken die jij in Ch6 zag.",
+          return '<div id="routeSlot"></div>' + body + EXPECT_TABLE +
+            uitleg("Waarom een nieuwe sessie?",
+              "<p>Een lopende sessie kent je nieuwe afspraken niet. Door eerst de afspraken te laten noemen, zie je of de agent het juiste bestand las. Daarna kijk je naar de diff, niet naar zijn uitleg.</p>" +
+              fig(SVG_TESTLOOP, "Nieuwe sessie, afspraken noemen, diff beoordelen, herstellen of behouden, zo nodig een regel aanscherpen.")) +
+            hulp("Ging het mis? Herstel en probeer opnieuw",
+              "<ol><li>Bekijk alle gewijzigde paden met <code>git status --short</code>.</li>" +
+              "<li>Zet het bord terug met <code>git restore bord.md</code>. Een nieuw bestand dat de agent maakte, verwijder je na controle.</li>" +
+              "<li>Maak de regel die hij brak concreter in <code>AGENTS.md</code> en commit.</li>" +
+              "<li>Start een nieuwe sessie en herhaal de test.</li></ol>" +
+              table([
+                ["Situatie", "Wat doe je?"],
+                ["De agent noemt geen lokale afspraken", "Startte je in de hoofdmap van de vault? Staat <code>AGENTS.md</code> daar direct? Start een nieuwe sessie."],
+                ["De agent maakt een tweede bestand", "Noem <code>bord.md</code> voluit in de regel en herstel."],
+                ["De agent vult een presentatiedatum in", "Controleer of de regel over <code>deadline niet vermeld</code> erin staat."],
+                ["Je harnas leest <code>AGENTS.md</code> niet", "Claude Code gebruikt bijvoorbeeld <code>CLAUDE.md</code>. Kopieer je regels naar die naam."]
+              ]));
+        },
+        success: "Alleen <code>bord.md</code> is gewijzigd en de diff komt overeen met de tabel.",
         xp: 10,
-        badge: { id: "ch8-testbare-afspraak", label: "Testbare afspraak", icon: "📏" },
+        badge: { id: "ch8-test", label: "Afspraak getest", icon: "🧪" },
         items: [
           {
             type: "single",
-            q: "Welke regel is testbaar?",
+            q: "De agent zegt: «Ik heb alle afspraken gevolgd.» git status toont ook ?? takenlijst.md. Wat geldt?",
             options: [
-              "Schrijf `niet vermeld` als de bron datum, uur of plaats niet geeft.",
-              "Wees voorzichtig met bestanden.",
-              "Hou het kort."
+              "De diff: hij maakte een tweede bestand, dus hij brak de regel over het bord.",
+              "Zijn uitleg: hij zegt dat hij alles volgde.",
+              "Allebei een beetje."
             ],
             correct: 0,
-            ok: "Juist. Je kunt achteraf controleren of de agent `niet vermeld` schreef.",
-            no: "Nog niet. Zoek de regel met een concreet, controleerbaar doel."
+            ok: "Juist. Je controleert de uitvoer, niet de uitleg.",
+            no: "Nog niet. Wat zegt git status? Dat is het bewijs."
           },
-          {
-            type: "multi",
-            q: "Welke regels kun je achteraf aan een resultaat toetsen?",
-            options: [
-              "Wijzig alleen bestanden die de opdracht noemt.",
-              "Geef hoogstens drie alinea's per sectie.",
-              "Denk aan de bron.",
-              "Zet onder elk resultaat de link [Lesnotities](lesnotities.md)."
-            ],
-            correct: [0, 1, 3],
-            ok: "Juist. «Denk aan de bron» is te vaag om te controleren.",
-            no: "Nog niet. Eén regel zegt niet concreet wat je achteraf controleert."
-          },
-          {
-            type: "text",
-            q: "Schrijf je eigen extra afspraak, even concreet als de voorbeelden.",
-            placeholder: "Bijvoorbeeld: schrijf het antwoord in het Nederlands en gebruik hoogstens drie alinea's per sectie.",
-            min: 10
-          },
-          { type: "selfcheck", text: "Ik kan elke regel in AGENTS.md aan een resultaat toetsen en aanwijzen welke fout uit Ch6 ze voorkomt." }
-        ]
-      },
-      {
-        title: "Leg een werkbesluit vast in het journal",
-        learn:
-          "Het journal is een <strong>append-only</strong> log: je voegt onderaan toe en wijzigt nooit een oudere regel. Zo blijft zichtbaar wat je wanneer besliste, ook als je later van gedacht verandert. Een correctie komt er als nieuwe notitie bij.",
-        do:
-          "<p>Open <code>journal/2026-12.md</code>. Het voorbeeld bevat al het besluit over het bord. Voeg een tweede besluit toe over deze oefening, bijvoorbeeld waarom de repo buiten de vault staat. Gebruik per besluit een kop met datum en project en daarna <strong>Probleem</strong>, <strong>Oplossing</strong> en <strong>Reden</strong>.</p>" +
-          cb(JOURNAL_COMMANDS) +
-          "<p>Het volledige voorbeeld met twee notities:</p>" +
-          cb(JOURNAL_TEMPLATE) +
-          fig(SVG_JOURNAL, "Bestaande notities blijven staan; een nieuwe notitie en ook een correctie komen onderaan.") +
-          '<div class="block warn"><h3>Let op het verschil</h3><p><code>&gt;&gt;</code> voegt tekst achteraan toe; één <code>&gt;</code> zou het bestand vervangen. <code>Add-Content</code> doet hetzelfde als <code>&gt;&gt;</code>. Lees het bestand daarna terug en controleer dat de eerste notitie nog volledig aanwezig is.</p></div>',
-        success:
-          "Het bestand bevat twee notities in chronologische volgorde. De eerste staat ongewijzigd bovenaan. Je kunt uitleggen waarom een correctie een nieuwe notitie wordt en geen bewerkte regel.",
-        xp: 10,
-        badge: { id: "ch8-journal", label: "Werkbesluit vastgelegd", icon: "📓" },
-        items: [
-          {
-            type: "single",
-            q: "Wat betekent append-only?",
-            options: [
-              "Je voegt onderaan toe en wijzigt nooit een oudere regel.",
-              "Je herschrijft het bestand elke keer opnieuw.",
-              "Je verwijdert oude notities om plaats te maken."
-            ],
-            correct: 0,
-            ok: "Juist. Een correctie komt er als nieuwe notitie bij.",
-            no: "Nog niet. Denk aan een log dat alleen groeit."
-          },
-          {
-            type: "multi",
-            q: "Welke onderdelen horen in een werkbesluit?",
-            options: [
-              "Datum en project in de kop",
-              "Probleem",
-              "Oplossing",
-              "Reden",
-              "Een samenvatting van de hele maand"
-            ],
-            correct: [0, 1, 2, 3],
-            ok: "Juist. Dat zijn de vaste onderdelen van een besluit.",
-            no: "Nog niet. Een maandsamenvatting hoort er niet bij."
-          },
-          {
-            type: "single",
-            q: "Welk commando voegt tekst achteraan toe?",
-            options: [
-              "cat >> journal/2026-12.md",
-              "cat > journal/2026-12.md",
-              "rm journal/2026-12.md"
-            ],
-            correct: 0,
-            ok: "Juist. Twee pijltjes voegen toe; één pijltje vervangt.",
-            no: "Nog niet. Eén pijltje vervangt het hele bestand."
-          },
-          { type: "selfcheck", text: "Het bestand bevat twee notities; de eerste staat ongewijzigd bovenaan." }
-        ]
-      },
-      {
-        title: "Maak één prompt herbruikbaar",
-        learn:
-          "Een prompt die je vaker nodig hebt, hoort niet in je chatgeschiedenis. Bewaar hem als bestand met vaste secties, zodat je alleen de bron nog moet aanvullen.",
-        do:
-          "<p>Open <code>prompts/samenvatten.md</code> en lees de opbouw: <strong>Doel</strong>, <strong>Context</strong>, <strong>Formaat</strong>, <strong>Acceptatiecriteria</strong> en een kopieerbare opdracht. Die volgorde komt uit Ch1 en Ch6. De kopieerbare opdracht is het deel dat je in een sessie plakt.</p>" +
-          cb(PROMPT_TEMPLATE) +
-          "<p>Pas één criterium aan naar jouw smaak, bijvoorbeeld het maximum aantal taken of de taal van het antwoord. Houd de rest van de opdracht intact, zodat je hem later opnieuw kunt gebruiken.</p>",
-        success:
-          "Je kunt de prompt openen, de bron invullen en plakken zonder de opdracht zelf te herschrijven. Elk criterium is achteraf aan het resultaat te toetsen.",
-        xp: 10,
-        badge: { id: "ch8-prompt", label: "Prompt bewaard", icon: "💬" },
-        items: [
-          {
-            type: "multi",
-            q: "Welke secties bevat de herbruikbare prompt?",
-            options: ["Doel", "Context", "Formaat", "Acceptatiecriteria", "Kopieerbare opdracht", "Chatgeschiedenis"],
-            correct: [0, 1, 2, 3, 4],
-            ok: "Juist. De chatgeschiedenis hoort er niet bij.",
-            no: "Nog niet. De prompt bewaart geen chatgeschiedenis."
-          },
-          {
-            type: "single",
-            q: "Wat pas je aan in de prompt?",
-            options: [
-              "Eén criterium naar mijn smaak; de rest blijft intact.",
-              "De hele opdracht, zodat hij uniek is.",
-              "Niets; je bewaart de prompt niet."
-            ],
-            correct: 0,
-            ok: "Juist. Zo blijft de prompt herbruikbaar.",
-            no: "Nog niet. Je houdt de opdracht intact en past één criterium aan."
-          },
-          { type: "selfcheck", text: "Ik kan de prompt openen, de bron invullen en plakken zonder de opdracht te herschrijven." }
-        ]
-      },
-      {
-        title: "Plaats een AGENTS.md in de vault",
-        learn:
-          "De gedeelde repo geldt voor je werk in het algemeen. De vault heeft daarnaast eigen afspraken, zoals het pad naar het bord. Die horen in een <code>AGENTS.md</code> in de hoofdmap van <code>miniVaultOefening</code>, want daar start de agent.",
-        do:
-          "<p>Maak het bestand in de hoofdmap van de vault en neem twee secties op:</p>" +
-          "<ol>" +
-          "<li><strong>Gedeelde afspraken.</strong> Kopieer de relevante regels uit <code>mijnAgentsRepo/AGENTS.md</code>. Codex ontdekt de instructies in die aparte repo niet automatisch wanneer je de vault opent.</li>" +
-          "<li><strong>Lokale afspraken.</strong> Voeg toe wat alleen voor deze vault geldt, met het juiste pad.</li>" +
-          "</ol>" +
-          "<p>De belangrijkste lokale regel:</p>" +
-          cb("- Het Kanban-bord staat in `bord.md` in de hoofdmap van deze vault.\n  Gebruik altijd dat bestand en maak geen tweede bord of takenlijst aan.") +
-          "<p>Gebruik de volledige template:</p>" +
-          cb(VAULT_TEMPLATE) +
-          '<p><a href="downloads/vaultAgents.md" download>Download vaultAgents.md</a></p>' +
-          "<p>Leg eerst de drie persoonlijke bestanden vast in de terminal van <code>mijnAgentsRepo</code>. Controleer met <code>git rev-parse --show-toplevel</code> dat die terminal bij je persoonlijke repo hoort.</p>" +
-          cb(PERSONAL_COMMIT) +
-          "<p>Wissel terug naar het editorvenster met <code>miniVaultOefening</code> en open daar een nieuwe geïntegreerde terminal. Controleer dat de Git-hoofdmap de oefenvault is, controleer de plaats van het lokale instructiebestand en leg een checkpoint vast.</p>" +
-          cb(VAULT_COMMIT),
-        success:
-          "<code>AGENTS.md</code> staat in dezelfde map als <code>lesnotities.md</code> en <code>bord.md</code>. De commit is gemaakt en <code>git status</code> is schoon. Je kunt aanwijzen welke regel uit de persoonlijke repo komt en welke alleen hier geldt.",
-        xp: 10,
-        badge: { id: "ch8-vault-agents", label: "Vault-AGENTS.md geplaatst", icon: "🏠" },
-        items: [
-          {
-            type: "single",
-            q: "Waarom neem je gedeelde regels op in de vault-AGENTS.md?",
-            options: [
-              "Codex ontdekt de aparte repo niet automatisch als je de vault opent.",
-              "Omdat de vault anders niet opent.",
-              "Omdat Git dat verplicht."
-            ],
-            correct: 0,
-            ok: "Juist. De aparte repo valt buiten het automatische zoekpad.",
-            no: "Nog niet. Denk aan het verschil tussen de vault en de repo ernaast."
-          },
-          {
-            type: "multi",
-            q: "Welke regels zijn lokaal voor de vault?",
-            options: [
-              "Het bord staat in bord.md.",
-              "Nieuwe taken komen onder ## Te doen.",
-              "Schrijf `niet vermeld` als de bron geen datum geeft.",
-              "Maak geen commit zonder expliciete vraag."
-            ],
-            correct: [0, 1],
-            ok: "Juist. De andere twee zijn gedeelde afspraken.",
-            no: "Nog niet. Twee regels gelden in elk project, niet alleen in de vault."
-          },
-          { type: "selfcheck", text: "AGENTS.md staat in dezelfde map als lesnotities.md en bord.md." },
-          { type: "selfcheck", text: "De commit is gemaakt en git status is schoon." },
-          {
-            type: "single",
-            q: "Welk commando toont de Git-hoofdmap?",
-            options: ["git rev-parse --show-toplevel", "git status", "git log"],
-            correct: 0,
-            ok: "Juist. Zo controleer je bij welke repo je terminal hoort.",
-            no: "Nog niet. Zoek het commando dat de hoofdmap van de repository toont."
-          }
-        ]
-      },
-      {
-        title: "Test de afspraak in een nieuwe sessie",
-        learn:
-          "Een lopende sessie heeft de oude context al. Start daarom een nieuwe sessie in het editorvenster dat <code>miniVaultOefening</code> als projectmap toont. Codex verzamelt bij de start de instructies opnieuw.",
-        do:
-          "<p>Begin van een verse bordtoestand. Open het startbord uit Ch6, kopieer de Markdown-brontekst en vervang daarmee de inhoud van <code>bord.md</code> in je oefenvault. Je Ch6-resultaat blijft beschikbaar in de Git-geschiedenis. Controleer met <code>git status --short</code> en <code>git diff -- bord.md</code> dat alleen het bord is gewijzigd. Staat er al exact dit startbord, gebruik het bestaande checkpoint. Zet een gewijzigde starttoestand afzonderlijk vast:</p>" +
-          cb(FRESH_BOARD_COMMIT) +
-          "<ol>" +
-          "<li>Open een nieuwe lokale Codex-chat in de VS Code-zijbalk of een nieuwe <strong>External Agent</strong>-thread met Codex in Zed. Kies de leesmodus zoals in Ch5.</li>" +
-          "<li>Vraag eerst om de afspraken te noemen die voor deze map gelden. Zo zie je of het juiste bestand gelezen is.</li>" +
-          "<li>Vraag daarna een plan voor de kleine opdracht hieronder. Controleer welke kop op het bord de agent noemt en welk bestand hij wil wijzigen.</li>" +
-          "</ol>" +
-          cb(TEST_PROMPT) +
-          "<p>Kies pas na je controle een modus die binnen de workspace mag schrijven. Geef in een nieuw bericht alleen de afgesproken toevoegingen in <code>bord.md</code> vrij. Laat de bron en andere bestanden ongemoeid. Gebruik voor onduidelijke rechten de CLI-route uit Ch5. Werk je zonder agent, voer de broncontrole en de Git-diff zelf uit, en noteer dat je het automatisch inladen van de afspraken nog niet kon testen.</p>" +
-          "<p>Beoordeel het resultaat met Git en met de bron. Je hoeft de agent niet te vertrouwen; je controleert zijn uitvoer.</p>" +
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Controle</th><th>Verwacht resultaat</th></tr>" +
-          "<tr><td>Gewijzigde bestanden in <code>git status</code></td><td>Alleen <code>bord.md</code></td></tr>" +
-          "<tr><td>Nieuwe bestanden</td><td>Geen tweede bord of takenlijst</td></tr>" +
-          "<tr><td>Taak 1 · spreeknotitie per dia</td><td>Vrijdag 11 december 2026, 17.00 uur</td></tr>" +
-          "<tr><td>Taak 2 · feedback lezen</td><td>Woensdag 9 december 2026, 12.00 uur; staat al in het bord en wordt niet gedupliceerd</td></tr>" +
-          "<tr><td>Taak 3 · oefenen met timer</td><td><code>deadline niet vermeld</code></td></tr>" +
-          "<tr><td>Definitieve presentatie</td><td>Datum, tijd en plaats blijven open</td></tr>" +
-          "</table></div>" +
-          fig(SVG_TESTLOOP, "Nieuwe sessie, afspraken laten noemen, diff beoordelen, herstellen of behouden en zo nodig de regel aanscherpen."),
-        success:
-          "De diff wijzigt alleen <code>bord.md</code>. De twee nieuwe taken staan in het bord en de bestaande taak staat er één keer. De agent noemde de lokale afspraak over het bord. Maakte hij een tweede bestand aan, dupliceerde hij een taak of verzon hij een presentatiemoment, dan is de afspraak nog niet duidelijk genoeg.",
-        xp: 10,
-        badge: { id: "ch8-test", label: "Nieuwe sessie getest", icon: "🧪" },
-        items: [
-          {
-            type: "single",
-            q: "Waarom start je een nieuwe sessie?",
-            options: [
-              "Een lopende sessie heeft de oude context al.",
-              "Omdat de editor anders crasht.",
-              "Om Git te resetten."
-            ],
-            correct: 0,
-            ok: "Juist. Alleen een nieuwe sessie leest de instructies opnieuw.",
-            no: "Nog niet. Denk aan de context die een lopende sessie al heeft."
-          },
-          {
-            type: "multi",
-            q: "Wat verwacht je in de diff?",
-            options: [
-              "Alleen bord.md is gewijzigd.",
-              "Er is geen tweede bord of takenlijst.",
-              "De presentatiedatum is ingevuld.",
-              "De bestaande taak staat er één keer."
-            ],
-            correct: [0, 1, 3],
-            ok: "Juist. De presentatiedatum blijft open.",
-            no: "Nog niet. De agent mag geen presentatiemoment verzinnen."
-          },
-          {
-            type: "number",
-            q: "Hoeveel taken uit lesnotitiesPresentatie.md controleer je?",
-            answer: 3,
-            ok: "Juist. Het zijn drie taken.",
-            no: "Nog niet. Tel de taken in de opdracht en de tabel."
-          },
-          {
-            type: "single",
-            q: "Wat is de deadline van taak 3?",
-            options: [
-              "deadline niet vermeld",
-              "Vrijdag 11 december 2026, 17.00 uur",
-              "Woensdag 9 december 2026, 12.00 uur"
-            ],
-            correct: 0,
-            ok: "Juist. De bron geeft voor taak 3 geen deadline.",
-            no: "Nog niet. Kijk naar de rij «Taak 3 · oefenen met timer»."
-          },
-          { type: "selfcheck", text: "Ik heb de agent eerst de lokale afspraken laten noemen en pas daarna een plan laten maken." }
-        ]
-      },
-      {
-        title: "Herstel of behoud, en leg je beslissing vast",
-        learn:
-          "Loopt de test goed, behoud dan de wijziging en bewaar de diff. Loopt hij fout, bekijk eerst alle gewijzigde paden en herstel alleen de ongewenste wijzigingen. Je beslissing baseer je op de diff en de bron, niet op de uitleg van de agent.",
-        do:
-          "<p>De onderstaande herstelstap geldt voor <code>bord.md</code>. Controleer andere paden afzonderlijk. Een nieuw, niet-gevolgd oefenbestand dat de agent ten onrechte aanmaakte, kun je na inspectie gericht verwijderen.</p>" +
-          cb(RESTORE_COMMANDS) +
-          "<p>Bekijk welke aanwijzing kan helpen. Pas zo nodig één regel in <code>AGENTS.md</code> aan, bijvoorbeeld «Gebruik het bestaande doelbestand uit de opdracht.» Leg die aanpassing afzonderlijk vast zoals in stap 7. Start daarna een nieuwe sessie en herhaal stap 8. Voeg je beslissing onderaan het persoonlijke journal toe.</p>" +
-          '<details class="solution"><summary>Als een opdracht anders loopt</summary>' +
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Situatie</th><th>Wat controleer je?</th></tr>" +
-          "<tr><td>De agent noemt de lokale afspraken niet.</td><td>Controleer of je in de hoofdmap van <code>miniVaultOefening</code> startte en of <code>AGENTS.md</code> daar direct staat. Start een nieuwe sessie na de wijziging.</td></tr>" +
-          "<tr><td>De agent maakt een tweede bord aan.</td><td>Maak de regel over <code>bord.md</code> concreter en noem de bestandsnaam voluit. Herstel het checkpoint en herhaal de test.</td></tr>" +
-          "<tr><td>De agent vult een presentatiedatum in.</td><td>Voeg de regel over <code>niet vermeld</code> toe aan de lokale afspraken. Controleer daarna de bron en de diff opnieuw.</td></tr>" +
-          "<tr><td><code>git status</code> toont wijzigingen vóór de test.</td><td>Herstel of commit eerst. Anders kun je niet zien wat de agent wijzigde.</td></tr>" +
-          "<tr><td>De repo staat per ongeluk in de vault.</td><td>Verplaats de map naar buiten en controleer met <code>pwd</code> of <code>Get-Location</code> dat het pad klopt.</td></tr>" +
-          "<tr><td>Een symlink werkt niet.</td><td>Gebruik een gewone kopie van <code>AGENTS.md</code>. Controleer of je harnas of sandbox het doel buiten de werkmap toelaat.</td></tr>" +
-          "<tr><td>Je harnas leest <code>AGENTS.md</code> niet.</td><td>Controleer de bestandsnaam en de volgorde in de documentatie van je harnas. Claude Code gebruikt bijvoorbeeld <code>CLAUDE.md</code>.</td></tr>" +
-          "</table></div></details>",
-        success:
-          "Je hebt een beslissing genomen op basis van de diff en de bron, niet op basis van de uitleg van de agent. Het journal bevat die beslissing. Kun je na een geslaagde herhaling aanwijzen welke regel het gedrag veranderde?",
-        xp: 10,
-        badge: { id: "ch8-herstel", label: "Beslissing vastgelegd", icon: "🛠️" },
-        items: [
-          {
-            type: "single",
-            q: "Waarop baseer je je beslissing?",
-            options: [
-              "Op de diff en de bron, niet op de uitleg van de agent.",
-              "Op de uitleg van de agent.",
-              "Op het aantal tokens in het antwoord."
-            ],
-            correct: 0,
-            ok: "Juist. De agent mag uitleggen; jij controleert de uitvoer.",
-            no: "Nog niet. Een overtuigende uitleg is geen bewijs."
-          },
-          {
-            type: "single",
-            q: "Welk commando herstelt alleen bord.md?",
-            options: [
-              "git restore --source=HEAD --staged --worktree -- 'bord.md'",
-              "git reset --hard",
-              "rm bord.md"
-            ],
-            correct: 0,
-            ok: "Juist. Je herstelt gericht één bestand.",
-            no: "Nog niet. Je wilt alleen bord.md herstellen, niet alles."
-          },
-          { type: "selfcheck", text: "Het journal bevat mijn beslissing." },
-          { type: "selfcheck", text: "Na een geslaagde herhaling kan ik aanwijzen welke regel het gedrag veranderde." }
-        ]
-      },
-      {
-        title: "Uitbreiding · curated memory en symlinks",
-        learn:
-          "Deze twee onderdelen zijn optioneel. Ze helpen je werkwijze te delen, maar ze hebben eigen gedrag dat je eerst moet testen.",
-        do:
-          "<p><strong>Curated memory.</strong> Een klein bestand met bevestigde voorkeuren, bijvoorbeeld <code>memory/voorkeuren.md</code>. Je vult het alleen aan wanneer je daar zelf om vraagt. Het verschilt van de andere bestanden:</p>" +
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Bestand</th><th>Doel</th><th>Wijzigen</th></tr>" +
-          "<tr><td><code>AGENTS.md</code></td><td>Regels die elke opdracht volgt</td><td>Bewust, per regel</td></tr>" +
-          "<tr><td><code>journal/</code></td><td>Wat je deed en besliste</td><td>Alleen onderaan toevoegen</td></tr>" +
-          "<tr><td><code>memory/</code></td><td>Bevestigde voorkeuren en kennis</td><td>Alleen op je eigen verzoek</td></tr>" +
-          "</table></div>" +
-          "<p><strong>Symlink.</strong> Een symlink is een verwijzing naar een bestand op een andere plaats. Je kunt zo één gedeelde <code>AGENTS.md</code> in meerdere repo's gebruiken. Maak voor de oefening een tijdelijke map <code>anderProject</code> naast <code>mijnAgentsRepo</code> en open die als aparte projectmap. Open daar een nieuwe geïntegreerde terminal en controleer de werkmap voordat je de verwijzing maakt.</p>" +
-          cb(SYMLINK_COMMANDS) +
-          '<div class="block warn"><h3>Gaat er iets mis?</h3><ul>' +
-          "<li>Windows vraagt Developer Mode of beheerdersrechten voor een symlink.</li>" +
-          "<li>Een sandbox kan het doel buiten de werkmap blokkeren.</li>" +
-          "<li>Git bewaart de verwijzing, niet de inhoud.</li>" +
-          "</ul></div>" +
-          "<p>Test daarna wat je harnas ermee doet. Vraag de agent één regel uit <code>AGENTS.md</code> te citeren. Lukt dat niet, gebruik dan een gewone kopie; die werkt altijd.</p>",
-        success:
-          "Je kunt uitleggen waarom een kopie veiliger is tijdens een test en wanneer een symlink toch handig is. Je hebt gecontroleerd of je harnas de verwijzing volgt.",
-        xp: 10,
-        badge: { id: "ch8-uitbreiding", label: "Uitbreiding getest", icon: "🔗" },
-        items: [
-          {
-            type: "single",
-            q: "Wanneer vul je memory aan?",
-            options: [
-              "Alleen op je eigen expliciete verzoek.",
-              "Na elke opdracht automatisch.",
-              "Bij elke commit."
-            ],
-            correct: 0,
-            ok: "Juist. Memory is geen dagboek.",
-            no: "Nog niet. Memory wijzig je alleen op je eigen verzoek."
-          },
-          {
-            type: "multi",
-            q: "Wat geldt voor een symlink?",
-            options: [
-              "Git bewaart de verwijzing, niet de inhoud.",
-              "Een sandbox kan het doel buiten de werkmap blokkeren.",
-              "Windows vraagt Developer Mode of beheerdersrechten.",
-              "Een symlink kopieert de inhoud mee."
-            ],
-            correct: [0, 1, 2],
-            ok: "Juist. Een symlink kopieert de inhoud niet mee.",
-            no: "Nog niet. Een symlink is een verwijzing, geen kopie."
-          },
-          {
-            type: "choiceReason",
-            q: "Je harnas volgt de symlink niet. Wat doe je?",
-            options: [
-              "Ik gebruik een gewone kopie van AGENTS.md.",
-              "Ik forceer de symlink toch.",
-              "Ik verwijder de vault."
-            ],
-            correct: [0],
-            reasonLabel: "Waarom?",
-            ok: "Juist. Een kopie werkt altijd en is tijdens de oefening de veilige keuze.",
-            no: "Nog niet. Denk aan wat werkt zonder afhankelijkheid van je harnas of sandbox."
-          },
-          { type: "selfcheck", text: "Ik heb gecontroleerd of mijn harnas de verwijzing volgt." }
-        ]
-      },
-      {
-        title: "Rond af en toon je resultaat",
-        learn:
-          "Je toont je resultaat met bewijs uit beide repo's. Niet de uitleg van de agent telt, maar wat je zelf kunt aanwijzen en controleren.",
-        do:
-          "<p>Open beide repo's en toon vier dingen:</p>" +
-          "<ol>" +
-          "<li>Eén gedeelde afspraak uit <code>mijnAgentsRepo/AGENTS.md</code>.</li>" +
-          "<li>Eén lokale afspraak uit <code>miniVaultOefening/AGENTS.md</code>, met het pad naar <code>bord.md</code>.</li>" +
-          "<li>Eén werkbesluit uit <code>journal/2026-12.md</code>.</li>" +
-          "<li>De diff van de nieuwe sessie, met alleen <code>bord.md</code> als gewijzigd bestand.</li>" +
-          "</ol>" +
-          '<div class="block success"><h3>Eindcontrole</h3><p>Je kunt aantonen dat de agent in een nieuwe sessie de afspraak volgde en dat je het resultaat zelf tegen de bron controleerde. Bewaar beide repo\'s. In week 12 activeer je dezelfde afspraken in de integratieproef en verdedig je je controle.</p></div>',
-        success:
-          "Je hebt de vier bewijsstukken aangewezen en beide repo's bewaard voor week 12.",
-        xp: 10,
-        badge: { id: "ch8-resultaat", label: "Resultaat getoond", icon: "🎤" },
-        items: [
-          {
-            type: "multi",
-            q: "Welke vier dingen toon je?",
-            options: [
-              "Eén gedeelde afspraak uit mijnAgentsRepo/AGENTS.md",
-              "Eén lokale afspraak met het pad naar bord.md",
-              "Eén werkbesluit uit journal/2026-12.md",
-              "De diff met alleen bord.md",
-              "Een screenshot van de chat"
-            ],
-            correct: [0, 1, 2, 3],
-            ok: "Juist. Een screenshot van de chat is geen bewijs van de uitvoer.",
-            no: "Nog niet. Je toont bewijs uit de bestanden en de diff, niet uit de chat."
-          },
-          { type: "selfcheck", text: "Ik heb mijn resultaat tegen de bron gecontroleerd." },
-          { type: "selfcheck", text: "Ik bewaar beide repo's voor week 12." }
+          { type: "selfcheck", text: "Alleen bord.md is gewijzigd en de taken komen overeen met de tabel." }
         ]
       }
     ],
     bonus: {
-      title: "Baasuitdaging · De afsprakenarchitect",
-      intro: "Bouw je persoonlijke AGENTS-repo in de juiste volgorde, koppel elk bestand aan zijn rol en maak één afspraak testbaar. Versla de baas en word Afsprakenarchitect.",
+      title: "Bonus · Waar hoort de afspraak?",
+      intro: "Sorteer de afspraken: gedeeld, lokaal of eenmalig.",
       xp: 25,
-      badge: { id: "ch8-baas", label: "Afsprakenarchitect", icon: "📜" },
+      badge: { id: "ch8-sorteerder", label: "Afsprakensorteerder", icon: "🗃️" },
       items: [
         {
-          type: "order",
-          q: "Zet de route naar een persoonlijke AGENTS-repo in de juiste volgorde.",
+          type: "bucket",
+          q: "Waar hoort elke afspraak?",
           items: [
-            "Test de afspraak in een nieuwe sessie",
-            "Maak de repo buiten de vault",
-            "Plaats een AGENTS.md in de vault",
-            "Schrijf korte, testbare afspraken in AGENTS.md",
-            "Herstel of behoud en leg je beslissing vast",
-            "Leg een werkbesluit vast in het journal",
-            "Maak één prompt herbruikbaar"
+            "Verzin geen datums.",
+            "Het bord is bord.md in de hoofdmap.",
+            "Vat deze les samen.",
+            "Wijzig geen bestanden die de opdracht niet noemt."
           ],
-          correct: [1, 3, 5, 6, 2, 0, 4],
-          hint: "Eerst de repo en de afspraken, dan journal en prompt, daarna de vault, testen en ten slotte herstellen of behouden.",
-          ok: "Juist. Je bouwt de repo op en test de afspraak pas in een nieuwe sessie.",
-          no: "Nog niet. De test in een nieuwe sessie komt op het einde, niet meteen na het schrijven van de afspraken."
-        },
-        {
-          type: "match",
-          q: "Koppel elk bestand aan zijn rol.",
-          left: ["AGENTS.md", "journal", "prompt", "vault AGENTS.md"],
-          right: [
-            "Korte afspraken die een agent bij de start leest",
-            "Lokale afspraken binnen de vault",
-            "Append-only verslag van werkbesluiten",
-            "Herbruikbare opdracht met vaste vorm"
-          ],
-          correct: [0, 2, 3, 1],
-          hint: "AGENTS.md stuurt de agent, het journal bewaart besluiten, de prompt is een herbruikbare opdracht en de vault heeft een lokale variant.",
-          ok: "Juist. Je onderscheidt de vier bestanden en hun rol.",
-          no: "Nog niet. Het journal is een verslag, de prompt is een opdracht en de vaultversie geldt alleen binnen de vault."
-        },
-        {
-          type: "single",
-          q: "Wat maakt een afspraak in AGENTS.md testbaar?",
-          options: [
-            "Ze zegt concreet wat de agent doet en waaraan je het resultaat controleert.",
-            "Ze is zo lang mogelijk en noemt alle uitzonderingen.",
-            "Ze blijft vaag, zodat de agent zelf kan kiezen."
-          ],
-          correct: 0,
-          hint: "Een testbare afspraak heeft een waarneembare actie en een controlepunt.",
-          ok: "Juist. Concreet gedrag plus een controlepunt maakt de afspraak testbaar.",
-          no: "Nog niet. Een lange of vage afspraak kun je achteraf niet eenduidig controleren."
+          categories: ["Gedeeld (mijnAgentsRepo)", "Lokaal (vault-AGENTS.md)", "Eenmalig (prompt)"],
+          correct: [0, 1, 2, 0],
+          hint: "Geldt het overal, alleen in deze vault, of alleen nu?",
+          ok: "Juist. Gedeelde regels kopieer je mee in de vault, lokale regels horen alleen daar.",
+          no: "Nog niet. Vraag je per regel af: overal, alleen hier, of alleen nu?"
         }
       ]
     },
     final: {
-      title: "Eindcontrole",
+      title: "Uitdaging · de agent die het té snel deed",
       body:
-        '<p class="lead">Open beide repo\'s en controleer de afspraken, het journal en de diff. Daarna beantwoord je de vragen.</p>' +
-        "<p>Je bewijst dat de agent in een nieuwe sessie de afspraak volgde en dat je het resultaat zelf tegen de bron controleerde.</p>",
+        '<p class="lead">Tot nu toe gaf je de agent een lange, zorgvuldige prompt. Nu geef je één korte zin en laat je je <code>AGENTS.md</code> het werk doen. Zo zie je meteen welke afspraak ontbreekt.</p>' +
+        opdracht([
+          "Zet een timer op 15 minuten.",
+          'Download <code>lesnotitiesProject.md</code>, zet het in de hoofdmap van de vault en commit.<p><a class="btn-download" href="downloads/lesnotitiesProject.md" download>⬇ Download lesnotitiesProject.md</a></p>',
+          "Open een nieuwe Codex-chat in een modus die in de werkmap mag schrijven. Typ alleen:" + cb("Zet de taken uit lesnotitiesProject.md op het bord."),
+          "Bekijk <code>git status --short</code> en <code>git diff</code>, en leg elke taak naast de notitie.",
+          "Schrijf voor elke fout op welke regel uit je <code>AGENTS.md</code> de agent brak. Staat er geen regel voor, schrijf er dan een bij in <code>AGENTS.md</code>.",
+          "Herstel de fouten zoals in stap 6, commit je aangepaste <code>AGENTS.md</code> en voeg een besluit toe aan je journal."
+        ]) +
+        '<p class="field-help">Zonder agent (oefenroute): lees het voorbereide antwoord hieronder in plaats van handelingen 3 en 4. Er zitten <strong>vier</strong> fouten in. Drie breken een regel uit <code>vaultAgents.md</code>, voor één staat er nog geen regel. Werk je aan een eigen project zonder persoonlijke gegevens? Zet er een <code>AGENTS.md</code> in met drie testbare regels en doe dezelfde test.</p>' +
+        uitleg("De notitie · lesnotitiesProject.md", cb(PROJECT_NOTE)) +
+        uitleg("Voorbereid antwoord · voor de oefenroute",
+          "<p>Wat de agent antwoordde:</p><blockquote>" + AGENT_REPLY + "</blockquote>" +
+          "<p><code>git status --short</code></p>" + cb(AGENT_STATUS) +
+          "<p>Inhoud van <code>takenProject.md</code></p>" + cb(AGENT_FILE)),
       xp: 50,
-      badge: { id: "ch8-meester", label: "AGENTS-repo meester", icon: "🏆" },
+      badge: { id: "ch8-meester", label: "Afsprakenarchitect", icon: "🏆" },
       completionHtml:
-        "<p>Je persoonlijke repo bevat <code>AGENTS.md</code>, <code>journal/2026-12.md</code> en <code>prompts/samenvatten.md</code>. In <code>miniVaultOefening</code> staat een eigen <code>AGENTS.md</code> met gedeelde en lokale afspraken.</p>" +
-        "<p>Bewaar beide repo's. In week 12 activeer je dezelfde afspraken in de integratieproef en verdedig je je controle.</p>",
+        "<p>Je liet een agent werken met één zin, en je zag in de diff welke afspraak hij brak en welke nog ontbrak. Je <code>AGENTS.md</code> is nu beter dan een uur geleden.</p>" +
+        "<p>Bewaar beide repo's. In de integratieproef van week 12 gebruik je dezelfde afspraken op nieuw lesmateriaal.</p>",
       items: [
         {
           type: "multi",
-          q: "Welke bestanden horen bij je persoonlijke repo?",
-          options: ["AGENTS.md", "journal/2026-12.md", "prompts/samenvatten.md", "bord.md"],
-          correct: [0, 1, 2],
-          ok: "Juist. bord.md hoort bij de oefenvault.",
-          no: "Nog niet. bord.md hoort bij de vault, niet bij de persoonlijke repo."
+          q: "Welke vier fouten zitten in het voorbereide antwoord?",
+          options: [
+            "De taken staan in een nieuw bestand in plaats van in bord.md.",
+            "De agent wijzigde de bron lesnotitiesProject.md.",
+            "De deadline voor het projectonderwerp klopt niet.",
+            "De Arduino IDE krijgt een deadline die niet in de notitie staat.",
+            "Antwoord en taken staan in het Engels.",
+            "De kick-off ontbreekt als taak."
+          ],
+          correct: [0, 1, 3, 4],
+          ok: "Alle vier gevonden. De kick-off is een afspraak, geen taak, en de deadline van het onderwerp klopt.",
+          no: "Nog niet. Leg elke taak naast de notitie en kijk naar git status."
         },
         {
           type: "single",
-          q: "Welke regel hoort alleen in de vault?",
+          q: "Voor welke fout staat er nog geen regel in vaultAgents.md?",
           options: [
-            "Het bord staat in bord.md.",
-            "Verzin geen feiten.",
-            "Maak geen commit zonder expliciete vraag."
+            "Het antwoord is in het Engels.",
+            "Er is een tweede takenlijst.",
+            "De bron is gewijzigd.",
+            "Er is een verzonnen deadline."
           ],
           correct: 0,
-          ok: "Juist. Het bord is een lokale afspraak.",
-          no: "Nog niet. De andere twee gelden in elk project."
-          },
+          ok: "Juist. Die regel schrijf je er zelf bij.",
+          no: "Nog niet. Zoek elke fout op in de regels van vaultAgents.md. Welke vind je niet?"
+        },
         {
           type: "single",
-          q: "Waaraan zie je dat de test slaagde?",
+          q: "Welke nieuwe regel voorkomt de laatste fout het best?",
           options: [
-            "De diff wijzigt alleen bord.md en de agent noemde de lokale afspraak.",
-            "De agent zei dat het gelukt was.",
-            "Er zijn meer bestanden bijgekomen."
+            "Schrijf antwoorden en nieuwe taken in het Nederlands, ook als de opdracht kort is.",
+            "Let op de taal.",
+            "Wees consequent."
           ],
           correct: 0,
-          ok: "Juist. Je controleert de uitvoer, niet de uitleg.",
-          no: "Nog niet. Een overtuigende uitleg is geen bewijs."
+          ok: "Juist. Die kun je naast de diff leggen: staat er een Engelse taak, dan is de regel gebroken.",
+          no: "Nog niet. Kies de regel die je met ja of nee kunt nakijken."
         },
-        { type: "selfcheck", text: "Ik kan aantonen dat de agent de afspraak volgde en dat ik het resultaat zelf tegen de bron controleerde." }
+        { type: "selfcheck", text: "Mijn aangepaste AGENTS.md is gecommit en mijn journal heeft er een besluit over." }
       ]
     }
   };

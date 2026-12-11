@@ -14,19 +14,20 @@ SCORM 1.2-pakket voor hoofdstuk 8 van de cursus *Productief werken met AI* (eers
 | `package/assets/scormApi.js` | SCORM 1.2-wrapper met lokale preview-modus zonder LMS. |
 | `package/assets/engine.js` | Gedeelde motor: navigatie, controlepunten, opslag, XP en badges. |
 | `package/assets/content.js` | Inhoud van hoofdstuk 8. |
-| `package/downloads/mijnAgentsRepo.zip` | `AGENTS.md`, `journal/2026-12.md` en `prompts/samenvatten.md`. |
+| `package/downloads/mijnAgentsRepo.zip` | Map `mijnAgentsRepo` met `AGENTS.md`, `journal/2026-12.md` en `prompts/samenvatten.md`. |
+| `package/downloads/lesnotitiesProject.md` | Fictieve notitie voor de uitdaging. |
 | `package/downloads/vaultAgents.md` | Template voor `miniVaultOefening/AGENTS.md`. |
 
-De bestaande cursusbestanden in `Ch8/` zijn niet gewijzigd. De gedeelde template en motor in `scorm/` zijn niet gewijzigd. Dit pakket staat in `Ch8/scorm/`.
+Herwerkt in december 2026 volgens `docs/ontwerpregels.md`. De gedeelde template en motor in `scorm/` zijn niet gewijzigd.
 
 ## Inhoud
 
-- Alle elf stappen uit `Ch8/leerpad.md`, in dezelfde volgorde, met de prompts, waarschuwingen en controlepunten.
-- Elke stap heeft minstens één interactief controlepunt: `single`, `multi`, `number`, `choiceReason`, `text` of `selfcheck`.
-- Elke stap geeft `xp: 10` en een badge. De eindcontrole geeft `xp: 50` en een badge.
-- Vier inline SVG-schema's met `role="img"`, `title` en `desc`: de twee repo's, de instructieniveaus, het append-only journal en de testlus. Geen externe afbeeldingen.
-- Kopieerbare blokken via `SCORM_UI.copyBlock`: opdrachten, de `AGENTS.md`-template, de journalnotitie, de prompttemplate, de vaulttemplate, de testprompt en de Git-commando's.
-- Officiële naslaglink naar de OpenAI-documentatie over `AGENTS.md`. Geen externe scripts of AI-API.
+- Zes stappen uit `Ch8/leerpad.md` (stap 1–6) en de uitdaging (stap 7) als eindcontrole. De optionele extra over symlinks staat alleen in het leerpad.
+- Elke stap opent met een **Opdracht**-blok met genummerde handelingen. Uitleg, schema's en templates staan open; alleen hulp bij problemen is ingeklapt.
+- Eén of twee korte controles per stap, geen terugblikquiz. Stap 6 vraagt een route (met agent of oefenroute) en toont per route alleen de handelingen voor die route.
+- Uitdaging: één korte opdracht aan de agent, met een voorbereid antwoord met vier bewuste fouten voor de oefenroute. De oplossing staat in `Ch8/referentie/uitdaging/`.
+- Bonus: afspraken sorteren in gedeeld, lokaal en eenmalig.
+- Drie inline SVG-schema's met `role="img"`, `title` en `desc`.
 
 ## Importeren in Toledo Ultra
 
@@ -39,7 +40,7 @@ Het pakket meldt:
 
 - `cmi.core.lesson_location`: de laatst bezochte stap.
 - `cmi.suspend_data`: de behaalde controlepunten, antwoorden, XP, badges en de hervatpositie.
-- `cmi.core.lesson_status`: `incomplete` bij de start en `completed` pas na alle elf controlepunten en de eindcontrole.
+- `cmi.core.lesson_status`: `incomplete` bij de start en `completed` pas na alle zes controlepunten en de uitdaging.
 
 Vrije antwoorden en redenen blijven op het toestel van de student. Ze worden niet in `suspend_data` opgenomen. Alleen een vlag dat een veld is ingevuld, gaat mee voor de voortgang.
 
@@ -53,15 +54,15 @@ Open `package/index.html` rechtstreeks in een browser. Zonder LMS-API verschijnt
 ## Lokaal uitgevoerde controles
 
 - **Build:** `sh scorm/build.sh Ch8/scorm ch8PersoonlijkeAgentsRepo "Een persoonlijke AGENTS-repo" ch8PersoonlijkeAgentsRepoScorm.zip` is uitgevoerd. De zip bevat `imsmanifest.xml` in de hoofdmap.
-- **Manifest:** XML is welgevormd; één organisatie, één SCO en de twee downloadbestanden zijn opgenomen. Er is geen XSD-validator beschikbaar in de werkomgeving, dus de XSD-validatie zelf is niet uitgevoerd.
+- **Manifest:** XML is welgevormd; één organisatie, één SCO en de drie downloadbestanden zijn opgenomen. Er is geen XSD-validator beschikbaar in de werkomgeving, dus de XSD-validatie zelf is niet uitgevoerd.
 - **Startpagina en scripts:** `node scorm/test/run.js Ch8/scorm/package` slaagt (PASS). De startpagina laadt zonder JavaScript-fouten in jsdom.
-- **Volledige doorloop:** alle elf stappen en de eindcontrole zijn automatisch beantwoord; het voltooiingsscherm verschijnt en `cmi.core.lesson_status` wordt `completed`.
+- **Volledige doorloop:** alle zes stappen en de eindcontrole zijn automatisch beantwoord; het voltooiingsscherm verschijnt en `cmi.core.lesson_status` wordt `completed`.
 - **Controlepunten:** een fout antwoord geeft bruikbare feedback en laat een herkansing toe; een juist antwoord na herkansing wordt aanvaard.
 - **Voltooiing:** `lesson_status` wordt pas `completed` na de eindcontrole. Tussentijds afsluiten en hervatten op de opgeslagen stap werkt, met behoud van afgeronde controlepunten.
 - **Gamification:** elke stap geeft XP en een badge; de topbalk toont XP, niveau en de reeks juiste antwoorden. De zijbalk toont badges en prestaties. XP, reeks en badges staan in `suspend_data`, maar er wordt geen LMS-score gerapporteerd.
-- **Spellaag:** de startpagina heeft een missiekaart met doelen en statistieken. De motor geeft bonus-XP voor een reeks van vijf, een eerste poging en een perfecte stap, toont confetti en een level-upmelding. De optionele baasuitdaging op de eindcontrole heeft een eigen badge en gebruikt `order`-, `match`- en `single`-opdrachten.
+- **Spellaag:** de startpagina heeft een missiekaart met doelen en statistieken. De motor geeft bonus-XP voor een reeks van vijf, een eerste poging en een perfecte stap, toont confetti en een level-upmelding. De optionele bonus heeft een eigen badge en gebruikt een `bucket`-opdracht.
 - **Privacy:** vrije tekst en redenen komen niet in `suspend_data` terecht.
-- **Downloads:** `mijnAgentsRepo.zip` bevat de drie startbestanden; `vaultAgents.md` is los beschikbaar.
+- **Downloads:** `mijnAgentsRepo.zip` bevat de map met de drie startbestanden; `vaultAgents.md` en `lesnotitiesProject.md` zijn los beschikbaar.
 - **Toegankelijkheid:** toetsenbordbediening, zichtbare focus en feedback met tekstlabels (Goed / Nog niet) naast kleur.
 
 ## Nog te controleren in Toledo
@@ -69,8 +70,8 @@ Open `package/index.html` rechtstreeks in een browser. Zonder LMS-API verschijnt
 - [ ] Import als SCORM 1.2 in een proefcursus en bevestig dat één SCO verschijnt.
 - [ ] Start, hervat na een onderbreking en voltooi het pakket in de LMS-omgeving.
 - [ ] Controleer dat de voltooiing op SCORM-status staat en dat er geen score wordt verwacht.
-- [ ] Test beide downloads (`mijnAgentsRepo.zip` en `vaultAgents.md`) vanuit het LMS.
-- [ ] Controleer de weergave van de vier SVG-schema's en de kopieerknoppen in de gebruikte browser.
+- [ ] Test de drie downloads vanuit het LMS.
+- [ ] Controleer de weergave van de drie SVG-schema's en de kopieerknoppen in de gebruikte browser.
 - [ ] Controleer of de officiële naslaglink naar `learn.chatgpt.com` bereikbaar is of geblokkeerd wordt door het netwerk van de instelling.
 
 ## Open punten

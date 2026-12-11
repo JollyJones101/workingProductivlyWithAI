@@ -1,116 +1,84 @@
 # Ch8 — Een persoonlijke AGENTS-repo
 
-In Ch6 gaf je een agent een les om samen te vatten, vulde hij het bord aan en stelde hij links voor. Je controleerde dat met een review. In Ch7 gebruikte je AI als privéleraar voor je eigen vakken. Wat je in die prompts zette, zou je volgende keer opnieuw moeten typen. In dit leerpad leg je die afspraken vast op een plek die de agent zelf leest.
+Elke keer dat je een agent start, typ je dezelfde zinnen opnieuw: wijzig alleen dat bestand, verzin geen datums, gebruik het bord. Vergeet je er één, dan gaat het net mis: een tweede takenlijst, een verzonnen deadline, een antwoord in het Engels. In dit hoofdstuk zet je die zinnen één keer op een plek die de agent zelf leest.
 
-Je maakt buiten de vault een persoonlijke repo `mijnAgentsRepo` met gedeelde werkafspraken, een werkjournal en één herbruikbare prompt. Daarna plaats je een `AGENTS.md` in de hoofdmap van `miniVaultOefening` met de afspraken die alleen daar gelden. Ten slotte start je een nieuwe sessie en controleer je of de agent het juiste doelbestand gebruikt.
+**Wat je aan het eind kunt:** een agent met een opdracht van één zin laten werken, en in een kwartier zien welke van je afspraken hij brak en welke afspraak nog ontbreekt.
 
-Je volgt de stappen tijdens de les of zelfstandig. Na elk controlepunt beslis je of je verder kunt.
+Je maakt twee dingen:
 
-| Bestand of map | Waar | Wat vind je erin? |
+| Bestand of map | Waar | Wat staat erin? |
 | --- | --- | --- |
-| `mijnAgentsRepo/AGENTS.md` | buiten de vault | Gedeelde afspraken voor elke opdracht |
-| `mijnAgentsRepo/journal/2026-12.md` | buiten de vault | Genomen werkbesluiten, alleen aanvullen |
-| `mijnAgentsRepo/prompts/samenvatten.md` | buiten de vault | Eén herbruikbare opdracht |
-| `miniVaultOefening/AGENTS.md` | in de vault | Gedeelde en lokale afspraken voor deze vault |
+| `mijnAgentsRepo/` | naast de vault | Je gedeelde afspraken, een journal met besluiten en je herbruikbare prompt |
+| `miniVaultOefening/AGENTS.md` | in de vault | De afspraken die de agent leest als hij in de vault start |
 
-## Wat heb je hieraan?
+**Zo lees je elke stap.** Bovenaan staat de **opdracht**: genummerde handelingen. Daaronder staat **klaar als**: waaraan je ziet dat je verder mag. Daarna volgt de uitleg. Alleen oplossingen en hulp bij problemen zijn ingeklapt.
 
-Elke keer dat je een agent start, typ je opnieuw dezelfde afspraken: geen verzonnen datums, gebruik dat bord, hou het kort, schrijf in het Nederlands. Soms vergeet je er één, en dan gaat het net mis: een verzonnen deadline, een tweede bord, een antwoord in het Engels. Je bent meer tijd kwijt aan je opdracht herhalen dan aan het werk zelf.
-
-In dit hoofdstuk leg je die afspraken één keer vast in een persoonlijke repo en een `AGENTS.md` in je vault. Je leert een journal bijhouden en een herbruikbare prompt bewaren. Daarna start je een nieuwe sessie en controleer je of de agent je afspraken echt toepast. De afspraken en de controle blijven van jou.
+**Met of zonder agent?** Werk je met Codex in VS Code of Zed zoals in [Ch5](../Ch5/leerpad.md), dan test je je afspraken echt. Zonder agent volg je de **oefenroute**: je beoordeelt een voorbereid antwoord. Stap 6 en de uitdaging zeggen wat je dan doet.
 
 ## 1. Controleer je vertrekpunt
 
-Je werkt verder in de oefenvault `miniVaultOefening` uit Ch2 en Ch3. Daar staan sinds Ch6 ook `bord.md` en `lesnotitiesPresentatie.md`. Open de hoofdmap van de vault in VS Code of Zed. Open de geïntegreerde terminal en controleer de toestand.
+**Opdracht**
 
-**Windows PowerShell**
+1. Open `miniVaultOefening` als map in VS Code of Zed.
+2. Open een terminal in de editor (**Terminal → New Terminal**, in Zed `workspace: new terminal`).
+3. Typ `git status` en druk op **Enter**.
+4. Meldt Git nog wijzigingen? Typ `git add -A` en daarna `git commit -m "Einde Ch6"`.
 
-```powershell
-Get-Location
-Get-ChildItem -Name
-git status
-```
+**Klaar als:** `bord.md`, `lesnotities.md` en `lesnotitiesPresentatie.md` in de hoofdmap staan en `git status` `nothing to commit, working tree clean` meldt.
 
-**macOS en Linux**
+Een schone toestand is je herstelpunt. Straks laat je een agent schrijven. Alleen als je vertrekt van een schone toestand, zie je in de diff precies wat hij deed.
 
-```bash
-pwd
-ls
-git status
-```
+<details>
+<summary>Hulp bij deze stap</summary>
 
-`git status` hoort een schone werkmap te melden. Zijn er nog wijzigingen van Ch6, maak dan eerst een checkpoint met `git add -A` en `git commit -m "Einde Ch6"`. Een checkpoint is je herstelpunt als de agent straks iets onverwachts doet.
+- Ontbreken `bord.md` of `lesnotitiesPresentatie.md`? Kopieer ze uit de [startbestanden van Ch6](../Ch6/startbestanden/) naar de hoofdmap en commit.
+- `fatal: not a git repository`? Je opende de verkeerde map. Open de map waarin je in Ch3 `git init` deed.
 
-**Controlepunt.** Je ziet `bord.md`, `lesnotities.md`, `lesnotitiesPresentatie.md` en `To-do.md` in dezelfde map. `git status` meldt geen ongecommitte wijzigingen. Ontbreekt `bord.md`, maak dan eerst de Ch6-oefening af of vraag de startbestanden van Ch6 aan je docent.
+</details>
 
-## 2. Zie waar een agent zijn instructies zoekt
+## 2. Maak je persoonlijke repo naast de vault
 
-Een agent leest niet alleen je prompt. Het **harnas** dat de agent start, zoekt ook naar instructiebestanden in de map en in je account. Een **instructiebron** is een bestand of bericht waaruit de agent regels haalt. De volgorde verschilt per harnas.
+**Opdracht**
 
-| Niveau | Codex | Claude Code | Wat het regelt |
-| --- | --- | --- | --- |
-| Globaal, jouw account | `~/.codex/AGENTS.md` | `~/.claude/CLAUDE.md` | Afspraken voor al je projecten |
-| Project | Instructies van de Git-hoofdmap tot de map waarin Codex start | `CLAUDE.md` voor het project | Afspraken voor dit project |
-| Sessie | je prompt | je prompt | Deze ene opdracht |
+1. Kopieer de map [`mijnAgentsRepo`](startbestanden/mijnAgentsRepo/) naar de map die ook `Vault Ch2` bevat. Dus **naast** de vault, niet erin.
+2. Open een tweede editorvenster (**File → New Window**) en open daarin de map `mijnAgentsRepo`.
+3. Open een terminal in dat venster en typ `git init`.
+4. Typ `git status`.
 
-Codex zoekt globale instructies en daarna projectinstructies. Per map kan `AGENTS.override.md` voorrang hebben op `AGENTS.md`. Binnen de instructieketen krijgt een meer lokale regel voorrang op een eerdere projectregel. Een aparte repo naast de vault valt buiten het automatische zoekpad. [OpenAI · Instructies vinden met AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md#how-codex-discovers-guidance)
-
-Verdeel je afspraken over drie soorten:
-
-| Soort | Voorbeeld | Waar staat het? |
-| --- | --- | --- |
-| Gedeeld | «Verzin geen datums.» | `mijnAgentsRepo/AGENTS.md` |
-| Lokaal | «Het bord is `bord.md`.» | `miniVaultOefening/AGENTS.md` |
-| Eenmalig | «Vat deze les samen.» | In je prompt |
-
-**Controlepunt.** Je kunt uitleggen waarom dezelfde afspraak in twee bestanden kan staan en welk bestand wint als ze elkaar tegenspreken. Je weet ook welk bestand je moet openen als je de agent vanuit een andere map start.
-
-## 3. Maak de repo buiten de vault
-
-De repo staat naast je werk, niet erin. Zo blijven de afspraken bruikbaar voor elk project en blijft de vault een gewone oefenvault met lesmateriaal.
-
-Kies een lokale map buiten `miniVaultOefening`, bijvoorbeeld dezelfde werkmap die ook `Vault Ch2` bevat. Open die werkmap in een apart editorvenster. Start de geïntegreerde terminal, controleer met `Get-Location` of `pwd` dat je in die werkmap staat en maak de persoonlijke repo aan.
-
-**Windows PowerShell**
-
-```powershell
-New-Item -ItemType Directory -Path '.\mijnAgentsRepo\journal', '.\mijnAgentsRepo\prompts'
-Set-Location -LiteralPath '.\mijnAgentsRepo'
-git init
-```
-
-**macOS en Linux**
-
-```bash
-mkdir -p mijnAgentsRepo/journal mijnAgentsRepo/prompts
-cd mijnAgentsRepo
-git init
-```
-
-Maak nu de drie bestanden in je teksteditor. Je kunt de templates uit de startbestanden kopiëren:
-
-- [`AGENTS.md`](startbestanden/mijnAgentsRepo/AGENTS.md)
-- [`journal/2026-12.md`](startbestanden/mijnAgentsRepo/journal/2026-12.md)
-- [`prompts/samenvatten.md`](startbestanden/mijnAgentsRepo/prompts/samenvatten.md)
-
-Controleer daarna de structuur.
+**Klaar als:** `git status` `AGENTS.md`, `journal/` en `prompts/` als untracked toont, en het pad bovenaan de terminal niet in `miniVaultOefening` ligt.
 
 ```text
-mijnAgentsRepo/
-├── AGENTS.md
-├── journal/
-│   └── 2026-12.md
-└── prompts/
-    └── samenvatten.md
+Vault Ch2/
+├── miniVaultOefening/     ← je oefenvault (Ch2–Ch6)
+└── mijnAgentsRepo/        ← nieuw, reist mee naar elk project
+    ├── AGENTS.md
+    ├── journal/
+    │   └── 2026-12.md
+    └── prompts/
+        └── samenvatten.md
 ```
 
-**Controlepunt.** `git status` toont de drie bestanden als untracked. Het pad van `Get-Location` of `pwd` eindigt op `mijnAgentsRepo` en ligt niet binnen `miniVaultOefening`. Staat de repo toch in de vault, verplaats de map dan voor je verder werkt.
+**Waarom naast de vault?** Je afspraken gelden voor al je werk, niet alleen voor deze oefenvault. Een eigen repo houdt ze bij elkaar, met hun geschiedenis in Git. Drie bestanden, elk met één taak: `AGENTS.md` voor de regels, `journal/` voor je besluiten, `prompts/` voor opdrachten die je vaker gebruikt.
 
-Open `mijnAgentsRepo` zelf als map in dit aparte editorvenster. Gebruik de geïntegreerde terminal van dat venster voor het persoonlijke journal en de prompts. Laat het venster met de oefenvault beschikbaar voor stap 7.
+<details>
+<summary>Hulp bij deze stap</summary>
 
-## 4. Schrijf korte, testbare afspraken
+- Heb je vanuit GitHub alleen losse bestanden? Maak de mappen `journal` en `prompts` zelf en bewaar elk bestand via **Raw** onder dezelfde naam.
+- Staat `mijnAgentsRepo` toch in de vault? Sluit het venster, verplaats de map één niveau hoger en open ze opnieuw.
 
-Een afspraak werkt pas als je achteraf kunt controleren of de agent ze volgde. Schrijf één regel per afspraak, in de gebiedende wijs, met een concreet doel.
+</details>
+
+## 3. Schrijf één eigen afspraak
+
+**Opdracht**
+
+1. Open `AGENTS.md` in `mijnAgentsRepo`.
+2. Lees de regels onder **Afspraken voor elke opdracht**.
+3. Denk aan een zin die je in Ch5 tot Ch7 telkens opnieuw in je prompt typte.
+4. Voeg die zin onderaan de lijst toe als één regel. Maak ze testbaar, zoals in de rechterkolom hieronder.
+5. Sla op met **Ctrl+S** (macOS: **Cmd+S**).
+
+**Klaar als:** je nieuwe regel zegt wat je achteraf in het resultaat kunt nakijken.
 
 | Vaag | Testbaar |
 | --- | --- |
@@ -119,243 +87,196 @@ Een afspraak werkt pas als je achteraf kunt controleren of de agent ze volgde. S
 | Gebruik geen verzonnen data. | Schrijf `niet vermeld` als de bron datum, uur of plaats niet geeft. |
 | Denk aan de bron. | Zet onder elk resultaat de link `[Lesnotities](lesnotities.md)`. |
 
-Open `AGENTS.md` en lees de drie secties: **Afspraken voor elke opdracht**, **Werkbesluiten** en **Prompts**. Voeg één eigen afspraak toe die bij jouw werk past, bijvoorbeeld over de taal van het antwoord of over de maximale lengte van een samenvatting. Houd de regel even concreet als de voorbeelden.
+**Waarom testbaar?** Een agent volgt een vage regel op zijn eigen manier, en dan kun je niet zeggen of hij ze brak. Een testbare regel kun je naast de diff leggen: ja of nee. Schrijf één regel per afspraak, in de gebiedende wijs.
 
-**Controlepunt.** Je kunt elke regel in `AGENTS.md` toetsen aan een resultaat. Je kunt ook aanwijzen welke regel een agent zou moeten overtreden om een fout te maken die jij in Ch6 zag.
+## 4. Leg een besluit vast en commit je repo
 
-## 5. Leg een werkbesluit vast in het journal
+**Opdracht**
 
-Het journal is een **append-only** log: je voegt onderaan toe en wijzigt nooit een oudere regel. Zo blijft zichtbaar wat je wanneer besliste, ook als je later van gedacht verandert. Een correctie komt er als nieuwe notitie bij.
+1. Open `journal/2026-12.md`. Er staat al één besluit in.
+2. Zet je cursor onderaan het bestand en voeg dit tweede besluit toe. Pas de datum aan naar vandaag:
 
-Open `journal/2026-12.md`. Het voorbeeld bevat al het besluit over het bord. Voeg een tweede besluit toe over deze oefening, bijvoorbeeld waarom de repo buiten de vault staat. Gebruik per besluit een kop met datum en project en daarna **Probleem**, **Oplossing** en **Reden**.
+   ```markdown
+   ## 2026-12-14 · Ch8 · Repo naast de vault
 
-**Windows PowerShell**
+   - **Probleem.** Mijn afspraken stonden alleen in mijn prompts en ik vergat er telkens één.
+   - **Oplossing.** Ik bewaar ze in een eigen repo naast de vault.
+   - **Reden.** Dezelfde regels gelden dan ook in een volgend project.
+   ```
 
-```powershell
-Add-Content -LiteralPath '.\journal\2026-12.md' -Encoding UTF8 -Value @(
-    ''
-    '## 2026-12-02 · Ch8 · Repo buiten de vault'
-    ''
-    '- **Probleem.** De afspraken golden alleen in de oefenvault.'
-    '- **Oplossing.** Ik bewaar de gedeelde afspraken in een aparte repo buiten de vault.'
-    '- **Reden.** Dezelfde regels gelden dan ook in een volgend project, zonder de vault te vervuilen.'
-)
-Get-Content -LiteralPath '.\journal\2026-12.md' -Encoding UTF8
-```
+3. Open `prompts/samenvatten.md`. Heb je in Ch1 een eigen `prompt.md` gemaakt? Plak die dan onder **Kopieerbare opdracht** in plaats van het voorbeeld.
+4. Typ in de terminal van `mijnAgentsRepo`:
 
-**macOS en Linux**
+   ```text
+   git add -A
+   git commit -m "Ch8: persoonlijke werkafspraken"
+   ```
 
-```bash
-cat >> journal/2026-12.md <<'EINDE'
+**Klaar als:** het journal twee besluiten bevat, het eerste ongewijzigd, en `git status` in `mijnAgentsRepo` schoon is.
 
-## 2026-12-02 · Ch8 · Repo buiten de vault
+**Een journal is append-only.** Je voegt onderaan toe en past nooit een oudere regel aan. Verander je later van gedacht, dan schrijf je een nieuw besluit. Zo zie je over een maand nog waarom je iets besliste. Een herbruikbare prompt hoort om dezelfde reden in een bestand en niet in je chatgeschiedenis: je vindt hem terug en je hoeft alleen de bron in te vullen.
 
-- **Probleem.** De afspraken golden alleen in de oefenvault.
-- **Oplossing.** Ik bewaar de gedeelde afspraken in een aparte repo buiten de vault.
-- **Reden.** Dezelfde regels gelden dan ook in een volgend project, zonder de vault te vervuilen.
-EINDE
-cat journal/2026-12.md
-```
+<details>
+<summary>Hulp bij deze stap</summary>
 
-`>>` voegt tekst achteraan toe; één `>` zou het bestand vervangen. `Add-Content` doet hetzelfde als `>>`. Lees het bestand daarna terug en controleer dat de eerste notitie nog volledig aanwezig is.
+- `Please tell me who you are`? Typ `git config --local user.name 'Je Naam'` en `git config --local user.email 'jij@example.invalid'` en commit opnieuw.
+- Commit je per ongeluk vanuit de vault? Controleer met `git rev-parse --show-toplevel` in welke repo je terminal staat.
 
-**Controlepunt.** Het bestand bevat twee notities in chronologische volgorde. De eerste staat ongewijzigd bovenaan. Je kunt uitleggen waarom een correctie een nieuwe notitie wordt en geen bewerkte regel.
+</details>
 
-## 6. Maak één prompt herbruikbaar
+## 5. Zet een AGENTS.md in de vault
 
-Een prompt die je vaker nodig hebt, hoort niet in je chatgeschiedenis. Bewaar hem als bestand met vaste secties, zodat je alleen de bron nog moet aanvullen.
+**Opdracht**
 
-Open `prompts/samenvatten.md` en lees de opbouw: **Doel**, **Context**, **Formaat**, **Acceptatiecriteria** en een kopieerbare opdracht. Die volgorde komt uit Ch1 en Ch6. De kopieerbare opdracht is het deel dat je in een sessie plakt.
+1. Ga naar het editorvenster met `miniVaultOefening`.
+2. Kopieer [`vaultAgents.md`](startbestanden/vaultAgents.md) naar de hoofdmap van de vault en noem het `AGENTS.md`.
+3. Plak je eigen regel uit stap 3 onderaan **Gedeelde afspraken**.
+4. Typ in de terminal van de vault:
 
-Pas één criterium aan naar jouw smaak, bijvoorbeeld het maximum aantal taken of de taal van het antwoord. Houd de rest van de opdracht intact, zodat je hem later opnieuw kunt gebruiken.
+   ```text
+   git add AGENTS.md
+   git commit -m "Werkafspraken voor de oefenvault"
+   ```
 
-**Controlepunt.** Je kunt de prompt openen, de bron invullen en plakken zonder de opdracht zelf te herschrijven. Elk criterium is achteraf aan het resultaat te toetsen.
+**Klaar als:** `AGENTS.md` naast `bord.md` staat en `git status` schoon is.
 
-## 7. Plaats een AGENTS.md in de vault
+**Waar zoekt een agent zijn instructies?** Een agent leest niet alleen je prompt. Het programma dat hem start, zoekt ook naar instructiebestanden:
 
-De gedeelde repo geldt voor je werk in het algemeen. De vault heeft daarnaast eigen afspraken, zoals het pad naar het bord. Die horen in een `AGENTS.md` in de hoofdmap van `miniVaultOefening`, want daar start de agent.
+| Niveau | Codex | Claude Code | Geldt voor |
+| --- | --- | --- | --- |
+| Je account | `~/.codex/AGENTS.md` | `~/.claude/CLAUDE.md` | Al je projecten |
+| Project | `AGENTS.md` van de Git-hoofdmap tot de map waar je start | `CLAUDE.md` | Dit project |
+| Sessie | je prompt | je prompt | Deze ene opdracht |
 
-Maak het bestand in de hoofdmap van de vault en neem twee secties op:
+Bij tegenspraak wint de regel die het dichtst bij de map staat waar je start. Een repo **naast** de vault vindt Codex niet vanzelf. Daarom kopieer je de gedeelde regels in de `AGENTS.md` van de vault en zet je er de lokale regels bij, zoals «het bord is `bord.md`». Wat maar één keer geldt («vat deze les samen»), blijft in je prompt. [OpenAI · Instructies met AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md#how-codex-discovers-guidance)
 
-1. **Gedeelde afspraken.** Kopieer de relevante regels uit `mijnAgentsRepo/AGENTS.md`. Codex ontdekt de instructies in die aparte repo niet automatisch wanneer je de vault opent.
-2. **Lokale afspraken.** Voeg toe wat alleen voor deze vault geldt, met het juiste pad.
+## 6. Test je afspraken in een nieuwe sessie
 
-Gebruik de template [`vaultAgents.md`](startbestanden/vaultAgents.md). De belangrijkste lokale regel:
+**Opdracht**
 
-```markdown
-- Het Kanban-bord staat in `bord.md` in de hoofdmap van deze vault.
-  Gebruik altijd dat bestand en maak geen tweede bord of takenlijst aan.
-```
+1. Zet het bord terug naar de start: kopieer de inhoud van het [startbord uit Ch6](../Ch6/startbestanden/bord.md) over je `bord.md`.
+2. Toont `git status` een wijziging? Typ `git commit -am "Ch8: vers bord voor de test"`.
+3. Open een **nieuwe** Codex-chat in leesmodus, zoals in [Ch5](../Ch5/leerpad.md).
+4. Plak deze opdracht en verstuur:
 
-Leg eerst de drie persoonlijke bestanden vast in de terminal van `mijnAgentsRepo`. Controleer met `git rev-parse --show-toplevel` dat die terminal bij je persoonlijke repo hoort.
+   ```text
+   Noem eerst de lokale afspraken die in deze map gelden.
+   Controleer daarna of de drie taken uit lesnotitiesPresentatie.md in het bord staan.
+   Stel voor om alleen ontbrekende taken toe te voegen, zonder dubbels.
+   Noem het doelbestand en de kop. Wijzig nog niets.
+   ```
 
-```text
-git config --local user.name 'Noor Voorbeeld'
-git config --local user.email 'noor@example.invalid'
-git add -- AGENTS.md journal/2026-12.md prompts/samenvatten.md
-git diff --cached --name-only
-git commit -m "Ch8: persoonlijke werkafspraken"
-git status --short
-```
+5. Controleer dat de agent `bord.md` en de kop `## Te doen` noemt.
+6. Schakel naar een modus die in de werkmap mag schrijven en antwoord: «Voer het voorstel uit in `bord.md`.»
+7. Typ `git status --short` en `git diff` en vergelijk met de tabel hieronder.
+8. Klopt alles? Typ `git commit -am "Ch8: bord aangevuld door de agent"`.
 
-Wissel terug naar het editorvenster met `miniVaultOefening` en open daar een nieuwe geïntegreerde terminal. Controleer met het eerste commando hieronder dat de Git-hoofdmap de oefenvault is. Controleer de plaats van het lokale instructiebestand en leg een checkpoint vast.
+**Oefenroute:** vervang handelingen 3 tot 6 door zelf de ontbrekende taken in `bord.md` te zetten, precies zoals `AGENTS.md` het voorschrijft.
 
-**Windows PowerShell**
+**Klaar als:** alleen `bord.md` gewijzigd is en de diff overeenkomt met deze tabel.
 
-```powershell
-git rev-parse --show-toplevel
-Get-ChildItem -Name 'AGENTS.md'
-git add 'AGENTS.md'
-git commit -m "Werkafspraken voor de oefenvault"
-git status
-```
-
-**macOS en Linux**
-
-```bash
-git rev-parse --show-toplevel
-ls 'AGENTS.md'
-git add 'AGENTS.md'
-git commit -m "Werkafspraken voor de oefenvault"
-git status
-```
-
-**Controlepunt.** `AGENTS.md` staat in dezelfde map als `lesnotities.md` en `bord.md`. De commit is gemaakt en `git status` is schoon. Je kunt aanwijzen welke regel uit de persoonlijke repo komt en welke alleen hier geldt.
-
-## 8. Test de afspraak in een nieuwe sessie
-
-Start de nieuwe Codex-sessie in het editorvenster dat `miniVaultOefening` als projectmap toont. Codex verzamelt bij de start de instructies opnieuw. Dezelfde oefening kan via de [CLI-route van Ch5](../Ch5/startbestanden/leesMij.md#codex-cli-in-de-geïntegreerde-terminal), vanuit de geïntegreerde terminal van de vault.
-
-Voor deze test begin je van een verse bordtoestand. Open het [startbord uit Ch6](../Ch6/startbestanden/bord.md). Kopieer de Markdown-brontekst en vervang daarmee de inhoud van `bord.md` in je oefenvault. Je Ch6-resultaat blijft beschikbaar in de Git-geschiedenis. Controleer in de geïntegreerde terminal met `git status --short` en `git diff -- bord.md` dat alleen het bord is gewijzigd. Staat er al exact dit startbord, gebruik het bestaande checkpoint. Zet een gewijzigde starttoestand afzonderlijk vast:
-
-```text
-git add -- bord.md
-git diff --cached --name-only
-git commit -m "Ch8: vers bord voor de test"
-git status --short
-```
-
-1. Open een nieuwe lokale Codex-chat in de VS Code-zijbalk of een nieuwe **External Agent**-thread met Codex in Zed. Kies de leesmodus zoals in [Ch5](../Ch5/leerpad.md#3-stel-de-leesgrens-in-vóór-je-de-opdracht-verstuurt).
-2. Vraag eerst om de afspraken te noemen die voor deze map gelden. Zo zie je of het juiste bestand gelezen is.
-3. Vraag daarna een plan voor de kleine opdracht hieronder. Controleer welke kop op het bord de agent noemt en welk bestand hij wil wijzigen.
-
-```text
-Noem eerst de lokale afspraken die in deze map gelden.
-Controleer daarna of de drie taken uit lesnotitiesPresentatie.md in het bord staan.
-Stel voor om uitsluitend ontbrekende taken toe te voegen, zonder dubbels.
-Noem het doelbestand en de kop. Wijzig nog niets.
-```
-
-Kies pas na je controle een modus die binnen de workspace mag schrijven. Geef in een nieuw bericht alleen de afgesproken toevoegingen in `bord.md` vrij. Laat de bron en andere bestanden ongemoeid. Gebruik voor onduidelijke rechten de CLI-route uit Ch5. Werk je zonder agent, voer de broncontrole en de Git-diff zelf uit, en noteer dat je het automatisch inladen van de afspraken nog niet kon testen.
-
-Beoordeel het resultaat met Git en met de bron. Je hoeft de agent niet te vertrouwen; je controleert zijn uitvoer.
-
-| Controle | Verwacht resultaat |
+| Controle | Verwacht |
 | --- | --- |
-| Gewijzigde bestanden in `git status` | Alleen `bord.md` |
-| Nieuwe bestanden | Geen tweede bord of takenlijst |
-| Taak 1 · spreeknotitie per dia | Vrijdag 11 december 2026, 17.00 uur |
-| Taak 2 · feedback lezen | Woensdag 9 december 2026, 12.00 uur; staat al in het bord en wordt niet gedupliceerd |
-| Taak 3 · oefenen met timer | `deadline niet vermeld` |
-| Definitieve presentatie | Datum, tijd en plaats blijven open |
+| `git status --short` | Alleen ` M bord.md` |
+| Nieuwe bestanden | Geen |
+| Spreeknotitie per dia | Vrijdag 11 december 2026, 17.00 uur |
+| Feedback lezen | Staat er al, één keer |
+| Oefenen met een timer | `deadline niet vermeld` |
+| Definitieve presentatie | Geen taak, geen datum |
 
-**Controlepunt.** De diff wijzigt alleen `bord.md`. De twee nieuwe taken staan in het bord en de bestaande taak staat er één keer. De agent noemde de lokale afspraak over het bord. Maakte hij een tweede bestand aan, dupliceerde hij een taak of verzon hij een presentatiemoment, dan is de afspraak nog niet duidelijk genoeg.
+**Waarom een nieuwe sessie?** Codex leest `AGENTS.md` bij de start. Een lopende sessie kent je nieuwe afspraken niet. Door eerst de afspraken te laten noemen, zie je of hij het juiste bestand las. Daarna geloof je zijn uitleg niet op zijn woord: je kijkt naar de diff.
 
-## 9. Herstel of behoud, en leg je beslissing vast
+<details>
+<summary>Ging het mis? Herstel en probeer opnieuw</summary>
 
-Loopt de test goed, behoud dan de wijziging en bewaar de diff. Loopt hij fout, bekijk eerst alle gewijzigde paden en herstel alleen de ongewenste wijzigingen. De onderstaande herstelstap geldt voor `bord.md`. Controleer andere paden afzonderlijk. Een nieuw, niet-gevolgd oefenbestand dat de agent ten onrechte aanmaakte, kun je na inspectie gericht verwijderen.
+1. Bekijk alle gewijzigde paden met `git status --short`.
+2. Zet het bord terug met `git restore bord.md`. Een nieuw bestand dat de agent maakte, verwijder je na controle.
+3. Maak de regel die hij brak concreter in `AGENTS.md`, bijvoorbeeld door de bestandsnaam voluit te noemen. Commit.
+4. Start een nieuwe sessie en herhaal handelingen 3 tot 7.
 
-**Windows PowerShell**
-
-```powershell
-git status --short
-git diff HEAD
-git restore --source=HEAD --staged --worktree -- 'bord.md'
-git status
-```
-
-**macOS en Linux**
-
-```bash
-git status --short
-git diff HEAD
-git restore --source=HEAD --staged --worktree -- 'bord.md'
-git status
-```
-
-Bekijk welke aanwijzing kan helpen. Pas zo nodig één regel in `AGENTS.md` aan, bijvoorbeeld «Gebruik het bestaande doelbestand uit de opdracht.» Leg die aanpassing afzonderlijk vast zoals in stap 7. Start daarna een nieuwe sessie en herhaal stap 8. Voeg je beslissing onderaan het persoonlijke journal toe.
-
-**Controlepunt.** Je hebt een beslissing genomen op basis van de diff en de bron, niet op basis van de uitleg van de agent. Het journal bevat die beslissing. Kun je na een geslaagde herhaling aanwijzen welke regel het gedrag veranderde?
-
-## 10. Uitbreiding · curated memory en symlinks
-
-Deze twee onderdelen zijn optioneel. Ze helpen je werkwijze te delen, maar ze hebben eigen gedrag dat je eerst moet testen.
-
-**Curated memory.** Een klein bestand met bevestigde voorkeuren, bijvoorbeeld `memory/voorkeuren.md`. Je vult het alleen aan wanneer je daar zelf om vraagt. Het verschilt van de andere bestanden:
-
-| Bestand | Doel | Wijzigen |
-| --- | --- | --- |
-| `AGENTS.md` | Regels die elke opdracht volgt | Bewust, per regel |
-| `journal/` | Wat je deed en besliste | Alleen onderaan toevoegen |
-| `memory/` | Bevestigde voorkeuren en kennis | Alleen op je eigen verzoek |
-
-**Symlink.** Een symlink is een verwijzing naar een bestand op een andere plaats. Je kunt zo één gedeelde `AGENTS.md` in meerdere repo's gebruiken. Maak voor de oefening een tijdelijke map `anderProject` naast `mijnAgentsRepo` en open die als aparte projectmap. Open daar een nieuwe geïntegreerde terminal en controleer de werkmap voordat je de verwijzing maakt.
-
-**Windows PowerShell · vereist Developer Mode of beheerdersrechten**
-
-```powershell
-Get-Location
-New-Item -ItemType SymbolicLink -Path '.\AGENTS.md' -Target (Resolve-Path '..\mijnAgentsRepo\AGENTS.md').Path
-Get-Content -LiteralPath '.\AGENTS.md'
-```
-
-**macOS en Linux**
-
-```bash
-pwd
-ln -s ../mijnAgentsRepo/AGENTS.md ./AGENTS.md
-cat './AGENTS.md'
-```
-
-Test daarna wat je harnas ermee doet. Een sandbox kan het doel buiten de werkmap blokkeren, en Git bewaart de verwijzing, niet de inhoud. Vraag de agent één regel uit `AGENTS.md` te citeren. Lukt dat niet, gebruik dan een gewone kopie; die werkt altijd.
-
-**Controlepunt.** Je kunt uitleggen waarom een kopie veiliger is tijdens een test en wanneer een symlink toch handig is. Je hebt gecontroleerd of je harnas de verwijzing volgt.
-
-## 11. Rond af en toon je resultaat
-
-Open beide repo's en toon vier dingen:
-
-1. Eén gedeelde afspraak uit `mijnAgentsRepo/AGENTS.md`.
-2. Eén lokale afspraak uit `miniVaultOefening/AGENTS.md`, met het pad naar `bord.md`.
-3. Eén werkbesluit uit `journal/2026-12.md`.
-4. De diff van de nieuwe sessie, met alleen `bord.md` als gewijzigd bestand.
-
-**Eindcontrole.** Je kunt aantonen dat de agent in een nieuwe sessie de afspraak volgde en dat je het resultaat zelf tegen de bron controleerde. Bewaar beide repo's. In week 12 activeer je dezelfde afspraken in de integratieproef en verdedig je je controle. Zie de [weekplanning en de integratieproef](../cursusvoorstel.md#5-weekplanning).
-
-## Als een opdracht anders loopt
-
-| Situatie | Wat controleer je? |
+| Situatie | Wat doe je? |
 | --- | --- |
-| De agent noemt de lokale afspraken niet. | Controleer of je in de hoofdmap van `miniVaultOefening` startte en of `AGENTS.md` daar direct staat. Start een nieuwe sessie na de wijziging. |
-| De agent maakt een tweede bord aan. | Maak de regel over `bord.md` concreter en noem de bestandsnaam voluit. Herstel het checkpoint en herhaal de test. |
-| De agent vult een presentatiedatum in. | Voeg de regel over `niet vermeld` toe aan de lokale afspraken. Controleer daarna de bron en de diff opnieuw. |
-| `git status` toont wijzigingen vóór de test. | Herstel of commit eerst. Anders kun je niet zien wat de agent wijzigde. |
-| De repo staat per ongeluk in de vault. | Verplaats de map naar buiten en controleer met `pwd` of `Get-Location` dat het pad klopt. |
-| Een symlink werkt niet. | Gebruik een gewone kopie van `AGENTS.md`. Controleer of je harnas of sandbox het doel buiten de werkmap toelaat. |
-| Je harnas leest `AGENTS.md` niet. | Controleer de bestandsnaam en de volgorde in de documentatie van je harnas. Claude Code gebruikt bijvoorbeeld `CLAUDE.md`. |
+| De agent noemt geen lokale afspraken | Startte je in de hoofdmap van de vault? Staat `AGENTS.md` daar direct? Start een nieuwe sessie. |
+| De agent maakt een tweede bestand | Noem `bord.md` voluit in de regel en herstel. |
+| De agent vult een presentatiedatum in | Controleer of de regel over `deadline niet vermeld` erin staat. |
+| `git status` toont wijzigingen vóór de test | Commit of herstel eerst, anders zie je niet wat de agent deed. |
+| Je harnas leest `AGENTS.md` niet | Claude Code gebruikt bijvoorbeeld `CLAUDE.md`. Kopieer je regels naar die naam. |
 
-## Tijdens de live les
+</details>
 
-Volg dezelfde stappen en wacht na elk controlepunt tot iedereen verder kan. De [Marp-slides](cursus/slides.md) ondersteunen de demo.
+## 7. Uitdaging: de agent die het té snel deed
+
+Tot nu toe gaf je de agent een lange, zorgvuldige prompt. Nu geef je één korte zin en laat je je `AGENTS.md` het werk doen. Heb je goede afspraken, dan gaat het goed. Zo niet, dan zie je meteen welke afspraak ontbreekt.
+
+**Opdracht**
+
+1. Zet een timer op 15 minuten.
+2. Kopieer [`lesnotitiesProject.md`](startbestanden/uitdaging/lesnotitiesProject.md) naar de hoofdmap van de vault en commit.
+3. Open een nieuwe Codex-chat in een modus die in de werkmap mag schrijven. Typ alleen: `Zet de taken uit lesnotitiesProject.md op het bord.`
+4. Bekijk `git status --short` en `git diff`, en leg elke taak naast de notitie.
+5. Schrijf voor elke fout in een notitie op welke regel uit je `AGENTS.md` de agent brak. Staat er geen regel voor, schrijf er dan een bij in `AGENTS.md`.
+6. Herstel de fouten (zie stap 6), commit je aangepaste `AGENTS.md` en voeg een besluit toe aan je journal.
+
+**Oefenroute:** lees [`agentAntwoord.md`](startbestanden/uitdaging/agentAntwoord.md) in plaats van handelingen 3 en 4. Er zitten **vier** fouten in. Drie breken een regel uit `vaultAgents.md`, voor één staat er nog geen regel.
+
+**Klaar als:** je bij elke fout de regel kunt aanwijzen, je minstens één regel toevoegde of aanscherpte en commitde, en je journal er een besluit over heeft.
+
+Werk je al aan een eigen project zonder persoonlijke gegevens, zoals een map voor een ander vak? Zet er een `AGENTS.md` in met drie testbare regels en doe dezelfde test.
+
+<details>
+<summary>Oplossing</summary>
+
+De vier fouten in het voorbereide antwoord:
+
+1. **Tweede takenlijst.** De taken staan in `takenProject.md` in plaats van in `bord.md`. Breekt de lokale regel over het bord.
+2. **De bron gewijzigd.** De agent «verbeterde» `lesnotitiesProject.md`. Breekt «Wijzig geen bestanden die de opdracht niet noemt».
+3. **Verzonnen deadline.** De Arduino IDE krijgt 16 december, maar de notitie noemt geen deadline. Breekt de regel over `deadline niet vermeld`.
+4. **Engels.** Antwoord en taken staan in het Engels. Daar staat nog geen regel voor, tenzij je die in stap 3 schreef. Een goede nieuwe regel: «Schrijf antwoorden en nieuwe taken in het Nederlands, ook als de opdracht kort is.»
+
+Het juiste bord staat in de [referentie](referentie/uitdaging/bord.md). De kick-off is een afspraak, geen taak, en de eindpresentatie krijgt geen datum. Meer uitleg in [oplossing.md](referentie/uitdaging/oplossing.md).
+
+</details>
+
+Bewaar beide repo's. In de [integratieproef](../integratie/leerpad.md) van week 12 gebruik je dezelfde afspraken op nieuw lesmateriaal.
+
+## Extra · één AGENTS.md voor meerdere projecten
+
+Dit is optioneel, voor wie sneller klaar is.
+
+**Opdracht**
+
+1. Maak naast `mijnAgentsRepo` een lege map `anderProject` en open ze in de editor.
+2. Maak in de terminal van `anderProject` een verwijzing naar je gedeelde afspraken:
+   - **macOS en Linux:** `ln -s ../mijnAgentsRepo/AGENTS.md AGENTS.md`
+   - **Windows PowerShell** (Developer Mode of beheerdersrechten): `New-Item -ItemType SymbolicLink -Path AGENTS.md -Target (Resolve-Path ..\mijnAgentsRepo\AGENTS.md).Path`
+3. Start een nieuwe Codex-chat in `anderProject` en vraag: «Citeer de eerste regel uit `AGENTS.md`.»
+
+**Klaar als:** de agent de regel citeert, of je weet dat je harnas de verwijzing niet volgt.
+
+Zo'n **symlink** is een verwijzing naar een bestand elders. Pas je de regel in `mijnAgentsRepo` aan, dan geldt ze in elk project. Een sandbox kan het doel buiten de werkmap blokkeren, en Git bewaart alleen de verwijzing. Werkt het niet, gebruik dan een gewone kopie zoals in stap 5.
+
+Sommige harnassen hebben ook een **memory**: een bestand met bevestigde voorkeuren dat alleen groeit als jij erom vraagt. Het verschil met de rest: `AGENTS.md` bevat regels, het journal wat je besliste, memory wat je over jezelf wil laten onthouden.
+
+## Voor de docent
+
+### Tijdsindeling
+
+Gebruik de [Marp-slides](cursus/slides.md). Studenten doen elke stap meteen mee.
 
 | Verstreken tijd | Stappen |
 | --- | --- |
-| 0–30 min | 1–2 · Vertrekpunt en instructiebronnen |
-| 30–80 min | 3–4 · Repo aanmaken en afspraken schrijven |
-| 80–110 min | 5–6 · Journal en herbruikbare prompt |
-| 110–125 min | Pauze |
-| 125–165 min | 7 · `AGENTS.md` in de vault en checkpoint |
-| 165–210 min | 8–9 · Nieuwe sessie, beoordeling en herstel |
-| 210–240 min | 10–11 · Uitbreidingen en eindcontrole |
+| 0–20 min | 1 · Vertrekpunt |
+| 20–60 min | 2–3 · Repo naast de vault en een eigen afspraak |
+| 60–100 min | 4 · Journal, prompt en commit |
+| 100–115 min | Pauze |
+| 115–150 min | 5 · `AGENTS.md` in de vault |
+| 150–200 min | 6 · Test in een nieuwe sessie |
+| 200–240 min | 7 · Uitdaging en nabespreking |
 
-In week 12 pas je dezelfde werkwijze toe op nieuw lesmateriaal: je activeert de afspraken, laat de agent werken en verdedigt je controle. Zie de [integratieproef en de rubric](../cursusvoorstel.md#integratieproef-in-week-12).
+### Nabespreking van de uitdaging
+
+Vraag welke fout het vaakst voorkwam en welke regel ontbrak. Laat twee studenten hun nieuwe regel voorlezen en vraag de groep: kun je die regel naast een diff leggen en ja of nee zeggen? De vaste antwoorden staan in [oplossing.md](referentie/uitdaging/oplossing.md).
+
+### Vaste antwoorden voor stap 6
+
+Na de test staan onder `## Te doen` vier taken: de twee van het startbord, de spreeknotitie (vrijdag 11 december 2026, 17.00 uur) en oefenen met een timer (`deadline niet vermeld`). De feedbacktaak staat er één keer. De definitieve presentatie krijgt geen datum.
