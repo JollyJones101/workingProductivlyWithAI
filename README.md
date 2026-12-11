@@ -45,7 +45,7 @@ Volg het [leerpad](Ch5/leerpad.md) in twee lessen of zelfstandig. Koppel Codex a
 
 ## Ch6 — Geavanceerd prompten en review organiseren
 
-Volg het [leerpad](Ch6/leerpad.md) in twee lessen of zelfstandig. Een uitvoerende agent maakt een studiefiche en werkt het Kanban-bord bij. Een aparte reviewer controleert de bron, het bord en de diff. Jij verifieert elke bevinding en beslist welke correcties meegaan.
+Volg het [leerpad](Ch6/leerpad.md) in twee lessen of zelfstandig. Een uitvoerende agent maakt een studiefiche en werkt het Kanban-bord bij. Een aparte reviewer controleert de bron, het bord en de diff. Jij verifieert elke bevinding en beslist welke correcties meegaan. Je sluit af met een uitdaging: een reviewverslag doorprikken waarin twee bevindingen onterecht zijn en één fout ontbreekt.
 
 - [Ondersteunende Marp-slides](Ch6/cursus/slides.md)
 - [Tweede les, bord en reviewtemplate](Ch6/startbestanden/) en [voorbeeldreview](Ch6/referentie/voorbeeldReview.md)

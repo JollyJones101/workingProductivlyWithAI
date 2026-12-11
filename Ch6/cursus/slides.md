@@ -29,337 +29,139 @@ style: |
 
 <!-- _paginate: false -->
 
-# Geavanceerd prompten en review organiseren
+# Laten uitvoeren, laten reviewen, zelf beslissen
 
-**Hoe laat je een agent meer werk doen zonder zelf de controle te verliezen?**
+**Een reviewer vindt vijf fouten. Twee zijn er geen. Welke?**
 
-<!-- Open met de vraag. In Ch5 was er één agent en één afgebakende wijziging. Vandaag zijn er drie deelresultaten en een tweede, onafhankelijke reviewer. Hou de antwoorden bij voor het slot. -->
+Na deze twee weken weet je dat in vijftien minuten.
+
+<!-- Docent · Ch6/leerpad.md, 8 stappen over twee weken. Kondig de uitdaging van week 10 meteen aan: daar werken studenten naartoe. -->
 
 ---
 
-## Twee weken, twee rollen
+## Twee weken, drie rollen
 
 | Week 9 | Week 10 |
 | --- | --- |
-| Een agent voert uit | Een subagent reviewt |
-| Jij controleert tegen de bron | Jij verifieert en beslist |
+| Een agent **voert uit** | Een tweede agent **reviewt** |
+| Jij controleert tegen de bron | **Jij beslist** |
 
-**Uitvoeren en reviewen zijn aparte opdrachten.**
-
-<!-- Maak de tweedeling meteen duidelijk. Week 9 levert een eerste resultaat en een checkpoint. Week 10 levert een reviewverslag en een onderbouwde correctie. -->
-
----
-
-## Eén les, drie deelresultaten
-
-- **Studiefiche** · de lesinhoud en de taken
-- **Bord** · de taken in Te doen, Bezig en Klaar
-- **Links** · voorstellen naar bestaande notities
-
-**Welk bestand mag de agent telkens wijzigen?**
-
-<!-- Laat studenten eerst de drie resultaten benoemen. Een grotere opdracht wordt pas beheersbaar als je ze opsplitst en per deel een bestand afspreekt. -->
+<!-- De uitvoerder schrijft in twee bestanden, de reviewer leest alleen, de student beslist. -->
 
 ---
 
 ## Begin met een checkpoint
 
 ```bash
-git status --short
 git add lesnotitiesPresentatie.md bord.md reviewPrompt.md
 git commit -m "Ch6: startbestanden toevoegen"
 ```
 
-**Zonder baseline weet je niet wat de agent toevoegde.**
+**Zonder baseline weet je niet wat de agent veranderde.**
 
-<!-- Toon de commit en de propere status. Noteer de korte hash. De reviewer heeft die baseline straks nodig om de diff te lezen. -->
+<!-- Stap 1. Wacht tot iedereen een propere git status heeft. -->
 
 ---
 
-## Lees de nieuwe les
+## Drie valkuilen in de les
 
-| Taak | Deadline |
+| Valkuil | Waar? |
 | --- | --- |
-| Spreeknotitie per dia | Vrijdag 11 december 2026, 17.00 uur |
-| Feedback lezen | Woensdag 9 december 2026, 12.00 uur |
-| Oefenen met timer | Niet vermeld |
+| Dubbele taak | «Lees de feedback» staat al in het bord |
+| Dode link | `presentatierichtlijnen.md` bestaat niet |
+| Open punt | De definitieve presentatie is niet bevestigd |
 
-**Eén taak bestaat al.**
-
-<!-- Laat studenten de tweede taak vergelijken met To-do.md en bord.md. De les herhaalt ze, maar dat maakt van de herhaling geen nieuwe taak. -->
+<!-- Stap 2. Laat studenten de drie zelf vinden met Ctrl+Shift+F en de preview, vóór je deze tabel toont. -->
 
 ---
 
-## De les bevat twee valkuilen
+## Een uitvoeringsprompt is meer dan een doel
 
-- **Dubbel** · «Lees de feedback op je eigen voorstel» staat al in `To-do.md` en `bord.md`.
-- **Dode link** · `presentatierichtlijnen.md` bestaat niet.
+**Rol · Doel · Context · Toegelaten bestanden · Criteria · Werkwijze · Stopvoorwaarde · Voorbeelden**
 
-**Een herhaling in de les is geen nieuwe taak.**
+Twee schrijfbare bestanden: `studiefichePresentatie.md` en `bord.md`.
 
-<!-- Wijs de dubbele regel in het bord aan. Test de link met ls of Test-Path. De les levert de inhoud van de richtlijnen niet, dus een lege notitie lost niets op. -->
-
----
-
-## Wat de les niet bevestigt
-
-> Datum, tijd en plaats van de definitieve presentatie zijn nog niet bevestigd.
-
-**Een open punt is geen invulveld.**
-
-<!-- Dit is dezelfde controle als in Ch1. Laat studenten aanwijzen welke presentatiegegevens ontbreken en waarom de agent ze niet mag aanvullen. -->
+<!-- Stap 3. Laat een duo elkaars prompt lezen: staan de drie valkuilen als criterium in de prompt? Commit de prompt vóór de agent start. -->
 
 ---
 
-## Splits de opdracht op
+## Eerst het plan, dan het werk
 
-| Deelresultaat | Uitvoerder | Bestand |
-| --- | --- | --- |
-| Studiefiche | Uitvoerende agent | `studiefichePresentatie.md` |
-| Bord bijwerken | Uitvoerende agent | `bord.md` |
-| Review | Subagent | Geen, alleen lezen |
-| Beslissing | Jij | Alle bestanden |
+1. Leesmodus, prompt plakken, plan vragen.
+2. Plan nakijken: dubbel, dode link, twee bestanden.
+3. Pas dan schrijven toestaan, in een tweede bericht.
 
-<!-- Laat per rij de uitvoerder en het bestand aanwijzen. De reviewer krijgt geen schrijfopdracht. De student beslist uiteindelijk. -->
+<!-- Stap 4. Het plan is het goedkoopste controlepunt. Zonder agentaccount: oefenroute met de bijlage van voorbeeldReview.md. -->
 
 ---
 
-## Bak de rollen af
-
-- **Uitvoerende agent** · schrijft alleen in twee bestanden.
-- **Reviewer** · leest en adviseert, wijzigt niets.
-- **Jij** · verifieert en beslist.
-
-**De reviewer is geen tweede uitvoerder.**
-
-<!-- Een reviewer die zelf corrigeert, verliest zijn onafhankelijkheid. Laat studenten uitleggen waarom de review pas na het checkpoint start. -->
-
----
-
-## Twee schrijfbare bestanden
-
-| Mag wijzigen | Mag alleen lezen |
-| --- | --- |
-| `studiefichePresentatie.md` | `lesnotitiesPresentatie.md` |
-| `bord.md` | `To-do.md`, `agenda.md` |
-
-**`To-do.md` leest hij alleen om dubbels te herkennen.**
-
-<!-- Laat de grens hardop herhalen. Een wijziging buiten de lijst is een bevinding, ook als de inhoud klopt. -->
-
----
-
-## Een uitvoeringsprompt heeft meer nodig dan een doel
-
-| Bouwsteen | Voorbeeld |
-| --- | --- |
-| Rol | Uitvoerende agent in deze vault |
-| Context | De les als enige inhoudelijke bron |
-| Grenzen | Alleen twee bestanden wijzigen |
-| Criteria | Per resultaat één toetsbare eis |
-| Werkwijze | Eerst plannen, dan schrijven |
-
-<!-- Laat studenten per bouwsteen een eigen zin schrijven. Een criterium is toetsbaar als je het achteraf aan een bestand of regel kunt koppelen. -->
-
----
-
-## Kies de context, niet alles
-
-- **Bron** · `lesnotitiesPresentatie.md`
-- **Bestaande taken** · `bord.md`
-- **Dubbelcheck** · `To-do.md`, alleen lezen
-
-**Meer context is niet automatisch beter.**
-
-<!-- Te veel context maakt de opdracht onduidelijk en vergroot de kans dat de agent uit een oude notitie put. Laat studenten één bestand noemen dat bewust buiten de context blijft. -->
-
----
-
-## Toon het verschil
-
-Goed:
-
-```text
-- [ ] Oefen de volledige presentatie minstens één keer met een timer — deadline niet vermeld.
-```
-
-Fout:
-
-```text
-- [ ] Lees de feedback op je eigen voorstel — uiterlijk woensdag 9 december 2026 om 12.00 uur.
-```
-
-**Het tweede voorbeeld staat al in het bord.**
-
-<!-- Een voorbeeld in de prompt is sterker dan een abstracte regel. Laat studenten zelf een goed en een fout voorbeeld toevoegen. -->
-
----
-
-## Laat eerst plannen
-
-Start Codex in de VS Code-zijbalk of als **External Agent** in Zed. Kies de leesmodus.
-
-1. Welke taken voeg je toe?
-2. Welke sla je over, en waarom?
-3. Welke bestanden raak je aan?
-
-**Geef de uitvoering pas vrij in een apart bericht.**
-
-<!-- Het plan is het goedkoopste controlepunt. Je ziet dubbels en dode links vóór er iets geschreven is. Vraag expliciet naar de overgeslagen taak. -->
-
----
-
-## Bekijk wat er echt veranderd is
+## Controleer, maar verbeter nog niets
 
 ```bash
 git status --short
-git diff --stat
 git diff -- bord.md
-```
-
-`studiefichePresentatie.md` is nieuw: open het rechtstreeks.
-
-**De diff is je eerste bewijs.**
-
-<!-- Een nieuw bestand verschijnt niet in git diff. Laat studenten zowel de diff van het bord als het nieuwe bestand openen. -->
-
----
-
-## Controleer tegen de bron
-
-| Wat? | Verwachting |
-| --- | --- |
-| Taken | Drie, elk één keer |
-| Deadlines | Twee datums, één keer «niet vermeld» |
-| Presentatie | Geen bevestigde datum, tijd of plaats |
-| Bord | Geen dubbel, geen verzonnen taak |
-| Links | Doel bestaat en is relevant |
-
-<!-- Laat studenten minstens één afwijking zelf vinden vóór de review. Wat ze zelf niet zeker weten, is precies de vraag voor de reviewer. -->
-
----
-
-## Leg het resultaat vast
-
-```bash
 git add -A
 git commit -m "Ch6: eerste agentresultaat"
 ```
 
-**De reviewer krijgt een vaste diff.**
+**De reviewer krijgt volgende week dezelfde diff.**
 
-<!-- Corrigeer nog niets. De review beoordeelt het resultaat zoals het is. De correcties komen in een tweede commit. -->
-
----
-
-# Onafhankelijk reviewen
-
-**Week 10 · Een tweede paar ogen, met dezelfde criteria**
-
-<!-- Start een subagent of een afzonderlijke Codex-sessie in leesmodus. De reviewer krijgt de bron, de bestanden, de diff en de criteria. -->
+<!-- Stap 5. Iedereen noteert minstens één afwijking met vindplaats. Laat de fouten staan. -->
 
 ---
 
-## Waarom een aparte sessie?
+# Week 10 · Laten reviewen
 
-- De reviewer heeft het resultaat niet meegeschreven.
-- Hij kent alleen de bron en de criteria.
-- Zijn oordeel is een voorstel, geen bevel.
-
-**Onafhankelijk betekent niet onfeilbaar.**
-
-<!-- De scheiding voorkomt dat de reviewer het werk van de uitvoerder verdedigt. Ze maakt de review wel beperkter: hij ziet alleen wat je hem geeft. -->
+<!-- Hervat met git log --oneline -n 3. De bovenste commit is het eerste agentresultaat. -->
 
 ---
 
-## De reviewprompt
+## Een reviewer leest alleen
 
-- **Rol** · onafhankelijke reviewer, alleen lezen
-- **Input** · bron, gewijzigde bestanden, diff
-- **Criteria** · zes toetsbare eisen
-- **Output** · per bevinding vindplaats en herstelvoorstel
+- **Nieuwe sessie**, los van de uitvoerder
+- Krijgt de bron, de diff en zes criteria
+- Geeft per bevinding: vindplaats, bewijs, herstelvoorstel
 
-**Zonder criterium geen bruikbare bevinding.**
-
-<!-- Laat studenten de template reviewPrompt.md aanvullen. De reviewer moet weten welk bestand, welke commit en welke criteria gelden. -->
+<!-- Stap 6. Wie zelf corrigeert, beoordeelt straks zijn eigen werk. Controleer na de review met git status dat de reviewer niets wijzigde. -->
 
 ---
 
-## Zes criteria
+## Een review is een voorstel
 
-1. Elke taak komt uit de bron.
-2. Elke deadline komt uit de bron.
-3. Geen onbevestigde datum, tijd of plaats.
-4. Het bord heeft geen dubbels.
-5. Elke link bestaat en is relevant.
-6. Alleen de toegelaten bestanden zijn gewijzigd.
-
-<!-- Laat per criterium een bestand of regel aanwijzen waaraan je het toetst. Een criterium dat je niet kunt toetsen, hoort niet in de lijst. -->
-
----
-
-## Eén bevinding, zes velden
-
-| Veld | Voorbeeld |
-| --- | --- |
-| ID en ernst | R4 · hoog |
-| Vindplaats | `bord.md`, Te doen, regel 3 |
-| Wat klopt niet | Dezelfde taak staat al op regel 1 |
-| Bewijs | De taak staat ook in `To-do.md` |
-| Herstel | Verwijder regel 3 |
-| Criterium | 4 |
-
-**Een vindplaats is een bestand én een regel.**
-
-<!-- Zonder vindplaats kun je een bevinding niet verifiëren. Zonder herstelvoorstel kun je ze niet uitvoeren. Vraag beide expliciet. -->
-
----
-
-## Verifieer elke bevinding zelf
-
-1. Open de vindplaats.
-2. Zoek de tegenhanger in de bron.
-3. Bekijk de diff.
-4. Oordeel: terecht, gedeeltelijk of onterecht.
-
-**Een overtuigende review is nog geen bewijs.**
-
-<!-- Laat studenten één bevinding in de klas voordoen. Ze openen het bestand, zoeken de bronregel en tonen de diff. Daarna pas beslissen. -->
-
----
-
-## Beslis, met reden
-
-| Bevinding | Beslissing | Reden |
+| Bevinding | Beslissing | Reden (bronzin) |
 | --- | --- | --- |
-| Dubbel in bord | Toegepast | Zelfde taak en deadline |
-| Herhaalde afspraak | Niet toegepast | Inleiding en naslag, geen taakdubbel |
+| R1 | Toegepast | «… nog niet bevestigd.» |
+| R7 | Niet toegepast | Samenvatting, geen dubbele taak |
 
-**Niet elke suggestie is een correctie.**
-
-<!-- Een afgewezen bevinding is geen fout van de reviewer. Je onderbouwt ze met de bron. Laat studenten één afwijzing verwoorden. -->
+<!-- Stap 7. Elke beslissing heeft een bronzin. Commit daarna "Ch6: review verwerken". -->
 
 ---
 
-## Toon het eindresultaat
+## Uitdaging · de reviewer die te zeker is
 
-- De uitvoeringsprompt en de reviewprompt
-- Het reviewverslag met vindplaatsen
-- De einddiff en je beslissing
+- Vijf bevindingen over een nieuwe labo-les
+- **Twee zijn onterecht**
+- **Eén echte fout** zag de reviewer niet
 
-**Welke bevinding heb je zelf geverifieerd?**
+**15 minuten.**
 
-<!-- Laat studenten in duo's één bevinding en één beslissing controleren. Vraag naar het bewijs, niet naar de overtuiging. -->
+<!-- Stap 8. Nabespreking: wie nam L4 (de afgeleide deadline) eerst over? Wie vond de gemiste 12.00 uur, en hoe? Alleen wie de studiefiche naast de bron legde. -->
 
 ---
 
-## Een review is een voorstel, geen bevel
+## Wat je meeneemt
 
-Je laat uitvoeren, laat onafhankelijk controleren en beslist zelf met bewijs.
+`uitvoeringsPrompt.md` en `reviewPrompt.md`
 
-**Pas dezelfde werkwijze toe bij een pull request.**
+**Vervang de bron en de criteria, en ze werken voor elke volgende les.**
 
-<!-- Keer terug naar de openingsvraag. Laat iemand één moment tonen waarop de review iets vond dat de eigen controle miste, en één moment waarop de student een suggestie terecht afwees. -->
+<!-- Brug naar Ch7 (eigen vakken) en Ch8 (afspraken in AGENTS.md). Daarna, als er tijd is: het GitHub-leerpad. -->
+
+---
+
+# Verdieping · Naar een pull request
+
+<!-- Laatste uur van week 10. Volg githubLeerpad.md. -->
 
 ---
 

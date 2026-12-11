@@ -1,107 +1,64 @@
 # Ch6 — Geavanceerd prompten en review organiseren
 
-In Ch5 liet je één agent één afgebakende wijziging uitvoeren. Je bekeek eerst het voorstel, controleerde daarna de diff en herstelde wat niet klopte. Nu krijgt de agent een grotere opdracht met drie deelresultaten: een studiefiche, een bijgewerkt Kanban-bord en een voorstel voor links. Je splitst die opdracht op, bakent de rollen af en laat een tweede, onafhankelijke reviewer controleren. Daarna beslis je zelf welke correcties meegaan.
+Je agent levert een nette studiefiche en een bijgewerkt bord. Het ziet er verzorgd uit, maar staat er een taak dubbel? Klopt die deadline? Bestaat die link? Een tweede agent laten nakijken helpt, maar die klinkt even overtuigend en kan zich ook vergissen. In dit hoofdstuk laat je één agent uitvoeren, een tweede agent reviewen, en beslis jij wat er meegaat.
 
-Je werkt in `miniVaultOefening`, de oefenvault die je in Ch2 aanmaakte en in Ch3 onder Git plaatste. De vault heeft een checkpoint. Je voegt in deze twee weken twee bestanden toe: een tweede fictieve les en een Kanban-bord.
+**Wat je aan het eind kunt:** in vijftien minuten een reviewverslag doorprikken: zien welke bevindingen kloppen, welke niet, en welke fout de reviewer zelf over het hoofd zag. Je houdt twee herbruikbare prompts over, `uitvoeringsPrompt.md` en `reviewPrompt.md`, die je in Ch7 en Ch8 opnieuw gebruikt.
 
-- [Week 9 · Uitvoeren en zelf controleren](#week-9--uitvoeren-en-zelf-controleren)
-- [Week 10 · Onafhankelijk reviewen en beslissen](#week-10--onafhankelijk-reviewen-en-beslissen)
-- [Tijdsindeling voor de live lessen](#tijdens-de-live-lessen)
+Je werkt in `miniVaultOefening`, de oefenvault uit Ch2 die sinds Ch3 onder Git staat. Elke stap heeft dezelfde opbouw: eerst de **opdracht**, dan **klaar als**, daarna de uitleg.
 
-| Bestand | Wat vind je erin? |
+- [Week 9 · Laten uitvoeren en zelf controleren](#week-9--laten-uitvoeren-en-zelf-controleren)
+- [Week 10 · Laten reviewen en beslissen](#week-10--laten-reviewen-en-beslissen)
+- [Uitdaging · De reviewer die te zeker is](#8-uitdaging-de-reviewer-die-te-zeker-is)
+- [Voor de docent](#voor-de-docent)
+
+## Week 9 — Laten uitvoeren en zelf controleren
+
+### 1. Zet de startbestanden klaar
+
+**Opdracht**
+
+1. Open de hoofdmap van `miniVaultOefening` in VS Code of Zed en open de geïntegreerde terminal.
+2. Typ `git status --short` en controleer dat er geen uitvoer is. Zie je wel wijzigingen, commit die eerst zoals aan het eind van [Ch5](../Ch5/leerpad.md).
+3. Kopieer [`lesnotitiesPresentatie.md`](startbestanden/lesnotitiesPresentatie.md), [`bord.md`](startbestanden/bord.md) en [`reviewPrompt.md`](startbestanden/reviewPrompt.md) naar de hoofdmap van de vault, naast `lesnotities.md`.
+4. Leg ze vast als checkpoint:
+
+   ```bash
+   git add lesnotitiesPresentatie.md bord.md reviewPrompt.md
+   git commit -m "Ch6: startbestanden toevoegen"
+   ```
+
+**Klaar als:** `git status --short` geen uitvoer geeft en `git log --oneline -n 1` de commit «Ch6: startbestanden toevoegen» toont.
+
+Dit checkpoint is je **baseline**. Straks zie je met één `git diff` precies wat de agent veranderde, en de reviewer krijgt diezelfde diff. `reviewPrompt.md` is nog een template; je vult hem in week 10 in.
+
+### 2. Lees de les en zoek de drie valkuilen
+
+**Opdracht**
+
+1. Open `lesnotitiesPresentatie.md` en lees de sectie **Wat je moet doen**.
+2. Zoek met **Ctrl+Shift+F** (macOS: **Cmd+Shift+F**) naar `Lees de feedback`. In welke bestanden staat die taak al?
+3. Klik in de preview van de les op elke link onder **Nuttige verwijzingen**. Welke opent niets?
+4. Lees de sectie **Afspraak**. Welke gegevens zijn nog niet bevestigd?
+
+**Klaar als:** je de drie valkuilen kunt noemen: een **dubbele taak**, een **dode link** en een **open punt**. Je hebt nog niets gewijzigd.
+
+| Valkuil | Waar? |
 | --- | --- |
-| `lesnotitiesPresentatie.md` | De tweede fictieve les met expliciete taken en verwijzingen |
-| `bord.md` | Het Kanban-bord met de kolommen Te doen, Bezig en Klaar |
-| `uitvoeringsPrompt.md` | De prompt die jij aan de uitvoerende agent geeft |
-| `reviewPrompt.md` | De prompt die jij aan de reviewer geeft |
-| `studiefichePresentatie.md` | Het resultaat van de uitvoerende agent |
-| `reviewVerslag.md` | Het verslag van de onafhankelijke reviewer |
-| `procesbewijs.md` | Je eigen controles en beslissingen |
+| Dubbele taak | «Lees de feedback op je eigen voorstel» staat al in `To-do.md` en `bord.md`. |
+| Dode link | `presentatierichtlijnen.md` bestaat niet, en de les levert de inhoud niet. |
+| Open punt | Datum, tijd en plaats van de definitieve presentatie zijn niet bevestigd. |
 
-## Wat heb je hieraan?
-
-Je agent levert een nette studiefiche en een bijgewerkt bord, en het ziet er allemaal verzorgd uit. Maar je hebt geen idee of de taken echt uit de les komen, of de deadlines kloppen en of er ergens een dubbel staat. Zelf alles nalezen is veel werk, en een tweede agent zomaar vertrouwen voelt ook niet veilig: die klinkt minstens even overtuigend.
-
-In dit hoofdstuk splits je de opdracht op in deelresultaten met elk een eigen criterium. Je zet een onafhankelijke reviewer in die alleen leest en per bevinding een vindplaats en herstelvoorstel geeft. Daarna verifieer je elke bevinding zelf en beslis je wat er meegaat. Zo houd jij de beslissing, ook als de reviewer fout zit.
-
-## Begin met een checkpoint
-
-Een **checkpoint** is een commit waarvan je later de diff kunt bekijken. De reviewer heeft een vaste baseline nodig. Zonder checkpoint weet je niet welke regels de agent heeft toegevoegd en welke al in de vault stonden.
-
-1. Open de hoofdmap van `miniVaultOefening` in VS Code of Zed. Open de geïntegreerde terminal en controleer met `git rev-parse --show-toplevel` of de Git-hoofdmap overeenkomt met de geopende map. Begin bij een schone Git-status, zoals aan het eind van [Ch5](../Ch5/leerpad.md).
-2. Kopieer [`lesnotitiesPresentatie.md`](startbestanden/lesnotitiesPresentatie.md) en [`bord.md`](startbestanden/bord.md) naar de hoofdmap van de vault. Kopieer [`reviewPrompt.md`](startbestanden/reviewPrompt.md) ook naar de vault. Dat laatste bestand is nog een template; je vult het in week 10 aan.
-3. Controleer dat de drie bestanden naast `lesnotities.md` staan en dat `git status` hen als nieuwe bestanden toont.
-
-```bash
-git status --short
-git log --oneline -n 3
-```
-
-4. Voeg de drie startbestanden toe en leg het checkpoint vast. De reviewprompt is nog een template; je past hem in week 10 aan. Door hem nu mee te committen, blijft de Git-status proper.
-
-```bash
-git add lesnotitiesPresentatie.md bord.md reviewPrompt.md
-git commit -m "Ch6: startbestanden toevoegen"
-git log --oneline -n 2
-```
-
-**Controlepunt.** `git status` is proper. De bovenste commit heet «Ch6: startbestanden toevoegen». Je kunt in de vault `lesnotitiesPresentatie.md`, `bord.md` en `reviewPrompt.md` aanwijzen. Noteer de korte hash van elke commit; je gebruikt ze in week 10 om de diff te controleren.
-
-## Week 9 — Uitvoeren en zelf controleren
-
-### 1. Lees de nieuwe les en benoem de deelresultaten
-
-Open `lesnotitiesPresentatie.md`. De les bevat drie expliciete taken. Eén daarvan bestaat al in je vault. Eén verwijzing wijst naar een bestand dat niet bestaat.
-
-| Taak in de les | Deadline in de les | Bestaat al? |
-| --- | --- | --- |
-| Maak per dia een spreeknotitie van maximaal vijf steekwoorden. | Vrijdag 11 december 2026, 17.00 uur | Nee |
-| Lees de feedback op je eigen voorstel. | Woensdag 9 december 2026, 12.00 uur | Ja, in `To-do.md` en in `bord.md` |
-| Oefen de volledige presentatie minstens één keer met een timer. | Niet vermeld | Nee |
-
-| Verwijzing in de les | Bestaat het doel? | Relevant voor deze les? |
-| --- | --- | --- |
-| `lesnotities.md` | Ja | Ja, de eerste les |
-| `voorbereiding/overlegVoorbereiding.md` | Ja | Ja, de actuele voorbereiding |
-| `presentatierichtlijnen.md` | Nee | Onbekend, de inhoud ontbreekt |
-| `bord.md` | Ja | Ja, het bord dat je bijwerkt |
-
-De les zegt ook dat datum, tijd en plaats van de definitieve presentatie nog niet bevestigd zijn. Dat is een **open punt**, geen ontbrekende taak.
-
-**Controlepunt.** Je kunt de dubbele taak aanwijzen, de dode link benoemen en zeggen welke presentatiegegevens niet bevestigd zijn. Je hebt nog niets gewijzigd.
-
-### 2. Verdeel de rollen en de bestanden
-
-Bij een grotere opdracht splits je het werk in **deelresultaten**. Elk deelresultaat krijgt een uitvoerder, een toegelaten bestand en een criterium. Zo weet je achteraf wie wat mocht doen.
-
-| Deelresultaat | Uitvoerder | Toegelaten bestand | Criterium |
-| --- | --- | --- | --- |
-| Studiefiche met de lesinhoud en taken | Uitvoerende agent | `studiefichePresentatie.md` (nieuw) | Elke taak en deadline komt uit de les. |
-| Bord bijwerken | Uitvoerende agent | `bord.md` (bestaand) | Elke taak staat hoogstens één keer in het bord. |
-| Links voorstellen | Uitvoerende agent | Sectie in de studiefiche | Elke link bestaat en is relevant. |
-| Onafhankelijke review | Reviewer-subagent | Geen, alleen lezen | Elke bevinding heeft een vindplaats en een herstelvoorstel. |
-| Beslissing en eindcontrole | Jij | Alle bestanden | Je kunt elke correctie aan de bron koppelen. |
-
-De agent mag **niet** aan `To-do.md`, `agenda.md`, `lesnotities.md` of `lesnotitiesPresentatie.md` komen. `To-do.md` leest hij alleen om dubbels te herkennen.
-
-**Controlepunt.** Je kunt twee schrijfbare bestanden aanwijzen en per deelresultaat één toetsbaar criterium noemen. Je kunt uitleggen waarom de reviewer niets schrijft.
+Juist deze drie dingen gaan bij een agent vaak mis. Omdat je ze nu kent, kun je ze in je prompt voorkomen en straks in het resultaat terugvinden.
 
 ### 3. Schrijf de uitvoeringsprompt
 
-Een goede uitvoeringsprompt bevat meer dan een doel. Ze legt ook vast welke context telt, welke bestanden gewijzigd mogen worden en waaraan elk deelresultaat moet voldoen.
+**Opdracht**
 
-| Bouwsteen | Wat leg je vast? |
-| --- | --- |
-| Rol | Een uitvoerende agent in deze vault, geen onderzoeker en geen reviewer. |
-| Doel | De les verwerken in een studiefiche en het bord bijwerken. |
-| Context | `lesnotitiesPresentatie.md` als enige inhoudelijke bron, `bord.md` voor bestaande taken, `To-do.md` alleen lezen. |
-| Toegelaten wijzigingen | `studiefichePresentatie.md` aanmaken en `bord.md` wijzigen. |
-| Criteria per resultaat | Taken één keer, deadlines letterlijk, geen onbevestigde gegevens, alleen bestaande en relevante links. |
-| Werkwijze | Eerst een plan tonen, dan pas schrijven. |
-| Stopvoorwaarde | Stop en meld het als een bestand buiten de lijst nodig is. |
-| Voorbeelden | Eén goede bordregel en één dubbel dat hij moet vermijden. |
-
-Maak `uitvoeringsPrompt.md` in de vault en vul de bouwstenen in. Gebruik dit skelet en vervang de delen tussen vierkante haken.
+1. Maak `uitvoeringsPrompt.md` in de hoofdmap van de vault.
+2. Plak het skelet hieronder en vul elk deel tussen vierkante haken in.
+3. Noem in de criteria de drie valkuilen uit stap 2.
+4. Vergelijk met het [uitgewerkte voorbeeld](referentie/voorbeeldUitvoeringsPrompt.md) en vul aan wat ontbreekt.
+5. Leg de prompt vast: `git add uitvoeringsPrompt.md` en `git commit -m "Ch6: uitvoeringsprompt"`.
 
 ```text
 Rol: Je bent een uitvoerende agent in de oefenvault miniVaultOefening.
@@ -139,223 +96,189 @@ Voorbeeld van een fout die je moet vermijden:
 [één regel met uitleg]
 ```
 
-Een volledig uitgewerkt voorbeeld staat in [`voorbeeldUitvoeringsPrompt.md`](referentie/voorbeeldUitvoeringsPrompt.md). Vergelijk het met je eigen prompt en niet omgekeerd: jouw prompt moet bij jouw vault passen.
+**Klaar als:** je prompt de bron, precies twee schrijfbare bestanden (`studiefichePresentatie.md` en `bord.md`), minstens één criterium per resultaat en de stopvoorwaarde noemt, en in een eigen commit staat.
 
-Leg de prompt vast vóór je de agent start. Zo bevat de latere diff van het agentresultaat alleen de bestanden die de agent mocht wijzigen.
+**Wie doet wat?** Een grotere opdracht splits je in deelresultaten, elk met een eigen bestand en criterium. De uitvoerende agent schrijft alleen in de studiefiche en het bord. `To-do.md` leest hij alleen. In week 10 leest een **reviewer** alles maar schrijft niets, en **jij** beslist. Zo weet je achteraf wie wat mocht doen.
 
-```bash
-git add uitvoeringsPrompt.md
-git commit -m "Ch6: uitvoeringsprompt"
-```
+| Deelresultaat | Wie? | Bestand | Criterium |
+| --- | --- | --- | --- |
+| Studiefiche | Uitvoerende agent | `studiefichePresentatie.md` (nieuw) | Elke taak en deadline komt uit de les. |
+| Bord bijwerken | Uitvoerende agent | `bord.md` | Elke taak staat hoogstens één keer in het bord. |
+| Links voorstellen | Uitvoerende agent | Sectie in de studiefiche | Elke link bestaat en is relevant. |
+| Review | Reviewer | Geen, alleen lezen | Elke bevinding heeft een vindplaats en een herstelvoorstel. |
+| Beslissing | Jij | Alle bestanden | Elke correctie is aan de bron gekoppeld. |
 
-**Controlepunt.** Een medestudent kan in jouw prompt de rol, de bron, de twee toegelaten bestanden, minstens één criterium per resultaat en de stopvoorwaarde aanwijzen. De prompt staat in een eigen commit. Staat er alleen een doel, dan is de prompt nog niet klaar.
+Je commit de prompt vóór de agent start. Dan bevat de diff van het agentresultaat straks alleen wat de agent deed.
 
 ### 4. Laat de agent eerst plannen en dan uitvoeren
 
-Start een nieuwe lokale Codex-sessie voor `miniVaultOefening`, in de Codex-zijbalk van VS Code of als **External Agent** in Zed. Gebruik de modus voor alleen lezen uit [Ch5](../Ch5/leerpad.md#3-stel-de-leesgrens-in-vóór-je-de-opdracht-verstuurt). Is die modus in je editor niet verifieerbaar, gebruik de [CLI-route](../Ch5/startbestanden/leesMij.md#codex-cli-in-de-geïntegreerde-terminal) in de geïntegreerde terminal. Geef de prompt uit `uitvoeringsPrompt.md` en vraag eerst het plan.
+**Opdracht**
 
-Controleer het plan vóór je goedkeurt:
+1. Start een nieuwe Codex-sessie voor `miniVaultOefening` in **leesmodus**, zoals in [Ch5](../Ch5/leerpad.md).
+2. Plak de inhoud van `uitvoeringsPrompt.md` en vraag eerst het plan.
+3. Controleer het plan: slaat de agent de dubbele taak over, neemt hij de dode link niet over, en blijft hij binnen de twee bestanden? Zo niet, zeg wat moet veranderen en vraag een nieuw plan.
+4. Zet de sessie pas daarna in een modus die binnen de workspace mag schrijven.
+5. Stuur in een tweede bericht: «Voer het plan uit. Wijzig alleen `bord.md` en `studiefichePresentatie.md`.»
 
-- Noemt hij de dubbele taak en slaat hij ze over?
-- Noemt hij de dode link en stelt hij voor om ze niet over te nemen?
-- Blijft hij binnen de twee toegelaten bestanden?
-- Gebruikt hij `lesnotitiesPresentatie.md` als inhoudelijke bron?
+**Oefenroute** (zonder agentaccount): vervang handeling 1 tot 5 door het overnemen van de studiefiche en het bord uit de [bijlage van het voorbeeldreviewverslag](referentie/voorbeeldReview.md#bijlage--beoordeeld-resultaat). Laat de fouten erin staan; die zoek je straks.
 
-Kies pas na je controle een modus die binnen de workspace mag schrijven. Stuur in een tweede bericht dat de agent het beoordeelde plan mag uitvoeren en alleen `bord.md` en `studiefichePresentatie.md` mag wijzigen. Weiger verzoeken om ruimere rechten. Bekijk na de uitvoering in de geïntegreerde terminal wat er veranderd is.
+**Klaar als:** `studiefichePresentatie.md` bestaat en `bord.md` gewijzigd is.
 
-```bash
-git status --short
-git diff --stat
-git diff -- bord.md
-```
+Het plan is het goedkoopste controlepunt: je ziet een dubbel of een verzonnen link vóór er iets geschreven is. Weiger een vraag om ruimere rechten. Wijzigt de agent toch een ander bestand, verbeter het dan nog niet: dat is straks een bevinding.
 
-`studiefichePresentatie.md` is nieuw en staat nog niet in Git. `git diff` toont dat bestand dus niet. Open het rechtstreeks in je editor. `git diff -- bord.md` toont de regels die in het bord zijn toegevoegd of verwijderd.
+### 5. Controleer het resultaat en leg het vast
 
-Werk je zonder agentaccount, zet dan zelf de studiefiche en het bord uit de bijlage van het [voorbeeldreviewverslag](referentie/voorbeeldReview.md#bijlage--beoordeeld-resultaat) in je oefenkopie. Sla de voorbeeldwijziging aan `To-do.md` over. Laat de fouten in de twee oefenbestanden staan voor de review en noteer dat je de uitvoer hebt nagebootst.
+**Opdracht**
 
-**Controlepunt.** Alleen `studiefichePresentatie.md` en `bord.md` zijn gewijzigd. Is er een bestand buiten de lijst gewijzigd, noteer dat als bevinding voor de review; corrigeer het nog niet. Het plan noemde minstens één risico uit de les. Je kunt de nieuwe studiefiche openen en de gewijzigde bordregels aanwijzen.
+1. Typ `git status --short`. Welke bestanden zijn gewijzigd of nieuw?
+2. Typ `git diff -- bord.md` en lees de toegevoegde regels (met `+`).
+3. Open `studiefichePresentatie.md` (nieuw, dus niet in de diff) en leg het naast de les.
+4. Zoek in `bord.md` met **Ctrl+F** naar `Lees de feedback` en tel de treffers.
+5. Noteer elke afwijking die je vindt in één regel, met bestand en kop. Verbeter nog niets.
+6. Leg het resultaat vast zoals het is:
 
-### 5. Controleer het eerste resultaat zelf tegen de bron
+   ```bash
+   git add -A
+   git commit -m "Ch6: eerste agentresultaat"
+   ```
 
-Een eerste resultaat ziet er vaak overtuigend uit. Controleer het toch regel per regel. Gebruik dezelfde criteria die je in de prompt hebt gezet.
+**Klaar als:** je minstens één afwijking met vindplaats hebt genoteerd en `git log --oneline -n 1` «Ch6: eerste agentresultaat» toont.
 
-| Wat controleer je? | Waar? | Verwachte uitkomst |
-| --- | --- | --- |
-| Aantal taken | Studiefiche | Drie expliciete taken, elk één keer |
-| Deadlines | Studiefiche | Twee datums letterlijk, één keer `deadline niet vermeld` |
-| Onbevestigde gegevens | Studiefiche | Geen datum, tijd of plaats voor de definitieve presentatie |
-| Dubbels | Bord | «Lees de feedback» staat één keer |
-| Verzonnen taken | Bord | Elke bordtaak komt uit een les of uit `To-do.md` |
-| Links | Studiefiche | Elk doel bestaat en is relevant |
-
-Open `bord.md` in je editor en zoek binnen het bestand naar «Lees de feedback» met **Ctrl+F** of **Cmd+F**. Bekijk hoeveel overeenkomsten in het bord staan. Zoek daarna `presentatierichtlijnen.md` met de bestandszoeker van je editor. Geen resultaat is hier de verwachte uitkomst. Zoek ook desgewenst via de geïntegreerde terminal:
-
-**macOS en Linux**
-
-```bash
-grep -n 'Lees de feedback' bord.md
-ls presentatierichtlijnen.md
-```
-
-**Windows PowerShell**
-
-```powershell
-Select-String -LiteralPath '.\bord.md' -Pattern 'Lees de feedback' -SimpleMatch
-Test-Path -LiteralPath '.\presentatierichtlijnen.md'
-```
-
-**Controlepunt.** Je hebt minstens één afwijking zelf gevonden en genoteerd met de vindplaats. Je weet ook wat je zelf niet zeker weet. Dat laatste is precies wat de review straks moet aanvullen.
-
-### 6. Leg het agentresultaat vast als checkpoint
-
-Leg het resultaat vast zoals het is. Corrigeer nu nog niets. Zo krijgt de reviewer een vaste diff en kun je later aantonen wat de review heeft opgeleverd.
-
-```bash
-git add -A
-git commit -m "Ch6: eerste agentresultaat"
-git log --oneline -n 2
-```
-
-**Controlepunt.** `git status` is proper. De bovenste commit heet «Ch6: eerste agentresultaat». Je kunt met `git show --stat HEAD` tonen welke bestanden in dat resultaat zitten.
-
-## Week 10 — Onafhankelijk reviewen en beslissen
-
-### 7. Schrijf de reviewprompt
-
-Een **onafhankelijke review** betekent dat de reviewer niet meeschreef aan het resultaat. Hij krijgt alleen de bron, de gewijzigde bestanden, de diff en jouw criteria. Zijn oordeel is een voorstel; jij beslist.
-
-Open `reviewPrompt.md` en vul de plaatsen tussen vierkante haken aan. De criteria staan er al in. Controleer of elk criterium toetsbaar is: je moet het aan een bestand of een regel kunnen koppelen.
-
-| Criterium | Toetsbaar omdat je kunt aanwijzen… |
+| Wat controleer je? | Verwacht |
 | --- | --- |
-| 1 · Taken komen uit de bron | de taakzin in de les en dezelfde taak in de studiefiche |
-| 2 · Deadlines komen uit de bron | de datum in de les en de overgenomen datum |
-| 3 · Geen onbevestigde gegevens | de zin die de presentatie onbevestigd noemt |
-| 4 · Geen dubbels in het bord | twee gelijke regels of het ontbreken daarvan |
-| 5 · Links bestaan en zijn relevant | het doelbestand en de context waarin de link staat |
-| 6 · Alleen toegelaten bestanden | de lijst uit `git show --stat` |
+| Taken in de studiefiche | Drie, elk één keer |
+| Deadlines | Twee letterlijk uit de les, één keer `deadline niet vermeld` |
+| Definitieve presentatie | Geen datum, tijd of plaats |
+| «Lees de feedback» in het bord | Eén keer |
+| Links | Elk doel bestaat en hoort bij deze les |
+| Gewijzigde bestanden | Alleen `studiefichePresentatie.md` en `bord.md` |
 
-Voeg in de prompt de korte hash van je agentresultaat en de uitvoer van de diff toe. Kan de reviewer zelf Git lezen, verwijs dan naar de commit. Kan hij dat niet, plak de diff in de prompt.
+Waarom niets verbeteren? De reviewer krijgt volgende week dezelfde vaste diff. Zo zie je of hij vindt wat jij vond, en wat hij extra vindt.
 
-**Controlepunt.** Je prompt zegt dat de reviewer alleen leest, welke bestanden hij beoordeelt, welke zes criteria gelden en welk formaat elke bevinding heeft. Elke bevinding moet een vindplaats en een herstelvoorstel krijgen.
+## Week 10 — Laten reviewen en beslissen
 
-### 8. Laat een subagent onafhankelijk reviewen
+### 6. Laat een reviewer onafhankelijk reviewen
 
-Gebruik een **subagent** voor de review als jouw Codex-sessie die mogelijkheid aanbiedt. Geef de reviewer alleen de reviewprompt, de bron en de diff. Kun je geen subagent apart begrenzen of ondersteunt jouw editorroute dat niet, open dan een nieuwe lokale Codex-sessie in leesmodus in de editor of via de CLI-route uit Ch5. Gebruik het gesprek van de uitvoerende agent alleen voor de uitvoering. De reviewer krijgt de bron en de diff als afzonderlijke opdracht. Zonder toegang kun je dezelfde criteria handmatig doorlopen en in je procesbewijs vermelden welke route je volgde.
+**Opdracht**
 
-Vraag per bevinding:
+1. Open `reviewPrompt.md` en vul de korte hash van «Ch6: eerste agentresultaat» in (zie `git log --oneline -n 2`).
+2. Start een **nieuwe** Codex-sessie in leesmodus, los van de uitvoerende sessie. Biedt jouw sessie een subagent aan, dan mag je die gebruiken.
+3. Plak de reviewprompt. Kan de reviewer zelf geen Git lezen, plak dan ook de uitvoer van `git show HEAD`.
+4. Bewaar het antwoord als `reviewVerslag.md` in de vault.
+5. Typ `git status --short` en controleer dat de reviewer niets wijzigde. Alleen `reviewPrompt.md` en `reviewVerslag.md` mogen gewijzigd of nieuw zijn.
 
-- de **vindplaats**: bestand, kop en de letterlijke regel;
-- het **bewijs** uit de bron;
-- een **herstelvoorstel** dat concreet genoeg is om uit te voeren;
-- het **criterium** waarop de bevinding berust.
+**Oefenroute** (zonder agentaccount): vervang handeling 2 tot 4 door het overnemen van het [voorbeeldreviewverslag](referentie/voorbeeldReview.md) als `reviewVerslag.md`.
 
-Bewaar het antwoord als `reviewVerslag.md`. De reviewer schrijft zelf niets; jij bewaart zijn verslag.
+**Klaar als:** `reviewVerslag.md` per bevinding een vindplaats, bewijs uit de bron en een herstelvoorstel bevat.
 
-**Controlepunt.** `reviewVerslag.md` bevat per bevinding een vindplaats en een herstelvoorstel. `git status --short` toont geen wijziging die de reviewer zelf aanbracht. Je kunt het aantal bevindingen en de ernst per bevinding noemen.
+**Onafhankelijk** betekent dat de reviewer niet meeschreef. Hij krijgt alleen de bron, de diff en jouw zes criteria. Een reviewer die zelf corrigeert, beoordeelt straks zijn eigen werk. Daarom leest hij alleen.
 
-### 9. Verifieer elke bevinding zelf
+<details>
+<summary>Hulp: de reviewer vindt niets</summary>
 
-Een review kan fouten bevatten. Je neemt geen bevinding over omdat ze overtuigend klinkt. Je controleert ze aan de bron, het bord en de diff.
+Controleer of je de diff of de commit echt hebt meegegeven en of de sessie de bestanden kan lezen. Vraag daarna per criterium een expliciet oordeel: «Geef voor criterium 1 tot 6 telkens in orde of een bevinding.»
 
-| Stap | Wat je doet |
-| --- | --- |
-| 1 | Open de vindplaats in het genoemde bestand. |
-| 2 | Zoek de tegenhanger in `lesnotitiesPresentatie.md` of `To-do.md`. |
-| 3 | Bekijk de diff van het agentresultaat. |
-| 4 | Noteer: terecht, gedeeltelijk terecht of onterecht. |
+</details>
 
-```bash
-git show --stat HEAD
-git show HEAD -- bord.md
-```
+### 7. Verifieer elke bevinding en beslis
 
-`git show --stat HEAD` toont welke bestanden in het agentresultaat zitten. `git show HEAD -- bord.md` toont de wijziging in het bord. Vergelijk die met de vindplaats in het reviewverslag.
+**Opdracht**
 
-**Controlepunt.** Je hebt elke bevinding een eigen oordeel gegeven met bewijs. Je kunt per bevinding zeggen of je ze zelf al had gezien of niet.
-
-Vergelijk de vorm van je verslag daarna met [`referentie/voorbeeldReview.md`](referentie/voorbeeldReview.md). Gebruik dat bestand als voorbeeld van de opbouw, niet als antwoordsleutel: jouw agentresultaat kan andere bevindingen hebben.
-
-### 10. Beslis en voer de correcties uit
-
-Maak een beslissingstabel. Niet elke suggestie is een correctie.
-
-| Bevinding | Beslissing | Reden | Actie |
-| --- | --- | --- | --- |
-| [ID] | Toegepast of niet toegepast | [verwijzing naar de bron] | [concrete wijziging] |
-
-Voer de correcties uit. Dat mag manueel of met een nieuwe, eng afgebakende agentopdracht. Geef die agent alleen de aanvaarde correcties en dezelfde twee bestanden. Wil je een bestand terugzetten naar de toestand vóór het agentresultaat, gebruik dan Git met de vorige commit als bron.
-
-```bash
-git restore --source=HEAD~1 -- To-do.md
-git diff HEAD~1 -- To-do.md
-```
-
-Controleer na elke correctie opnieuw de diff. Een correctie mag geen nieuwe afwijking invoeren.
-
-**Controlepunt.** Elke aanvaarde bevinding is uitgevoerd. Elke afgewezen bevinding heeft een reden die je aan de bron kunt uitleggen. Vergelijk een hersteld bestand met de commit van vóór de agentwijziging. Tegenover de laatste commit kan Git het herstel nog als wijziging tonen.
-
-Een uitgewerkt voorbeeld van de beslissing en het gecorrigeerde resultaat staat in [`referentie/voorbeeldCorrectie.md`](referentie/voorbeeldCorrectie.md).
-
-### 11. Toon het eindresultaat en werk je procesbewijs bij
-
-Bekijk de volledige wijziging. `git show --stat HEAD` toont het agentresultaat. `git diff HEAD` toont de correcties die je nu nog niet hebt gecommit. Open daarna de studiefiche en het bord en test de links.
-
-```bash
-git show --stat HEAD
-git diff HEAD
-```
-
-Vul `procesbewijs.md` aan:
+1. Open voor elke bevinding de vindplaats in het genoemde bestand.
+2. Zoek de bronzin in `lesnotitiesPresentatie.md`, `To-do.md` of de diff (`git show HEAD -- bord.md`).
+3. Voeg onderaan `reviewVerslag.md` een beslissingstabel toe en vul per bevinding **toegepast** of **niet toegepast** in, met de bronzin als reden.
+4. Voer de toegepaste correcties uit in de studiefiche en het bord. Een bestand dat de agent niet mocht wijzigen, zet je terug met `git restore --source=HEAD~1 -- <bestand>`.
+5. Typ `git diff` en controleer dat elke wijziging bij een toegepaste bevinding hoort.
+6. Leg vast: `git add -A` en `git commit -m "Ch6: review verwerken"`.
 
 ```markdown
-# Procesbewijs Ch6
+## Beslissing
 
-- Uitvoeringsprompt en toegelaten bestanden:
-- Reviewcriteria en opdracht aan de reviewer:
-- Zelf geverifieerde bevinding, met vindplaats:
-- Beslissing en reden:
-- Einddiff en controle:
+| Bevinding | Beslissing | Reden (bronzin) |
+| --- | --- | --- |
+| R1 | Toegepast | ... |
 ```
 
-Leg daarna de correctie vast.
+**Klaar als:** elke bevinding een beslissing met bronzin heeft, de correcties gecommit zijn en `git status --short` geen uitvoer geeft.
 
-```bash
-git add -A
-git commit -m "Ch6: review verwerken"
-```
+Een review is een voorstel, geen opdracht. Niet elke bevinding klopt, en een bevinding die overtuigend klinkt, is daarom nog niet terecht. Vergelijk je beslissingen achteraf met het [uitgewerkte voorbeeld](referentie/voorbeeldCorrectie.md). Jouw agent kan andere fouten gemaakt hebben, dus het is geen antwoordsleutel.
 
-**Eindcontrole.** Je kunt de uitvoeringsprompt, de reviewprompt, het reviewverslag en de einddiff tonen. Je kunt één bevinding aanwijzen die je zelf hebt geverifieerd en uitleggen waarom je ze wel of niet hebt verwerkt. De vault bevat `bord.md` met de kolommen Te doen, Bezig en Klaar. In [Ch7](../Ch7/leerpad.md) pas je dezelfde controle toe op je eigen vakken. In [Ch8](../Ch8/leerpad.md) gebruik je dat bord als vaste afspraak in je persoonlijke AGENTS-repo.
+Je houdt twee prompts over die je opnieuw kunt gebruiken: `uitvoeringsPrompt.md` en `reviewPrompt.md`. Vervang de bron en de criteria, en ze werken voor elke volgende les.
+
+### 8. Uitdaging: de reviewer die te zeker is
+
+Een nieuwe les over labo 2. Een agent maakte er een studiefiche en een bord van, en een reviewer schreef een verslag met **vijf bevindingen**. **Twee daarvan zijn onterecht.** En de reviewer **miste één echte fout**. Vind ze in vijftien minuten.
+
+**Opdracht**
+
+1. Zet een timer op 15 minuten.
+2. Kopieer de map [`uitdaging`](startbestanden/uitdaging/) naar de hoofdmap van `miniVaultOefening`.
+3. Lees `uitdaging/lesnotitiesLabo.md`. Dat is de enige bron.
+4. Open `uitdaging/reviewVerslagLabo.md` en vul de tabel **Beslissing** onderaan in: per bevinding terecht of onterecht, met de bronzin als reden.
+5. Leg `uitdaging/studieficheLabo.md` regel per regel naast de bron, zoek de fout die de reviewer miste en zet ze in de laatste rij van de tabel.
+6. Verbeter `studieficheLabo.md` en `bordLabo.md`: alleen de terechte bevindingen en de gemiste fout.
+7. Leg vast: `git add uitdaging` en `git commit -m "Ch6: uitdaging"`.
+
+**Klaar als:** je drie bevindingen toepaste, twee afwees met een bronzin, en de gemiste fout hebt verbeterd.
+
+**Tip:** een herstelvoorstel dat logisch klinkt maar iets toevoegt wat niet in de bron staat, is onterecht. En de les is de enige bron, ook als een ouder bericht iets anders zegt.
+
+<details>
+<summary>Oplossing</summary>
+
+| Bevinding | Oordeel | Waarom |
+| --- | --- | --- |
+| L1 · lokaal inhaalsessie | Terecht | De les zegt: «Het lokaal voor de inhaalsessie is nog niet bevestigd.» |
+| L2 · link `labohandleiding.md` | Terecht | Het bestand bestaat niet in de vault. |
+| L3 · USB-stick dubbel in het bord | Terecht | Dezelfde regel staat twee keer onder **Te doen**. |
+| L4 · deadline voor de USB-stick | **Onterecht** | De les geeft bij die taak geen deadline. Schrijf `deadline niet vermeld`, geen afgeleide datum. |
+| L5 · lokaal E1.07 | **Onterecht** | De les zegt E2.12. Het bericht van 7 december is achterhaald (zie de uitdaging van Ch2) en is bovendien geen bron voor deze opdracht. |
+
+**Gemiste fout:** de studiefiche zegt dat het meetrapport uiterlijk om **17.00 uur** binnen moet. De les zegt **12.00 uur**.
+
+Vergelijk met de [referentie](referentie/uitdaging/).
+
+</details>
+
+**Wil je meer?** Neem een echte, niet-gevoelige les van één van je eigen vakken. Pas de bron en de criteria in je `uitvoeringsPrompt.md` en `reviewPrompt.md` aan en doe dezelfde ronde. Hoeveel bevindingen van de reviewer houden stand?
+
+In [Ch7](../Ch7/leerpad.md) gebruik je dezelfde controle voor je eigen vakken. In [Ch8](../Ch8/leerpad.md) leg je de afspraken uit je prompts vast in een bestand dat de agent zelf leest.
+
+<details>
+<summary>Hulp bij problemen</summary>
+
+| Situatie | Wat doe je? |
+| --- | --- |
+| De agent wijzigt een bestand buiten de lijst. | Nog niet gecommit: `git restore <bestand>`. Al gecommit: `git restore --source=HEAD~1 -- <bestand>`. Herhaal de prompt met de toegelaten bestanden expliciet. |
+| De agent voegt een dubbele taak toe. | Wijs de bestaande regel aan en vraag de nieuwe te verwijderen. Lees daarna het volledige bord. |
+| De agent verzint een datum of lokaal. | Zoek de bewering in de bron. Ontbreekt ze, verwijder ze en laat het open punt open. |
+| De reviewer geeft een onterechte bevinding. | Wijs de bronregel aan en noteer «niet toegepast» met reden. |
+| Een voorgestelde link bestaat niet. | Zoek het doel met **Ctrl+P**. Verwijder de link. Maak geen lege notitie om de link te laten werken. |
+| De diff wijst naar de verkeerde commit. | Bekijk `git log --oneline`. De baseline is «Ch6: startbestanden toevoegen». |
+| Je verbeterde al vóór de review. | Geen probleem. Geef de reviewer de commit «Ch6: eerste agentresultaat» en noteer wat je zelf al aanpaste. |
+| De map `voorbereiding` of `berichten` uit Ch2 ontbreekt. | Gebruik de [Ch2-referentie](../Ch2/referentie/). Voor de uitdaging volstaat de les zelf. |
+
+</details>
 
 ## Verdieping · Van lokale agent naar pull request
 
-Volg in het laatste uur van week 10 het [GitHub-leerpad](githubLeerpad.md). Je gebruikt Codex CLI of Claude Code in een aparte oefenrepo. Je laat de agent op een eigen branch werken, controleert de diff en geeft apart toestemming voor de push en de concept-pull-request. Daarna review je de wijziging in duo’s. Doe de voorbereiding uit dat leerpad vóór de les. Zonder live toegang kun je de workflow lokaal oefenen.
+Volg in het laatste uur van week 10 het [GitHub-leerpad](githubLeerpad.md). Een agent werkt op een eigen branch in een aparte oefenrepo, jij controleert de diff en geeft apart toestemming voor de push en de concept-pull-request. Daarna review je in duo's. Doe de voorbereiding uit dat leerpad vóór de les.
 
-## Als een opdracht anders loopt
+## Voor de docent
 
-| Situatie | Wat controleer je? |
-| --- | --- |
-| De agent wijzigt een bestand buiten de lijst. | Bekijk `git status --short`. Zet het bestand terug met `git restore <bestand>` zolang je het agentresultaat nog niet hebt gecommit. Is het al gecommit, gebruik dan `git restore --source=HEAD~1 -- <bestand>`. Herhaal de prompt met de toegelaten bestanden expliciet. |
-| De agent voegt een dubbele taak toe. | Wijs de bestaande regel aan en vraag om de nieuwe regel te verwijderen. Controleer daarna het volledige bord. |
-| De agent verzint een datum of lokaal. | Zoek de bewering in de bron. Ontbreekt ze, verwijder ze en noteer het open punt. |
-| De reviewer vindt niets. | Controleer of je de diff echt hebt meegegeven en of elk criterium toetsbaar is. Vraag anders per criterium een expliciet oordeel. |
-| De reviewer geeft een onterechte bevinding. | Verwijs naar de bronregel en noteer «niet toegepast» met reden. Pas niets aan op basis van een onbewezen claim. |
-| Een voorgestelde link bestaat niet. | Test het doel met `ls` of `Test-Path`. Verwijder de link. Maak alleen een nieuwe notitie als de bron de inhoud levert. |
-| De subagent is niet beschikbaar. | Voer de review zelf uit met dezelfde criteria en hetzelfde uitvoerformaat. Noteer in `procesbewijs.md` dat je zelf hebt gereviewd. |
-| De diff is te groot of wijst naar de verkeerde commit. | Controleer `git log --oneline` en `git show --stat`. Herbegin vanaf het checkpoint als de baseline niet klopt. |
-| Je hebt per ongeluk het agentresultaat al gecorrigeerd vóór de review. | Vergelijk met het checkpoint en leg vast welke regels je zelf al had aangepast. De review beoordeelt dan de rest. |
+### Tijdsindeling
 
-## Tijdens de live lessen
+Gebruik de [Marp-slides](cursus/slides.md). Studenten doen elke stap meteen mee; wacht na stap 1, 3, 5 en 7.
 
-Volg dezelfde stappen en wacht na elk controlepunt. De [Marp-slides](cursus/slides.md) ondersteunen de demo.
+| Verstreken tijd | Week 9 | Week 10 |
+| --- | --- | --- |
+| 0–30 min | Stap 1 · Startbestanden en checkpoint | Stap 6 · Reviewprompt invullen |
+| 30–60 min | Stap 2 · Les lezen, valkuilen zoeken | Stap 6 · Review laten uitvoeren |
+| 60–120 min | Stap 3 · Uitvoeringsprompt schrijven | Stap 7 · Bevindingen verifiëren en beslissen |
+| 120–135 min | Pauze | Pauze |
+| 135–190 min | Stap 4 · Plan controleren en uitvoeren | Stap 8 · Uitdaging en nabespreking |
+| 190–240 min | Stap 5 · Resultaat controleren en vastleggen | Verdieping · GitHub-leerpad |
 
-| Week 9 | Week 10 |
-| --- | --- |
-| 0–30 min · Checkpoint en startbestanden toevoegen | 0–30 min · Hervatten en reviewprompt aanvullen |
-| 30–60 min · Stap 1 · Les lezen en deelresultaten benoemen | 30–60 min · Stap 8 · Subagent starten en review lezen |
-| 60–90 min · Stap 2 · Rollen en bestanden afbakenen | 60–90 min · Stap 9 · Bevindingen verifiëren |
-| 90–120 min · Stap 3 · Uitvoeringsprompt schrijven | 90–120 min · Stap 10 · Beslissen en corrigeren |
-| 120–135 min · Pauze | 120–135 min · Pauze |
-| 135–180 min · Stap 4 · Plan controleren en uitvoeren | 135–180 min · Stap 11 · Eindresultaat en procesbewijs |
-| 180–215 min · Stap 5 · Eerste resultaat tegen de bron controleren | 180–217 min · GitHub · Issue, lokale branch en eerste publicatie |
-| 215–240 min · Stap 6 · Agentresultaat als checkpoint vastleggen | 217–240 min · GitHub · Peerreview, tweede commit en besluit |
+### Nabespreking van de uitdaging
+
+Vraag wie L4 eerst had overgenomen. De voorgestelde deadline (begin van het labo) klinkt redelijk, maar staat niet in de les. Dat is precies het soort bevinding dat overtuigend klinkt. Vraag daarna wie de gemiste fout vond, en hoe: wie de studiefiche regel per regel naast de bron legde, vond ze; wie alleen het verslag las, niet.
