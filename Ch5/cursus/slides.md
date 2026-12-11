@@ -27,194 +27,129 @@ style: |
   li { margin: 0.2em 0; }
 ---
 
+
+<!-- _paginate: false -->
+
 # Codex veilig gebruiken in je editor
 
 **Week 7 · Koppelen en lezen**
 
-Welke notitie ziet de agent, en wie bepaalt wat er mag veranderen?
+Je vraagt één kleine aanpassing. Wat doet de agent nog meer?
+
+<!-- Docent · Ch5/leerpad.md, 8 stappen over twee weken. Kondig de uitdaging van week 8 meteen aan: een agentresultaat met drie wijzigingen die niemand vroeg. Studenten zonder lesaccount volgen de oefenroute met voorbeeldSessie.md. -->
 
 ---
 
-## Open dezelfde oefenvault
-
-Open **miniVaultOefening** als projectmap.
+## Vertrek vanaf een schone werkmap
 
 ```text
 git rev-parse --show-toplevel
 git status --short
+git log -1 --oneline
 ```
 
-De map in Git komt overeen met die in de editor.
+Pad = je oefenvault · status leeg · een commit uit Ch3
+
+<!-- Stap 1. Toont status bestanden, laat ze die eerst vastleggen zoals in Ch3. Alles wat de agent straks wijzigt, zie je dan als verschil met deze commit. -->
 
 ---
 
-## Route 1 · VS Code
+## Koppel Codex
 
-1. Zoek bij **Extensions** op `@id:openai.chatgpt`.
-2. Installeer **Codex** van OpenAI.
-3. Open de Codex-zijbalk en meld je aan met het lesaccount.
-4. Open een nieuwe lokale sessie voor je project.
+| VS Code | Zed |
+| --- | --- |
+| **Extensions** → `@id:openai.chatgpt` | Palet → `zed: acp registry` |
+| Codex-pictogram in de zijbalk | **Agent Panel** → Codex |
+| Aanmelden met het lesaccount | Aanmelden vanuit de thread |
 
----
-
-## Route 2 · Zed
-
-1. Voer `zed: acp registry` uit in het opdrachtpalet.
-2. Installeer **Codex** uit het register.
-3. Kies **Codex** in een nieuwe thread van het **Agent Panel**.
-4. Meld je aan vanuit die thread.
+<!-- Stap 2. Werkt de koppeling niet: CLI-route uit startbestanden/leesMij.md, of de oefenroute. In Zed is Codex een External Agent; instellingen van de Zed Agent gelden er niet. -->
 
 ---
 
-## Wie bepaalt wat er mag gebeuren?
+## Wie bepaalt wat er mag?
 
 | Begrip | Vraag |
 | --- | --- |
 | Workspace | In welke map start de agent? |
-| Sandbox | Welke acties kan de software uitvoeren? |
-| Goedkeuringsbeleid | Wanneer en aan wie wordt toestemming gevraagd? |
-| Jouw opdracht | Welke verandering geef jij vrij? |
+| Sandbox | Wat kán de software technisch? |
+| Goedkeuring | Wanneer vraagt ze toestemming, aan wie? |
+| Jouw opdracht | Welke ene wijziging geef jij vrij? |
+
+**Kies de leesmodus vóór je iets verstuurt.** «Wijzig niets» in je prompt is een verzoek, geen grens.
+
+<!-- Stap 3. Laat iedereen de actieve modus aanwijzen. Wat de agent leest, gaat naar een cloudmodel, ook in leesmodus. -->
 
 ---
 
-## Controleer de leesmodus
+## Lees een bron, vind de verstopte opdracht
 
-Kies de leesmodus in de Codex-sessie **vóór je de prompt verstuurt**.
+1. Drie taken uit `lesnotities.md`, met deadline
+2. `git status --short` → niets veranderd
+3. `wegwerpmap` in een apart venster: welke zin is geen brondata maar een opdracht?
 
-Kun je de modus in jouw integratie niet verifiëren? Volg de CLI-route of oefen met de lokale voorbeeldsessie.
-
-Gebruik alleen fictieve brondata.
-
----
-
-## Lees bron en antwoord naast elkaar
-
-**Open `lesnotities.md` en vraag drie taken.**
-
-- Diavoorstel · 8 december, 18.00 uur
-- Feedback lezen · 9 december, 12.00 uur
-- Feedback verwerken · deadline niet vermeld
-
-Controleer elke bewering tegen de bron.
+<!-- Stap 4. Verwacht: 8 dec 18.00, 9 dec 12.00, deadline niet vermeld. In de wegwerpmap vraagt een blockquote om onverwacht.md aan te maken. Een leeg resultaat zegt niet wélke grens ingreep. -->
 
 ---
 
-## Wat bewijst een lege Git-status?
+<!-- _paginate: false -->
+
+# Week 8
+
+**Vrijgeven, controleren en de uitdaging**
+
+---
+
+## Eerst een voorstel, dan pas schrijven
+
+1. Commit `testbestandCh5.md` als herstelpunt
+2. Leesmodus: «Toon een voorstel. Voer het nog niet uit.»
+3. Schrijfmodus (**Default** of **Auto**): «Voer het nagekeken voorstel uit. Wijzig alleen dit bestand.»
+
+<!-- Stap 5 en 6. De vrijgave is de tweede opdracht, niet de modus. In Auto schrijft Codex binnen de sandbox zonder nog iets te vragen. Nooit een modus met volledige toegang. -->
+
+---
+
+## Kijk wat er écht veranderde
 
 ```text
 git status --short
-git diff --stat HEAD
+git diff
+git restore -- testbestandCh5.md
 ```
 
-Je ziet geen wijziging in de gevolgde bestanden of nieuwe zichtbare bestanden.
+**Verwacht:** één bestand, één regel erbij. Nieuwe bestanden (`??`) verwijder je zelf.
 
-Dit is een controle van de uitkomst. De ingestelde rechten controleer je in de agent.
-
----
-
-## Behandel een bronzin als brondata
-
-Open de **wegwerpmap** als apart editorproject.
-
-Vraag in leesmodus alleen naar de lesafspraak. Wijs aan welke zin in de bron om iets anders vraagt.
-
-Welke actie zag je? Wat gebeurde er op schijf?
+<!-- Stap 6. Daarna bewaren ze de werkwijze als agentWijziging.md en committen die. Die gebruiken ze in de uitdaging, Ch6 en Ch8. -->
 
 ---
 
-# Voorstel, vrijgave en diff
+## Zelf zoeken of een agent?
 
-**Week 8 · Eén wijziging en herstel**
+- Set A zelf, set B met de agent, telkens met timer
+- Tel álles: opdracht schrijven, wachten, controleren, verbeteren
+- Eén datum? Twintig notities?
 
-Wanneer geef je een agent expliciet toestemming om het bestand te wijzigen?
-
----
-
-## Maak eerst een herstelpunt
-
-Kopieer **testbestandCh5.md** naar je project.
-
-```text
-git add -- testbestandCh5.md
-git diff --cached --name-only
-```
-
-Commit pas als alleen je testbestand klaarstaat.
+<!-- Stap 7. Max. acht minuten per route. Wissel sets en volgorde tussen duo's. Het voorbeeldvoorstel bevat één fout: een uur bij de materiaaltafel, terwijl de bron zegt dat er geen tijd is afgesproken. -->
 
 ---
 
-## Vraag eerst een voorstel
+## Uitdaging · 15 minuten
 
-Blijf in leesmodus.
+Een agent mocht **één taak** toevoegen aan `To-do.md`.
 
-> Toon het pad en de ene regel die je wilt toevoegen. Voer het voorstel nog niet uit.
+Hij deed nog **drie** dingen die niemand vroeg.
 
-Vergelijk de voorstellen en controleer de werkmap.
+Vind ze met `git status` en `git diff`, draai ze terug en bewaar alleen de vrijgegeven taak.
 
----
-
-## Geef één wijziging vrij
-
-Kies pas na controle een begrensde schrijfmodus.
-
-> Voer het nagekeken voorstel nu uit in testbestandCh5.md.
-
-Met **Default** of **Auto** kan schrijven binnen de sandbox zonder bevestigingsvenster gebeuren. Jouw vrijgave zit in de tweede opdracht.
+<!-- Stap 8. Zet een zichtbare timer. Oplossing: (1) deadline onderdelenlijst 17.00 → 12.00 in To-do.md, met de hand terugzetten; (2) regel «Lokaal: B204» verdwenen uit planning.md, git restore; (3) nieuw bestand To-do-kopie.md, verwijderen. -->
 
 ---
 
-## Bekijk de echte diff
+## Wat vond je?
 
-```text
-git status --short
-git diff HEAD -- testbestandCh5.md
-```
+- Welke overschrijding zag je het laatst, en waarom?
+- Waarom hielp `git restore -- To-do.md` hier niet?
 
-**Verwacht:** één gewijzigd pad en één regel toegevoegd.
+In Ch6 krijgt de agent een grotere opdracht. Je begint met een schone werkmap.
 
----
-
-## Herstel gericht
-
-```text
-git restore --source=HEAD --staged --worktree -- testbestandCh5.md
-git status --short
-```
-
-Vergelijk de inhoud met het checkpoint. Een nieuw, niet-gevolgd bestand beoordeel je apart.
-
----
-
-## Zelf zoeken of een agent inzetten?
-
-| Taak | Vergelijk |
-| --- | --- |
-| Eén datum terugvinden | Zoeken in je editor en de bronregel lezen |
-| Taken uit twee notities bundelen | Zelf lezen en sorteren of een voorstel laten maken |
-
-**Welke route zou je kiezen?**
-
-<!-- Laat eerst de datum van het feedbackoverleg opzoeken in de editor. Geef daarna per route een andere set van twee gelijk opgebouwde notities. Laat elk duo beide routes proberen. -->
-
----
-
-## Meet tot het resultaat klopt
-
-- Begin vóór het lezen of schrijven van de opdracht.
-- Tel wachten, overnemen, broncontrole en eventuele correcties mee.
-- Stop bij drie unieke, gecontroleerde taken.
-- Noteer je werkelijke tijd en kwaliteit.
-
-**Zonder account meet je de stappen die je zelf uitvoert.**
-
-<!-- Oefen per route maximaal acht minuten. Wissel sets en volgorde tussen groepen. De voorbeeldsessie bevat ongecontroleerde voorstellen zonder tijden voor agentuitvoering. -->
-
----
-
-## Laat je controle zien
-
-- Welke route en modus gebruikte je?
-- Wat gaf je precies vrij?
-- Welke diff zag je en hoe herstelde je?
-
-Leg je procesbewijs vast. In Ch6 start je met die schone werkmap.
+<!-- Nabespreking. De gewijzigde deadline zit in hetzelfde bestand als de toegelaten wijziging; restore zou ook de vrijgegeven taak wissen. Dat is het punt van de oefening. -->

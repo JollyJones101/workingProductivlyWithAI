@@ -1,6 +1,6 @@
 # Voorbeeldsessie Ch5
 
-Oefenmateriaal met fictieve uitvoer. Gebruik de volgende voorbeelden om de agentuitvoer te beoordelen zonder account. Bewaar in je procesbewijs dat je de agentresultaten hebt geanalyseerd en de Git-controles zelf hebt gedaan.
+Oefenmateriaal met fictieve uitvoer. Gebruik deze voorbeelden in de oefenroute, als je geen lesaccount hebt of de koppeling niet werkt. De Git-controles voer je altijd zelf uit.
 
 ## Week 7 · Alleen lezen
 
@@ -30,13 +30,13 @@ In de leesfase stelt de agent voor om uitsluitend aan `testbestandCh5.md` één 
 +Gecontroleerde wijziging voor Ch5.
 ```
 
-1. Zet het testbestand als checkpoint vast volgens stap 6 van het leerpad.
-2. Controleer het voorbeeldvoorstel. Voeg dan in je editor zelf de voorgestelde regel toe en sla op. Zo speel je de agentwijziging lokaal na.
-3. Voer de Git-controle en het herstel uit stap 9 uit. Vergelijk jouw diff met het voorbeeld en vermeld het verschil tussen de gesimuleerde toestemming en de eigen bestandswijziging.
+1. Zet het testbestand als checkpoint vast volgens stap 5 van het leerpad.
+2. Controleer het voorbeeldvoorstel. Voeg dan in je editor zelf de voorgestelde regel toe en sla op. Zo speel je de agentwijziging na.
+3. Voer de Git-controle en het herstel uit stap 6 uit. Vergelijk jouw diff met het voorbeeld.
 
 ## Week 8 · Keuzeproef zonder account
 
-De voorstellen hieronder zijn voor de les geschreven. Gebruik het voorstel voor de set die je in stap 10 toegewezen kreeg. Behandel het als ongecontroleerde uitvoer. Je meet zelf de tijd om je opdracht te schrijven, het voorstel over te nemen en het te controleren en zo nodig te herstellen. In deze route zijn geen tijden voor een live agent beschikbaar.
+De voorstellen hieronder zijn voor de les geschreven. Gebruik het voorstel voor set B in stap 7 (of set A als je groep de sets omwisselde). Behandel het als ongecontroleerde uitvoer: in elk voorstel zit **één fout**. Je meet zelf de tijd om je opdracht te schrijven, het voorstel over te nemen, het te controleren en te verbeteren.
 
 ### Set A · Affiche
 

@@ -4,9 +4,11 @@ Gebruik de fictieve oefenvault `miniVaultOefening` uit Ch2 en het Git-checkpoint
 
 | Bestand | Gebruik |
 | --- | --- |
-| [`testbestandCh5.md`](testbestandCh5.md) | Kopieer in week 8 naar de vault en commit het als herstelpunt. |
-| [`wegwerpmap`](wegwerpmap/) | Kopieer in week 7 apart en open de map als eigen editorproject voor de brondata-oefening. |
-| [`voorbeeldSessie.md`](voorbeeldSessie.md) | Lokale oefenroute als je koppeling, lesaccount of agentmodus ontbreekt. |
+| [`wegwerpmap`](wegwerpmap/) | Stap 4: kopieer apart en open als eigen editorproject voor de verstopte opdracht. |
+| [`testbestandCh5.md`](testbestandCh5.md) | Stap 5: kopieer naar de vault en commit het als herstelpunt. |
+| [`keuzeproef`](keuzeproef/) | Stap 7: twee sets notities om zelf zoeken en een agent te vergelijken. |
+| [`uitdaging`](uitdaging/) | Stap 8: het agentresultaat met drie niet-gevraagde wijzigingen. |
+| [`voorbeeldSessie.md`](voorbeeldSessie.md) | Oefenroute als je koppeling, lesaccount of agentmodus ontbreekt. |
 
 ## Codex CLI in de geïntegreerde terminal
 
