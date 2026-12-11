@@ -14,7 +14,7 @@ In deze les bouw je één prompt die zo'n notitie omzet in drie bruikbare bestan
 | `agenda.md` | Waar en wanneer het feedbackoverleg plaatsvindt |
 | `prompt.md` | Jouw herbruikbare prompt, klaar voor de volgende notitie |
 
-**Zo lees je elke stap.** Bovenaan staat de **opdracht**: genummerde handelingen die je uitvoert. Daaronder staat **klaar als**: waaraan je ziet dat je verder mag. Uitleg en voorbeelden staan daarna, voor wie ze nodig heeft.
+**Zo lees je elke stap.** Bovenaan staat de **opdracht**: genummerde handelingen die je uitvoert. Daaronder staat **klaar als**: waaraan je ziet dat je verder mag. Daarna volgt de uitleg. Alleen oplossingen en hulp bij problemen zijn ingeklapt.
 
 **Met of zonder chat?** Heb je een door je opleiding toegelaten chatdienst, gebruik die dan. Zonder chat volg je de **oefenroute**: je leest de voorbereide antwoorden A, B en C in [`oefenuitvoer.md`](startbestanden/oefenuitvoer.md) en verstuurt niets. Elke stap zegt wat je op de oefenroute doet.
 
@@ -38,9 +38,9 @@ In deze les bouw je één prompt die zo'n notitie omzet in drie bruikbare bestan
 - Lege zijbalk? Dan opende je de map erboven.
 - Heet je bestand `lesnotities.md.txt`? Hernoem het naar `lesnotities.md`.
 
-Een **vault** is gewoon een map met notities. De notities zijn Markdown-bestanden: tekst met een paar tekens voor structuur. `#` begint een titel, `- [ ]` maakt een afvinktaak.
-
 </details>
+
+Een **vault** is gewoon een map met notities. De notities zijn Markdown-bestanden: tekst met een paar tekens voor structuur. `#` begint een titel, `- [ ]` maakt een afvinktaak.
 
 ## 2. Kies waar AI helpt
 
@@ -84,12 +84,7 @@ Een **vault** is gewoon een map met notities. De notities zijn Markdown-bestande
 
 **Klaar als:** je een antwoord hebt en kunt zeggen of je er je week mee kunt plannen.
 
-<details>
-<summary>Wat je waarschijnlijk ziet</summary>
-
-Een nette alinea, maar geen takenlijst en geen agenda. De opdracht zei niet voor wie het antwoord is of welke vorm je wil, dus de chat moest raden. Plak alleen deze fictieve tekst: wat je verstuurt, kan de dienst verwerken.
-
-</details>
+**Wat je waarschijnlijk ziet:** een nette alinea, maar geen takenlijst en geen agenda. De opdracht zei niet voor wie het antwoord is of welke vorm je wil, dus de chat moest raden. Plak alleen deze fictieve tekst: wat je verstuurt, kan de dienst verwerken.
 
 ## 4. Bouw een precieze opdracht
 
@@ -132,10 +127,12 @@ EINDE BRON
 
 **Klaar als:** je drie aparte blokken hebt met als titel `samenvatting.md`, `To-do.md` en `agenda.md`.
 
-<details>
-<summary>Waarom werkt deze prompt beter?</summary>
+**Waarom werkt deze prompt beter?** Een goede prompt zegt wat je wil, voor wie, op basis van welke bron, in welke vorm, en waaraan jij het resultaat achteraf controleert. Die laatste regels heten **acceptatiecriteria**, bijvoorbeeld «precies één afvinkitem per taak».
 
-Een goede prompt zegt wat je wil, voor wie, op basis van welke bron, in welke vorm, en waaraan jij het resultaat achteraf controleert. Die laatste regels heten **acceptatiecriteria**, bijvoorbeeld «precies één afvinkitem per taak». Juiste voorspelling: drie taken en één afspraak (het feedbackoverleg).
+<details>
+<summary>Juiste voorspelling</summary>
+
+Drie taken en één afspraak (het feedbackoverleg).
 
 </details>
 
@@ -193,14 +190,9 @@ De rij «Definitieve presentatie, vrijdag 11 december 2026, 16.00 uur, B204» is
 
 **Klaar als:** `prompt.md` onderaan die regel heeft.
 
-<details>
-<summary>Waarom dit ertoe doet</summary>
-
-Vanaf het versturen verwerkt de dienst je tekst op afstand. «Niet gebruikt voor training» zegt nog niets over hoelang de dienst je tekst bewaart: dat zijn twee aparte vragen.
+**Waarom dit ertoe doet.** Vanaf het versturen verwerkt de dienst je tekst op afstand. «Niet gebruikt voor training» zegt nog niets over hoelang de dienst je tekst bewaart: dat zijn twee aparte vragen.
 
 Over formaat: je vault staat in Markdown omdat het leesbare tekst blijft en Obsidian het netjes toont. Voor een webpagina gebruik je HTML, voor een opgelegd sjabloon Word. Een extensie hernoemen verandert het formaat niet: `agenda.docx` noemen maakt er nog geen Word-bestand van.
-
-</details>
 
 ## 8. Uitdaging: een nieuwe notitie in een kwartier
 

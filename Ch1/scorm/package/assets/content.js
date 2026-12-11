@@ -408,6 +408,9 @@
     }
     return html + "</div>";
   }
+  function uitleg(title, html) {
+    return '<div class="block learn"><h3>' + title + "</h3>" + html + "</div>";
+  }
   function hulp(title, html) {
     return '<details class="solution"><summary>' + title + "</summary>" + html + "</details>";
   }
@@ -493,7 +496,8 @@
             '<li>Lukt uitpakken niet? <a href="downloads/lesnotities.md" download>Download lesnotities.md</a> en zet het in een zelfgemaakte map <code>miniVault</code>.</li>' +
             "<li>Lege zijbalk? Dan opende je de map erboven.</li>" +
             "<li>Heet je bestand <code>lesnotities.md.txt</code>? Hernoem het naar <code>lesnotities.md</code>.</li>" +
-            "</ul><p>Een <strong>vault</strong> is gewoon een map met Markdown-notities. <code>#</code> begint een titel, <code>- [ ]</code> maakt een afvinktaak.</p>" +
+            "</ul>") +
+          uitleg("Wat is een vault?", "<p>Een <strong>vault</strong> is gewoon een map met Markdown-notities. <code>#</code> begint een titel, <code>- [ ]</code> maakt een afvinktaak.</p>" +
             fig(SVG_VAULT, "De map miniVault met de bron. De andere bestanden maak je zelf in stap 6.")),
         success:
           "Je ziet de titel «Samenwerken aan een groepspresentatie».",
@@ -518,7 +522,7 @@
             "Lees <code>lesnotities.md</code> één keer helemaal.",
             "Beantwoord hieronder bij het controlepunt de drie vragen: zelf doen, AI met controle, of eerst een andere bron zoeken?"
           ]) +
-          hulp("Schema", fig(SVG_DECISION, "AI ordent en jij controleert; feiten uit de bron zoek je zelf of in een bevestigde bron.")),
+          uitleg("Zo kies je", fig(SVG_DECISION, "AI ordent en jij controleert; feiten uit de bron zoek je zelf of in een bevestigde bron.")),
         success:
           "De indeling is AI-werk met controle. B204 vind je sneller zelf met Ctrl+F. De presentatie staat nergens in de notitie.",
         xp: 10,
@@ -572,7 +576,7 @@
             ]) + '<blockquote>' + ANSWER_A + "</blockquote>";
           }
           return '<div id="routeSlot"></div>' + body +
-            hulp("Waarom alleen fictieve tekst?", "<p>Wat je verstuurt, kan de dienst verwerken. Plak daarom alleen de fictieve notitie, nooit je echte vault of studiegegevens.</p>" +
+            uitleg("Waarom alleen fictieve tekst?", "<p>Wat je verstuurt, kan de dienst verwerken. Plak daarom alleen de fictieve notitie, nooit je echte vault of studiegegevens.</p>" +
               fig(SVG_ROUTES, "Beide routes leiden naar dezelfde bestanden."));
         },
         success:
@@ -601,7 +605,7 @@
           var steps = route === "offline"
             ? [
                 "Beantwoord eerst de twee voorspelvragen bij het controlepunt: hoeveel taken en afspraken staan er in de notitie?",
-                "Open antwoord B hieronder. Dat is wat een chat antwoordt op de prompt.",
+                "Lees antwoord B hieronder. Dat is wat een chat antwoordt op de prompt.",
                 "Tel in antwoord B de taken en afspraken. Klopte je voorspelling?"
               ]
             : [
@@ -613,12 +617,12 @@
           return (
             opdracht(steps) +
             "<h3>De prompt</h3>" + cb(PROMPT_PRECISE) +
-            hulp("Antwoord B · uitvoer van deze prompt" + (route === "offline" ? "" : " (als je chat niet lukt)"),
+            (route === "offline" ? uitleg : hulp)("Antwoord B · uitvoer van deze prompt" + (route === "offline" ? "" : " (als je chat niet lukt)"),
               "<p>Kopieer per bestand de inhoud van het blok. Let op: er zit een fout in die je in stap 5 zoekt.</p>" +
               "<h3>samenvatting.md</h3>" + cb(ANSWER_B_SAMENVATTING) +
               "<h3>To-do.md</h3>" + cb(ANSWER_B_TODO) +
               "<h3>agenda.md</h3>" + cb(ANSWER_B_AGENDA)) +
-            hulp("Waarom werkt deze prompt beter?",
+            uitleg("Waarom werkt deze prompt beter?",
               "<p>De regels achteraan heten <strong>acceptatiecriteria</strong>: eigenschappen die je achteraf kunt nakijken, zoals «precies één afvinkitem per taak».</p>" +
               fig(SVG_PROMPT, "Vijf onderdelen die je in de precieze opdracht vastlegt.") +
               fig(SVG_COMPARE, "De vage opdracht levert één blok; de precieze opdracht levert drie aparte bestanden."))
@@ -661,7 +665,7 @@
             "Kijk of de derde taak in je <code>To-do.md</code> «deadline niet vermeld» heeft."
           ]) +
           "<h3>Agenda uit antwoord B</h3>" + cb(ANSWER_B_AGENDA) +
-          hulp("Schema van wat de bron echt zegt", fig(SVG_TIMELINE, "Twee bevestigde deadlines, één bevestigd overleg en één onbevestigde presentatie.")),
+          hulp("Oplossing in een schema (eerst zelf proberen)", fig(SVG_TIMELINE, "Twee bevestigde deadlines, één bevestigd overleg en één onbevestigde presentatie.")),
         success:
           "Je kunt de zin aanwijzen die B204 aan het feedbackoverleg koppelt, en je agenda bevat alleen die ene afspraak.",
         xp: 10,
@@ -697,8 +701,8 @@
           hulp("Hulp bij deze stap",
             "<ul><li>In een teksteditor bewaar je elk bestand met <code>.md</code> naast <code>lesnotities.md</code>.</li>" +
             "<li>Zie je de hele notitie als code? Dan plakte je de buitenste backticks mee.</li></ul>" +
-            '<p><a class="btn-download" href="downloads/referentieVault.zip" download>⬇ Referentievault (vergelijken of hervatten)</a></p>' +
-            fig(SVG_LINKS, "De drie resultaten linken naar dezelfde bron. prompt.md is herbruikbaar.")),
+            '<p><a class="btn-download" href="downloads/referentieVault.zip" download>⬇ Referentievault (vergelijken of hervatten)</a></p>') +
+          fig(SVG_LINKS, "De drie resultaten linken naar dezelfde bron. prompt.md is herbruikbaar."),
         success:
           "Je map bevat <code>lesnotities.md</code>, <code>samenvatting.md</code>, <code>To-do.md</code>, <code>agenda.md</code> en <code>prompt.md</code>.",
         xp: 10,
@@ -720,8 +724,8 @@
               "Zet onderaan <code>prompt.md</code> deze regel en vul hem in:" + cb(PROMPT_FOOTER),
               "Beantwoord de twee vragen bij het controlepunt."
             ]) +
-            hulp("Fictieve beleidskaart", "<p>" + POLICY + "</p>") +
-            hulp("Meer uitleg: gegevensstroom en formaat",
+            uitleg("Fictieve beleidskaart" + (route === "offline" ? "" : " (voor wie geen chat gebruikt)"), "<p>" + POLICY + "</p>") +
+            uitleg("Gegevensstroom en formaat",
               fig(SVG_DATAFLOW, "De tekst verlaat je toestel bij het versturen. Daarna kan de dienst verwerken, bewaren en hergebruiken.") +
               "<p>Markdown voor je vault, HTML voor een webpagina, Word voor een opgelegd sjabloon. Een extensie hernoemen verandert het formaat niet.</p>" +
               fig(SVG_FORMATS, "Dezelfde versieafspraak in Markdown, HTML en Word."))
@@ -794,8 +798,8 @@
           "Bewaar de drie verbeterde bestanden in de map <code>labo</code>.",
           "Duid bij het controlepunt de fouten aan die je vond."
         ], null, null) +
-        '<p class="field-help">Zonder chat (oefenroute): open antwoord C hieronder in plaats van stap 3. Er zitten <strong>twee</strong> fouten in. Heb je notities van een echte les zonder persoonlijke gegevens? Gebruik die gerust, met een toegelaten dienst.</p>' +
-        hulp("Antwoord C · To-do en agenda voor het labo",
+        '<p class="field-help">Zonder chat (oefenroute): lees antwoord C hieronder in plaats van stap 3. Er zitten <strong>twee</strong> fouten in. Heb je notities van een echte les zonder persoonlijke gegevens? Gebruik die gerust, met een toegelaten dienst.</p>' +
+        uitleg("Antwoord C · voor wie geen chat gebruikt",
           "<h3>To-do.md</h3>" + cb(ANSWER_C_TODO) +
           "<h3>agenda.md</h3>" + cb(ANSWER_C_AGENDA)) +
         fig(SVG_FINAL, "Je mini-vault en de uitdaging."),
