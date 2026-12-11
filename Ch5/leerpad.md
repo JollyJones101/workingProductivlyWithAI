@@ -214,6 +214,7 @@ Je **vrijgave** is de tweede opdracht, niet de modus. In **Auto** kan Codex binn
 
 - **De diff toont andere bestanden.** Stop de agent. Bekijk elk pad zelf voor je iets herstelt.
 - **Een nieuw bestand verschijnt met `??`.** `git restore` kent dat bestand niet. Verwijder het zelf als je zeker weet dat de agent het maakte.
+- **De agent deed iets wat je niet begrijpt.** Loop de zes vragen uit je `foutzoeker.md` van Ch4 af: lag het aan de opdracht, de context, het harnas, een tool, de agent of het model?
 - **De schrijfmodus is onduidelijk.** Gebruik de [CLI-route](startbestanden/leesMij.md#codex-cli-in-de-geïntegreerde-terminal) of de oefenroute.
 
 </details>

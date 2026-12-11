@@ -441,6 +441,7 @@
             hulp("Hulp bij deze stap",
               "<ul><li><strong>De diff toont andere bestanden.</strong> Stop de agent. Bekijk elk pad zelf voor je iets herstelt.</li>" +
               "<li><strong>Een nieuw bestand met <code>??</code>.</strong> <code>git restore</code> kent dat bestand niet. Verwijder het zelf als je zeker weet dat de agent het maakte.</li>" +
+              "<li><strong>De agent deed iets wat je niet begrijpt.</strong> Loop de zes vragen uit je <code>foutzoeker.md</code> van Ch4 af: opdracht, context, harnas, tool, agent of model?</li>" +
               "<li><strong>De schrijfmodus is onduidelijk.</strong> Gebruik de CLI-route uit stap 2 of de oefenroute.</li></ul>");
         },
         success: "De diff toonde precies één toegevoegde regel in één bestand, <code>git status --short</code> is na het herstel leeg en <code>agentWijziging.md</code> is vastgelegd.",
