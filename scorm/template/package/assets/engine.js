@@ -1542,9 +1542,17 @@
     state.screen = screen;
     saveState(true);
     render();
-    window.scrollTo(0, 0);
     var main = document.getElementById("main");
-    if (main) { main.focus(); }
+    if (main) {
+      try { main.focus({ preventScroll: true }); } catch (e) { main.focus(); }
+    }
+    scrollToTop();
+  }
+
+  function scrollToTop() {
+    /* Direct naar boven: een vloeiende scroll wordt anders onderbroken. */
+    try { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); } catch (e) { window.scrollTo(0, 0); }
+    if (document.scrollingElement) { document.scrollingElement.scrollTop = 0; }
   }
 
   function next() {
@@ -1570,7 +1578,7 @@
     saveState(true);
     Scorm.commit();
     render();
-    window.scrollTo(0, 0);
+    scrollToTop();
   }
 
   function render() {
