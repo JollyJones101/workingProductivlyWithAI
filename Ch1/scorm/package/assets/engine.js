@@ -1625,6 +1625,25 @@
   /* Volledig scherm                                                    */
   /* ------------------------------------------------------------------ */
 
+  function setupTheme() {
+    var btn = document.getElementById("btnTheme");
+    if (!btn) { return; }
+    var root = document.documentElement;
+    function update() {
+      var dark = root.getAttribute("data-theme") === "dark";
+      btn.setAttribute("aria-pressed", dark ? "true" : "false");
+      btn.querySelector(".theme-label").textContent = dark ? "Licht" : "Donker";
+      btn.querySelector(".theme-icon").textContent = dark ? "☀" : "☾";
+    }
+    btn.addEventListener("click", function () {
+      var dark = root.getAttribute("data-theme") !== "dark";
+      if (dark) { root.setAttribute("data-theme", "dark"); } else { root.setAttribute("data-theme", "light"); }
+      try { localStorage.setItem("scorm.theme", dark ? "dark" : "light"); } catch (e) {}
+      update();
+    });
+    update();
+  }
+
   function setupFullscreen() {
     var fsBtn = document.getElementById("btnFullscreen");
     if (!fsBtn) { return; }
@@ -1728,6 +1747,7 @@
     });
 
     setupFullscreen();
+    setupTheme();
     render();
   }
 
