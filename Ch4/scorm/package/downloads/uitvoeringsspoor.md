@@ -146,10 +146,5 @@ Jij vergelijkt met `lesnotities.md`. Om 12.00 uur moet de feedback gelezen zijn.
 
 **Wat ontbrak er in de context?** ________
 
----
+**Jouw betere antwoord:** ________
 
-## Wat je straks moet kunnen uitleggen
-
-1. Waar kwam de instructie «lees eerst de bron» vandaan?
-2. Welk onderdeel begrenst de toegang tot de bestanden?
-3. Waarom kan spoor B de afspraak niet bevestigen en wat had het model moeten zeggen?

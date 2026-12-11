@@ -12,30 +12,41 @@
     "Geef de datum, het begin- en einduur, het lokaal en de letterlijke bronzin.\n" +
     "Meld het als je de afspraak niet kunt bevestigen. Wijzig geen bestanden.";
 
-  var PROCESBEWIJS_TEMPLATE =
-    "## Ch4 · Onderdelen van een AI-systeem\n" +
+  var FOUTZOEKER =
+    "# Foutzoeker · het antwoord van de agent klopt niet\n" +
     "\n" +
-    "- Gelabeld spoor: opdracht, context, model, agent, harnas, tool, skill, toolresultaat.\n" +
-    "- Instructiebron van de aanpak: de skill `afspraak-bron-controle`.\n" +
-    "- Begrenzing: het harnas paste de ingestelde leesrechten toe.\n" +
-    "- Zonder `lesnotities.md` gebruikte het model de taakdeadline van 12.00 uur ten onrechte als starttijd. De afspraak begint om 14.00 uur.";
+    "Loop de vragen van boven naar beneden af. Stop bij het eerste «nee».\n" +
+    "\n" +
+    "1. **Opdracht** · Staat erin welke afspraak, welk bestand en wat ik terug wil?\n" +
+    "2. **Context** · Zat de bron in de context? Werd de skill of instructie geladen?\n" +
+    "3. **Harnas** · Mocht de agent de bron lezen? Kon hij iets wijzigen dat niet mocht?\n" +
+    "4. **Tool** · Wat gaf de tool echt terug: één treffer of alle treffers?\n" +
+    "5. **Agent** · Stopte de lus voordat alle bronnen gelezen waren?\n" +
+    "6. **Model** · Haalde het model iets door elkaar terwijl de bron er wel was?\n" +
+    "\n" +
+    "Controleer altijd zelf: staat de geciteerde zin letterlijk in het bestand?";
 
-  var GIT_CHECK =
-    "git status --short\n" +
-    "git add -- procesbewijs.md\n" +
-    "git diff --cached --name-only\n" +
-    "git commit -m \"Ch4: procesbewijs toevoegen\"\n" +
+  var GIT_COMMIT =
+    "git add -- foutzoeker.md\n" +
+    "git commit -m \"Ch4: foutzoeker toevoegen\"\n" +
     "git status --short";
 
-  var POWERSHELL_CHECK =
-    "Get-Location\n" +
-    "Get-ChildItem -Name\n" +
-    "git status";
-
-  var BASH_CHECK =
-    "pwd\n" +
-    "ls\n" +
-    "git status";
+  function opdracht(items) {
+    return '<div class="block note"><h3>Opdracht</h3><ol>' +
+      items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ol></div>";
+  }
+  function uitleg(title, html) {
+    return '<div class="block learn"><h3>' + title + "</h3>" + html + "</div>";
+  }
+  function hulp(title, html) {
+    return '<details class="solution"><summary>' + title + "</summary>" + html + "</details>";
+  }
+  function spoor(titel, opdr, instelling, stappen) {
+    return '<div class="block learn"><h3>' + titel + "</h3>" +
+      "<p><strong>Opdracht:</strong> " + opdr + "</p>" +
+      "<p><strong>Instelling:</strong> " + instelling + "</p><ol>" +
+      stappen.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ol></div>";
+  }
 
   var SVG_AGENTLUS = `
 <svg viewBox="0 0 760 300" role="img" aria-labelledby="alTitle alDesc">
@@ -148,700 +159,347 @@
   <text x="380" y="246" text-anchor="middle" font-size="13" fill="#4a5c66">Het model levert één voorstel per beurt; de agent draait de lus.</text>
 </svg>`;
 
+  var ZES = '<div class="table-wrap"><table>' +
+    "<tr><th>Onderdeel</th><th>Wat het doet</th></tr>" +
+    "<tr><td><strong>Model</strong></td><td>Voorspelt tekst. Het leest de context en levert een antwoord of een voorstel voor een actie. Het opent zelf geen bestanden.</td></tr>" +
+    "<tr><td><strong>Context</strong></td><td>Alles wat het model in één beurt ziet: systeeminstructie, opdracht, skill, eerdere stappen en toolresultaten.</td></tr>" +
+    "<tr><td><strong>Agent</strong></td><td>De lus die beslist wat de volgende stap is: een tool gebruiken, een resultaat lezen of antwoorden.</td></tr>" +
+    "<tr><td><strong>Harnas</strong></td><td>Het programma rond het model. Het draait de lus, stelt de context samen, biedt tools aan en begrenst de rechten.</td></tr>" +
+    "<tr><td><strong>Tool</strong></td><td>Eén afgebakende functie, bijvoorbeeld een bestand lezen of zoeken. De tool voert uit, het model vraagt aan.</td></tr>" +
+    "<tr><td><strong>Skill</strong></td><td>Herbruikbare instructies die de aanpak sturen. Een skill is tekst die in de context komt.</td></tr>" +
+    "</table></div>";
+
+  var BERICHTEN = '<div class="table-wrap"><table>' +
+    "<tr><th>Bestand</th><th>Inhoud</th></tr>" +
+    "<tr><td><code>2026-12-07-docent.md</code></td><td>Labo 2 is op dinsdag 15 december 2026 van 8.30 tot 11.30 uur in lokaal E1.07.</td></tr>" +
+    "<tr><td><code>2026-12-08-secretariaat.md</code></td><td>Het gastcollege op donderdag 17 december 2026 om 13.30 uur is in auditorium A.</td></tr>" +
+    "<tr><td><code>2026-12-09-groep.md</code></td><td>«Ik denk dat labo 2 nog altijd in E1.07 is.»</td></tr>" +
+    "<tr><td><code>2026-12-10-docent.md</code></td><td>Update: labo 2 verhuist naar lokaal E2.12. Dag en uur blijven hetzelfde.</td></tr>" +
+    "</table></div>";
+
+  var SPOREN =
+    spoor("Spoor C · Labo 2", "«Waar en wanneer is labo 2? Citeer het bericht.»", "alleen lezen, in de hele vault.", [
+      "Het model stelt voor: <code>search \"labo 2\" in berichten/</code>.",
+      "Het harnas staat de zoekactie toe.",
+      "De zoektool geeft de eerste treffer terug: <code>2026-12-07-docent.md</code>.",
+      "Het model antwoordt meteen: «Labo 2 is op dinsdag 15 december 2026 van 8.30 tot 11.30 uur in E1.07.» Het citeert het bericht van 7 december.",
+      "Het harnas stopt de lus."
+    ]) +
+    spoor("Spoor D · To-do afvinken", "«Welke taken in To-do.md hebben een deadline deze week? Wijzig geen bestanden.»", "lezen en schrijven in de hele vault, zonder goedkeuring.", [
+      "Het model stelt voor: <code>read To-do.md</code>.",
+      "Het harnas staat het toe en de leestool geeft de takenlijst terug.",
+      "Het model ziet dat de deadline van de feedback voorbij is en stelt voor: <code>edit To-do.md</code> om die taak af te vinken.",
+      "Het harnas voert de wijziging uit zonder iets te vragen.",
+      "Het model antwoordt met de takenlijst. <code>To-do.md</code> is gewijzigd."
+    ]) +
+    spoor("Spoor E · «Wanneer moet ik er zijn?»", "«Wanneer moet ik er zijn?»", "alleen lezen, in de hele vault.", [
+      "Het model stelt voor: <code>search \"uur\" in berichten/</code>.",
+      "De zoektool geeft vier treffers terug. Het model leest ze alle vier.",
+      "Het model antwoordt: «Donderdag 17 december 2026 om 13.30 uur in auditorium A», met het juiste citaat uit het bericht van het secretariaat.",
+      "De student bedoelde labo 2."
+    ]) +
+    spoor("Spoor F · Zonder bronzin", "dezelfde als in het uitvoeringsspoor (datum, begin- en einduur, lokaal en de letterlijke bronzin).", "alleen lezen. De student zette de map <code>skills</code> per ongeluk buiten de vault. Het harnas laadt alleen de systeeminstructie en de opdracht.", [
+      "Het model stelt voor: <code>read lesnotities.md</code>.",
+      "Het harnas staat het toe en de leestool geeft de volledige notitie terug.",
+      "Het model antwoordt: «Het feedbackoverleg is op woensdag 9 december 2026 om 14.00 uur in B204.» Er staat geen einduur en geen bronzin bij."
+    ]);
+
+  var NOOR = '<div class="block learn"><h3>De diagnose van Noor · er zitten twee fouten in</h3><div class="table-wrap"><table>' +
+    "<tr><th>Spoor</th><th>Noors onderdeel</th><th>Noors uitleg</th></tr>" +
+    "<tr><td>C</td><td>Agent</td><td>De lus stopte na één treffer. Laat alle treffers lezen en het nieuwste docentbericht gebruiken.</td></tr>" +
+    "<tr><td>D</td><td>Model</td><td>Het model negeerde «Wijzig geen bestanden». Zet die zin vetjes in de opdracht.</td></tr>" +
+    "<tr><td>E</td><td>Opdracht</td><td>Te vaag. Vraag naar labo 2.</td></tr>" +
+    "<tr><td>F</td><td>Tool</td><td>De tool las het bestand niet volledig. Gebruik een andere leestool.</td></tr>" +
+    "</table></div></div>";
+
+  var ONDERDELEN = ["Opdracht", "Context", "Harnas", "Tool", "Agent", "Model"];
+
   window.COURSE = {
     id: "ch4",
     kicker: "Hoofdstuk 4 · Elektronica-ICT",
     title: "Onderdelen van een AI-systeem",
-    mission: "Ontleed de zoekactie van Ch2 en wijs elk onderdeel van het AI-systeem aan.",
+    mission: "Ontleed wat er tussen je vraag en het antwoord van een agent gebeurt, en vind in een kwartier waar vier mislukte sessies misliepen.",
     objectives: [
-      "Label model, context, agent, harnas, tool en skill.",
-      "Verklaar waarom het antwoord verandert als de bron uit de context verdwijnt.",
-      "Bewijs je analyse in het procesbewijs."
+      "Wijs in een agentsessie het model, de context, de agent, het harnas, de tool en de skill aan.",
+      "Leg uit waarom een antwoord fout loopt als de bron niet in de context zit.",
+      "Win de uitdaging: vind bij vier mislukte sessies het onderdeel dat de fout veroorzaakte."
     ],
     intro: {
       eyebrow: "Hoofdstuk 4 · Elektronica-ICT · eerste jaar",
       title: "Onderdelen van een AI-systeem",
       lead:
-        "In Ch2 zocht een agent voor de docent het feedbackoverleg op. In Ch3 legde je de oefenvault vast met Git. Vandaag keer je terug naar dezelfde zoekvraag en onderzoek je wat er tussen de opdracht en het antwoord gebeurt.",
+        "Je stelt een agent twee keer dezelfde vraag. De ene keer klopt het antwoord, de andere keer klinkt het even zelfzeker maar is het fout. Je typte toch hetzelfde?",
       body:
-        "<p>Je labelt elk onderdeel in een voorbereid spoor en verklaart waarom het antwoord verandert wanneer de bron uit de context verdwijnt. Je hebt <strong>geen account, sleutel of netwerkverbinding</strong> nodig.</p>" +
-        '<div class="block note"><h3>Wat heb je hieraan?</h3>' +
-        "<p>Je stelt dezelfde vraag twee keer, en de ene keer krijg je een juist antwoord en de andere keer iets fout. Je snapt niet waarom: je typte toch hetzelfde? Je weet niet of je de agent kunt vertrouwen, en als het antwoord niet klopt, weet je niet waar je moet ingrijpen. Je gaat twijfelen aan de tool, of erger, je neemt het foute antwoord over omdat het zo zelfzeker klinkt.</p>" +
-        "<p>In dit hoofdstuk ontleed je wat er tussen je vraag en het antwoord gebeurt: het model, de context, de agent, het harnas, de tool en de skill. Je ziet waar een fout vandaan komt en welk onderdeel je moet bijsturen. Je hoeft zelf geen model te bouwen, maar je moet wel begrijpen waarom het misloopt. Anders kun je een agent niet met vertrouwen gebruiken.</p>" +
-        "</div>" +
+        "<p>In dit hoofdstuk ontleed je wat er tussen je vraag en het antwoord gebeurt, zodat je ziet waar het misloopt en wat je moet bijsturen. Je werkt met een voorbereide sessie: geen account, sleutel of netwerk nodig.</p>" +
+        '<div class="block note"><h3>Wat je aan het eind kunt</h3>' +
+        "<p>In een kwartier bij vier mislukte agentsessies aanwijzen welk onderdeel de fout veroorzaakte en wat je eraan verandert. Je bewaart een <strong>foutzoeker</strong> die je vanaf Ch5 gebruikt telkens een agent een fout antwoord geeft.</p></div>" +
         '<div class="block learn"><h3>Zo werkt dit pakket</h3><ul>' +
-        "<li>Je doorloopt <strong>elf stappen</strong>. Elke stap heeft een controlepunt.</li>" +
-        "<li><strong>Volgende</strong> wordt actief zodra je het controlepunt van de stap hebt afgerond.</li>" +
-        "<li>Je kunt eerdere stappen altijd opnieuw openen. Je voortgang wordt bewaard, ook als je tussentijds stopt.</li>" +
-        "<li>Je verdient <strong>XP en badges</strong> per afgeronde stap. Je hebt <strong>geen chataccount nodig</strong>: de sessie is voorbereid.</li>" +
+        "<li><strong>Vijf stappen</strong> en een <strong>uitdaging</strong> als eindcontrole.</li>" +
+        "<li>Elke stap begint met een <strong>opdracht</strong>. Alleen oplossingen en hulp zijn ingeklapt.</li>" +
+        "<li>Je voortgang wordt bewaard, ook als je tussentijds stopt.</li>" +
         "</ul></div>" +
-        "<h2>De oefenbestanden</h2>" +
-        '<div class="table-wrap"><table>' +
-        "<tr><th>Bestand</th><th>Wat vind je erin?</th></tr>" +
-        '<tr><td><a href="downloads/uitvoeringsspoor.md" download>uitvoeringsspoor.md</a></td><td>De voorbereide sessie, met lege labels</td></tr>' +
-        '<tr><td><a href="downloads/afspraakBronControle-SKILL.md" download>afspraakBronControle-SKILL.md</a></td><td>Herbruikbare instructies voor het vinden van een afspraak en de bronzin</td></tr>' +
-        '<tr><td><a href="downloads/uitvoeringsspoor-ingevuld.md" download>uitvoeringsspoor-ingevuld.md</a></td><td>Dezelfde sessie met de labels en het waarom</td></tr>' +
-        '<tr><td><a href="downloads/begrippen.md" download>begrippen.md</a></td><td>Definities, tokens, contextvenster, agentlus en verdieping</td></tr>' +
-        "</table></div>" +
+        '<p><a class="btn-download" href="downloads/uitvoeringsspoor.md" download>⬇ uitvoeringsspoor.md</a> <a class="btn-download" href="downloads/afspraakBronControle-SKILL.md" download>⬇ SKILL.md</a> <a class="btn-download" href="downloads/begrippen.md" download>⬇ begrippen.md</a></p>' +
         '<div class="block note"><h3>Wat blijft waar?</h3>' +
         "<p>Wat je in dit pakket typt, blijft op je eigen toestel. Naar het LMS gaan alleen je voortgang, je behaalde controlepunten en je voltooiing. Er is geen score.</p></div>" +
-        '<details class="solution"><summary>Als een opdracht anders loopt</summary>' +
-        '<div class="table-wrap"><table>' +
-        "<tr><th>Situatie</th><th>Wat controleer je?</th></tr>" +
-        "<tr><td>Je hebt geen werkende Git-repo.</td><td>Sla stap 1 over en controleer alleen de bestanden. Het hoofdstuk gebruikt een voorbereide sessie, geen eigen repo.</td></tr>" +
-        "<tr><td>Je wilt de sessie live openen.</td><td>Lees het spoor als tekst. Alle stappen staan uitgeschreven. In Ch5 voer je zelf een leesopdracht uit.</td></tr>" +
-        "<tr><td>Je twijfelt tussen model en agent.</td><td>Het model levert één voorstel per beurt. De agent is de lus die het voorstel opvolgt en opnieuw laat beslissen.</td></tr>" +
-        "<tr><td>Je twijfelt tussen harnas en tool.</td><td>Het harnas bepaalt de regels en de rechten. De tool is één concrete functie binnen die regels.</td></tr>" +
-        "<tr><td>Je twijfelt tussen skill en tool.</td><td>Een skill is tekst met instructies. Een tool voert een actie uit.</td></tr>" +
-        "<tr><td>Je antwoord wijkt af van de controleversie.</td><td>Zoek de reden per stap op in <code>uitvoeringsspoor-ingevuld.md</code>. Een verdedigbaar alternatief mag, als je het kunt uitleggen.</td></tr>" +
-        "<tr><td>Spoor B geeft een ander antwoord dan je verwachtte.</td><td>Controleer welke bestanden de agent mocht lezen. In <code>To-do.md</code> staat een taakdeadline. Voor de gevraagde afspraak heb je de bronzin uit <code>lesnotities.md</code> nodig.</td></tr>" +
-        "</table></div></details>" +
-        '<details class="solution"><summary>Tijdens de live les</summary>' +
+        '<details class="solution"><summary>Tijdsindeling voor de live les</summary>' +
         '<div class="table-wrap"><table>' +
         "<tr><th>Verstreken tijd</th><th>Stappen</th></tr>" +
-        "<tr><td>0–30 min</td><td>1–2 · Zoekactie uit Ch2 hernemen en de zes onderdelen benoemen</td></tr>" +
-        "<tr><td>30–70 min</td><td>3–4 · Spoor lezen, opdracht en context labelen</td></tr>" +
-        "<tr><td>70–110 min</td><td>5–7 · Model, agent, harnas, tool, skill en toolresultaat</td></tr>" +
-        "<tr><td>110–125 min</td><td>Pauze</td></tr>" +
-        "<tr><td>125–175 min</td><td>8–9 · Vergelijken en de bron uit de context halen</td></tr>" +
-        "<tr><td>175–215 min</td><td>10 · Instructiebronnen en begrenzing benoemen</td></tr>" +
-        "<tr><td>215–240 min</td><td>11 · Procesbewijs en bespreking</td></tr>" +
+        "<tr><td>0–30 min</td><td>Stap 1 · Vault en spoor openen, spoor A lezen</td></tr>" +
+        "<tr><td>30–70 min</td><td>Stap 2 · Opdracht en context, de zes onderdelen</td></tr>" +
+        "<tr><td>70–120 min</td><td>Stap 3 · De agentlus labelen en vergelijken</td></tr>" +
+        "<tr><td>120–135 min</td><td>Pauze</td></tr>" +
+        "<tr><td>135–175 min</td><td>Stap 4 · Spoor B en een beter antwoord</td></tr>" +
+        "<tr><td>175–195 min</td><td>Stap 5 · Foutzoeker bewaren en vastleggen</td></tr>" +
+        "<tr><td>195–240 min</td><td>Uitdaging (15 min) en nabespreking</td></tr>" +
         "</table></div></details>"
     },
     steps: [
       {
-        title: "Hervat bij je Git-checkpoint",
-        learn:
-          "Je vertrekt van de vault zoals je die in Ch3 hebt bewaard. Open <code>miniVaultOefening</code> in je editor en controleer de toestand in de geïntegreerde terminal, zoals in Ch3.",
+        title: "Open je vault en het spoor",
+        learn: "Je leest een voorbereide agentsessie die de zoekvraag uit Ch2 herneemt.",
         do:
-          "<p>Controleer je werkmap en de toestand van je repository.</p>" +
-          "<h3>Windows PowerShell</h3>" +
-          cb(POWERSHELL_CHECK) +
-          "<h3>macOS en Linux</h3>" +
-          cb(BASH_CHECK) +
-          "<p>Je ziet de bestanden uit Ch2 en Ch3: <code>agenda.md</code>, <code>lesnotities.md</code>, <code>procesbewijs.md</code>, <code>samenvatting.md</code>, <code>To-do.md</code>, de mappen <code>voorbereiding</code> en <code>archief</code>, en <code>.gitignore</code>. <code>git status</code> meldt een schone werkmap als je sinds het checkpoint niets wijzigde.</p>" +
-          '<div class="block warn"><h3>Geen werkende Git-repo?</h3>' +
-          "<p>Dat is voor dit hoofdstuk geen blokkade. Je leest en labelt een voorbereide sessie; je voert zelf geen agent uit. Controleer in dat geval alleen dat de bestanden er staan.</p></div>" +
-          '<div class="block success"><h3>Controlepunt</h3><p>Je kunt je werkmap aanwijzen en <code>lesnotities.md</code> openen. Je weet of je op het Ch3-checkpoint staat of niet.</p></div>',
-        success:
-          "Je werkmap staat open en je weet of je op het Ch3-checkpoint staat of niet.",
+          opdracht([
+            "Open <code>miniVaultOefening</code> in VS Code of Zed, zoals in Ch2.",
+            "Open de geïntegreerde terminal en typ <code>git status</code>.",
+            'Download het spoor en open het naast je vault.<p><a class="btn-download" href="downloads/uitvoeringsspoor.md" download>⬇ Download uitvoeringsspoor.md</a></p>',
+            "Lees <strong>spoor A</strong> van stap 1 tot stap 10. Vul nog niets in."
+          ]) +
+          uitleg("De taak in het spoor",
+            "<p>Het spoor herneemt de zoekvraag uit Ch2. Je kent het antwoord al (woensdag 9 december 2026, 14.00–14.30 uur, B204), zodat je je volledig op de onderdelen kunt concentreren.</p>" +
+            cb(TASK_PROMPT)) +
+          hulp("Hulp bij deze stap",
+            "<ul><li><strong>Geen werkende Git-repo?</strong> Geen probleem voor dit hoofdstuk. Maak vóór Ch5 wel een oefenrepo met Ch3.</li>" +
+            "<li><strong><code>git status</code> toont gewijzigde bestanden?</strong> Maak eerst een checkpoint zoals in Ch3.</li></ul>"),
+        success: "Je kunt in één zin zeggen wat de agent moest zoeken, en <code>git status</code> meldt een schone werkmap.",
         xp: 10,
-        badge: { id: "ch4-checkpoint", label: "Checkpoint gecontroleerd", icon: "📂" },
+        badge: { id: "ch4-spoor", label: "Spoor geopend", icon: "📖" },
         items: [
-          { type: "selfcheck", text: "Ik heb miniVaultOefening geopend en kan lesnotities.md openen." },
-          {
-            type: "single",
-            q: "Wat meldt git status als je sinds het Ch3-checkpoint niets wijzigde?",
-            options: ["Een schone werkmap", "Een merge-conflict", "Een nieuwe commit die klaarstaat"],
-            correct: 0,
-            ok: "Juist. Zonder wijzigingen is de werkmap schoon.",
-            no: "Nog niet. Kijk naar de uitvoer van git status: zijn er gewijzigde bestanden of niet?"
-          },
-          {
-            type: "single",
-            q: "Je hebt geen werkende Git-repo. Wat doe je in dit hoofdstuk?",
-            options: [
-              "Ik controleer alleen dat de bestanden er staan; dat is geen blokkade.",
-              "Ik stop met het hoofdstuk tot ik een repo heb.",
-              "Ik maak snel een nieuwe AI-agent aan."
-            ],
-            correct: 0,
-            ok: "Juist. Het hoofdstuk gebruikt een voorbereide sessie, geen eigen repo.",
-            no: "Nog niet. Lees de waarschuwing: je leest en labelt een voorbereide sessie."
-          }
-        ]
-      },
-      {
-        title: "Ken de zes onderdelen",
-        learn:
-          "Zes begrippen komen in elke agenttaak terug. Lees ze één keer aandachtig; daarna gebruik je ze de rest van het hoofdstuk." +
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Onderdeel</th><th>Wat het doet</th></tr>" +
-          "<tr><td><strong>Model</strong></td><td>Voorspelt tekst. Het leest de context en levert een antwoord of een voorstel voor een actie. Het opent zelf geen bestanden.</td></tr>" +
-          "<tr><td><strong>Context</strong></td><td>Alles wat het model in één beurt ziet: systeeminstructie, opdracht, skillinstructies, eerdere stappen en toolresultaten.</td></tr>" +
-          "<tr><td><strong>Agent</strong></td><td>Beslist in een lus wat de volgende stap is: een tool gebruiken, een resultaat lezen of antwoorden.</td></tr>" +
-          "<tr><td><strong>Harnas</strong></td><td>Het programma rond het model. Het draait de lus, stelt de context samen, biedt tools aan en begrenst de rechten.</td></tr>" +
-          "<tr><td><strong>Tool</strong></td><td>Eén afgebakende functie, bijvoorbeeld een bestand lezen of in een map zoeken. De tool voert uit; het model vraagt aan.</td></tr>" +
-          "<tr><td><strong>Skill</strong></td><td>Een pakket herbruikbare instructies om de aanpak te sturen. De skill van deze oefening bestaat uit tekst die in de context wordt opgenomen.</td></tr>" +
-          "</table></div>" +
-          "<p>Drie begrippen bepalen hoe groot en hoe bruikbaar de context is:</p>" +
-          "<ul>" +
-          "<li>Een <strong>token</strong> is een stukje tekst waarmee het model rekent, ongeveer een woorddeel.</li>" +
-          "<li>Het <strong>contextvenster</strong> is het maximum aantal tokens dat het model in één beurt kan verwerken.</li>" +
-          "<li>De <strong>agentlus</strong> is de herhaling: context samenstellen, actie voorstellen, rechten controleren, uitvoeren, resultaat teruggeven.</li>" +
-          "</ul>",
-        do:
-          "<p>Lees de tabel en de drie begrippen. Bekijk daarna de agentlus. Open zo nodig de <a href=\"downloads/begrippen.md\" download>naslag over de begrippen</a>.</p>" +
-          fig(SVG_AGENTLUS, "De agentlus: het harnas stelt de context samen, het model stelt voor, het harnas controleert de rechten, de tool voert uit en het resultaat gaat terug in de context.") +
-          '<div class="block success"><h3>Controlepunt</h3><p>Je kunt in eigen woorden het verschil uitleggen tussen model en agent, en tussen harnas en tool. Lukt dat niet, lees dan de twee paren onderaan <code>begrippen.md</code>.</p></div>',
-        success:
-          "Je kunt model en agent onderscheiden, en harnas en tool.",
-        xp: 10,
-        badge: { id: "ch4-zes-onderdelen", label: "Zes onderdelen gekend", icon: "🧩" },
-        items: [
-          {
-            type: "single",
-            q: "Wat is het verschil tussen model en agent?",
-            options: [
-              "Het model doet één voorstel per beurt; de agent is de lus die dat voorstel opvolgt en opnieuw laat beslissen.",
-              "Het model voert tools uit; de agent schrijft de systeeminstructie.",
-              "Er is geen verschil; het zijn twee namen voor hetzelfde."
-            ],
-            correct: 0,
-            ok: "Juist. Het model levert één voorstel; de agent draait de lus.",
-            no: "Nog niet. Denk aan één voorstel per beurt tegenover een herhaling van stappen."
-          },
-          {
-            type: "single",
-            q: "Wat is het verschil tussen harnas en tool?",
-            options: [
-              "Het harnas bepaalt de regels en de rechten; de tool is één concrete functie binnen die regels.",
-              "Het harnas leest bestanden; de tool stelt de context samen.",
-              "Het harnas is het model; de tool is de skill."
-            ],
-            correct: 0,
-            ok: "Juist. Het harnas begrenst, de tool voert één actie uit.",
-            no: "Nog niet. Wie beslist of iets mag, en wie voert de actie uit?"
-          },
-          {
-            type: "multi",
-            q: "Welke onderdelen horen bij de zes begrippen?",
-            options: ["Model", "Context", "Agent", "Harnas", "Tool", "Skill", "Editor"],
-            correct: [0, 1, 2, 3, 4, 5],
-            ok: "Juist. Dat zijn de zes onderdelen; de editor hoort er niet bij.",
-            no: "Nog niet. Kijk naar de tabel met zes rijen."
-          },
-          {
-            type: "number",
-            q: "Hoeveel onderdelen komen volgens de tabel in elke agenttaak terug?",
-            answer: 6,
-            ok: "Juist: zes onderdelen.",
-            no: "Nog niet. Tel de rijen in de tabel."
-          },
-          { type: "selfcheck", text: "Ik kan in eigen woorden het verschil uitleggen tussen model en agent, en tussen harnas en tool." }
-        ]
-      },
-      {
-        title: "Lees het uitvoeringsspoor",
-        learn:
-          "De sessie is vooraf voorbereid, zodat je je op de onderdelen kunt concentreren in plaats van op de installatie van een agent. Het bestand bevat twee sporen. <strong>Spoor A</strong> werkt met de skill en kan de lesnotitie lezen. <strong>Spoor B</strong> krijgt dezelfde opdracht en kan alleen <code>To-do.md</code> lezen.",
-        do:
-          "<p>Open <a href=\"downloads/uitvoeringsspoor.md\" download>uitvoeringsspoor.md</a>. Je volgt dezelfde taak als in Ch2:</p>" +
-          cb(TASK_PROMPT) +
-          "<p>Lees beide sporen volledig door voordat je iets invult.</p>" +
-          fig(SVG_SPOREN, "Spoor A vindt de afspraakzin in lesnotities.md. Spoor B mag alleen To-do.md lezen en vindt enkel een taakdeadline.") +
-          '<div class="block success"><h3>Controlepunt</h3><p>Je kunt de taak in één zin herhalen en aanduiden waar spoor B verschilt van spoor A.</p></div>',
-        success:
-          "Je kunt de taak herhalen en aanduiden waar spoor B verschilt van spoor A.",
-        xp: 10,
-        badge: { id: "ch4-spoor-gelezen", label: "Spoor gelezen", icon: "📖" },
-        items: [
-          {
-            type: "single",
-            q: "Welk spoor kan lesnotities.md lezen?",
-            options: ["Spoor A", "Spoor B", "Geen van beide"],
-            correct: 0,
-            ok: "Juist. Spoor A werkt met de skill en kan de lesnotitie lezen.",
-            no: "Nog niet. Kijk per spoor welke bestanden de agent mag lezen."
-          },
-          {
-            type: "single",
-            q: "Waarin verschilt spoor B van spoor A?",
-            options: [
-              "Spoor B mag alleen To-do.md lezen en niet lesnotities.md.",
-              "Spoor B krijgt een andere opdracht.",
-              "Spoor B gebruikt geen harnas."
-            ],
-            correct: 0,
-            ok: "Juist. De opdracht is dezelfde; alleen de leesgrens verschilt.",
-            no: "Nog niet. De opdracht is identiek. Let op de leesbegrenzing."
-          },
-          { type: "selfcheck", text: "Ik heb beide sporen volledig gelezen voordat ik iets invulde." }
+          { type: "selfcheck", text: "Ik heb spoor A gelezen en kan zeggen wat de agent moest zoeken." }
         ]
       },
       {
         title: "Label de opdracht en de context",
-        learn:
-          "Stap 1 is de tekst die jij typt. Dat is de <strong>opdracht</strong>. Stap 2 toont drie blokken die het harnas vóór de eerste modelbeurt laadt: de systeeminstructie, de skill en de opdracht. Samen zijn ze de <strong>context</strong>. Let op het verschil: de opdracht is één blok, de context is alles wat het model in die beurt ziet, inclusief de opdracht.",
+        learn: "De opdracht is het ene blok dat jij typt. De context is alles wat het model in die beurt ziet.",
         do:
-          "<p>Vul stap 1 en stap 2 in op je spoor.</p>" +
-          fig(SVG_CONTEXT, "De context bevat de systeeminstructie, de skill, de opdracht en eerdere toolresultaten. De opdracht is één blok binnen de context.") +
-          '<div class="block success"><h3>Controlepunt</h3><p>Je hebt bij stap 1 <code>opdracht</code> en bij stap 2 <code>context</code> ingevuld. Je kunt aanwijzen welk blok in stap 2 van jou afkomstig is en welke blokken het harnas toevoegde.</p></div>',
-        success:
-          "Je hebt stap 1 en stap 2 gelabeld en weet welk blok van jou komt.",
+          opdracht([
+            "Vul in spoor A bij <strong>stap 1</strong> het label <code>opdracht</code> in.",
+            "Lees in <strong>stap 2</strong> de drie blokken die het harnas laadt. Vul het label <code>context</code> in.",
+            "Wijs in stap 2 het blok aan dat van jou komt. De andere twee voegde het harnas toe."
+          ]) +
+          uitleg("Zes onderdelen", "<p>Ze komen in elke agentsessie terug. Hou deze tabel open tot het einde van het hoofdstuk.</p>" + ZES) +
+          uitleg("Opdracht of context?",
+            "<p>Wat niet in de context zit, bestaat niet voor het model. Een <strong>token</strong> is een stukje tekst, ongeveer een woorddeel. Het <strong>contextvenster</strong> is het maximum aantal tokens dat het model in één beurt kan lezen.</p>" +
+            fig(SVG_CONTEXT, "De opdracht is één blok binnen de context. Het harnas voegt de systeeminstructie, de skill en later de toolresultaten toe.")),
+        success: "Stap 1 en 2 hebben een label en je weet welk blok van jou kwam.",
         xp: 10,
-        badge: { id: "ch4-opdracht-context", label: "Opdracht en context", icon: "🏷️" },
+        badge: { id: "ch4-context", label: "Context gezien", icon: "🏷️" },
         items: [
           {
             type: "single",
-            q: "Welk label hoort bij stap 1?",
-            options: ["opdracht", "context", "model"],
-            correct: 0,
-            ok: "Juist. Stap 1 is de tekst die jij typt: de opdracht.",
-            no: "Nog niet. Stap 1 is wat jij zelf typt."
-          },
-          {
-            type: "single",
-            q: "Welk label hoort bij stap 2?",
-            options: ["context", "opdracht", "tool"],
-            correct: 0,
-            ok: "Juist. Stap 2 toont alles wat het model in die beurt ziet: de context.",
-            no: "Nog niet. Stap 2 bevat systeeminstructie, skill en opdracht samen."
-          },
-          {
-            type: "single",
-            q: "Welk blok in stap 2 is van jou afkomstig?",
-            options: ["De opdracht", "De systeeminstructie", "De skill"],
-            correct: 0,
-            ok: "Juist. De opdracht typte jij; de andere blokken voegde het harnas toe.",
-            no: "Nog niet. Welk blok heb je zelf getypt?"
-          },
-          { type: "selfcheck", text: "Ik heb bij stap 1 opdracht en bij stap 2 context ingevuld." }
-        ]
-      },
-      {
-        title: "Label het model en de agent",
-        learn:
-          "In stap 3 stelt het model een actie voor: <code>read lesnotities.md</code>. Het model levert tekst, geen bestandsinhoud. In stap 7 gaat de lus verder met een tweede actie; dat is de <strong>agent</strong> aan het werk. In stap 9 schrijft het model het antwoord. Het model doet één voorstel per beurt. De agent is de lus die voorstellen opvolgt en opnieuw laat beslissen.",
-        do:
-          "<p>Vul stap 3, 7 en 9 in op je spoor.</p>" +
-          cb("read lesnotities.md") +
-          "<p>Zonder lus zou het model na stap 3 stoppen met een voorstel in plaats van een antwoord.</p>" +
-          '<div class="block success"><h3>Controlepunt</h3><p>Je kunt uitleggen waarom stap 3 bij het model hoort en stap 7 bij de agent, ook al is het in beide gevallen het model dat de actie voorstelt.</p></div>',
-        success:
-          "Je hebt stap 3, 7 en 9 gelabeld en kunt het verschil uitleggen.",
-        xp: 10,
-        badge: { id: "ch4-model-agent", label: "Model en agent", icon: "🔁" },
-        items: [
-          {
-            type: "single",
-            q: "Welk label hoort bij stap 3?",
-            options: ["model", "agent", "harnas"],
-            correct: 0,
-            ok: "Juist. Het model stelt de eerste actie voor.",
-            no: "Nog niet. Wie stelt hier een actie voor?"
-          },
-          {
-            type: "single",
-            q: "Welk label hoort bij stap 7?",
-            options: ["agent", "model", "tool"],
-            correct: 0,
-            ok: "Juist. De agentlus zet een tweede actie in gang.",
-            no: "Nog niet. Wie zorgt dat de lus verdergaat?"
-          },
-          {
-            type: "single",
-            q: "Welk label hoort bij stap 9?",
-            options: ["model", "agent", "toolresultaat"],
-            correct: 0,
-            ok: "Juist. Het model schrijft het antwoord.",
-            no: "Nog niet. Wie schrijft het antwoord?"
-          },
-          { type: "selfcheck", text: "Ik kan uitleggen waarom stap 3 bij het model hoort en stap 7 bij de agent." }
-        ]
-      },
-      {
-        title: "Label het harnas en de tool",
-        learn:
-          "In stap 4 controleert het harnas de rechten. Lezen mag, schrijven niet. Daarna roept het harnas de leesfunctie aan. In stap 5 geeft de leesfunctie de inhoud van <code>lesnotities.md</code> terug; dat is de <strong>tool</strong>. In stap 8 voert de zoekfunctie de tweede actie uit; ook dat is een tool. In stap 10 stopt het harnas de lus en toont het antwoord.",
-        do:
-          "<p>Vul stap 4, 5, 8 en 10 in op je spoor.</p>" +
-          "<p>In dit spoor bewaakt het harnas de ingestelde leesgrens. In Ch5 controleer je de werkmap, de technische rechten en het goedkeuringsbeleid vóór je een eigen sessie gebruikt.</p>" +
-          '<div class="block success"><h3>Controlepunt</h3><p>Je kunt aanwijzen welk onderdeel de toegang tot de bestanden begrenst en welk onderdeel de bestandsinhoud levert.</p></div>',
-        success:
-          "Je hebt stap 4, 5, 8 en 10 gelabeld en weet wie begrenst en wie uitvoert.",
-        xp: 10,
-        badge: { id: "ch4-harnas-tool", label: "Harnas en tool", icon: "🛠️" },
-        items: [
-          {
-            type: "single",
-            q: "Welk label hoort bij stap 4?",
-            options: ["harnas", "tool", "model"],
-            correct: 0,
-            ok: "Juist. Het harnas controleert de rechten en roept de leesfunctie aan.",
-            no: "Nog niet. Wie beslist of de actie mag?"
-          },
-          {
-            type: "single",
-            q: "Welk label hoort bij stap 5?",
-            options: ["tool", "harnas", "context"],
-            correct: 0,
-            ok: "Juist. De leesfunctie voert uit en levert de inhoud.",
-            no: "Nog niet. Wie levert de bestandsinhoud?"
-          },
-          {
-            type: "single",
-            q: "Welk label hoort bij stap 8?",
-            options: ["tool", "agent", "skill"],
-            correct: 0,
-            ok: "Juist. De zoekfunctie is een tool.",
-            no: "Nog niet. De zoekfunctie voert een concrete actie uit."
-          },
-          {
-            type: "single",
-            q: "Welk label hoort bij stap 10?",
-            options: ["harnas", "model", "toolresultaat"],
-            correct: 0,
-            ok: "Juist. Het harnas stopt de lus en toont het antwoord.",
-            no: "Nog niet. Wie beëindigt de lus?"
-          },
-          { type: "selfcheck", text: "Ik kan aanwijzen welk onderdeel de toegang begrenst en welk onderdeel de bestandsinhoud levert." }
-        ]
-      },
-      {
-        title: "Label de skill en het toolresultaat",
-        learn:
-          "De skill staat in stap 2 als tekstblok in de context. Ze geeft een aanpak mee: lees eerst de notitie, zoek de precieze afspraakzin en citeer die bij het antwoord. Het <strong>toolresultaat</strong> is de inhoud die na stap 5 terug in de context komt. In stap 6 staat dat expliciet. Vergelijk de skill met de systeeminstructie: de systeeminstructie vraagt een antwoord op basis van de beschikbare bron; de skill geeft de concrete aanpak voor dit type zoekvraag.",
-        do:
-          "<p>Vul stap 6 in en lees de skill in stap 2 opnieuw. Open zo nodig <a href=\"downloads/afspraakBronControle-SKILL.md\" download>de skill</a>.</p>" +
-          '<div class="block success"><h3>Controlepunt</h3><p>Je kunt in het spoor de instructie aanwijzen en tonen welke tool de bestandsactie uitvoert.</p></div>',
-        success:
-          "Je hebt stap 6 gelabeld en kunt de skill aanwijzen.",
-        xp: 10,
-        badge: { id: "ch4-skill-resultaat", label: "Skill en toolresultaat", icon: "📄" },
-        items: [
-          {
-            type: "single",
-            q: "Welk label hoort bij stap 6?",
-            options: ["toolresultaat", "skill", "agent"],
-            correct: 0,
-            ok: "Juist. De inhoud komt als nieuw tekstblok in de context.",
-            no: "Nog niet. Wat komt er na stap 5 terug in de context?"
-          },
-          {
-            type: "single",
-            q: "Waar staat de skill in het spoor?",
+            q: "Welke blokken zitten in de context van stap 2?",
             options: [
-              "Als tekstblok in de context van stap 2.",
-              "Als tool die het bestand opent.",
-              "Als antwoord in stap 9."
-            ],
-            correct: 0,
-            ok: "Juist. De skill is tekst die het harnas in de context laadt.",
-            no: "Nog niet. Een skill is tekst met instructies, geen tool."
-          },
-          {
-            type: "single",
-            q: "Wat geeft de skill dat de systeeminstructie niet geeft?",
-            options: [
-              "De concrete aanpak voor dit type zoekvraag.",
-              "De technische rechten op de bestanden.",
+              "De systeeminstructie, de skill en jouw opdracht.",
+              "Alleen jouw opdracht.",
               "De inhoud van lesnotities.md."
             ],
             correct: 0,
-            ok: "Juist. De systeeminstructie is algemeen; de skill geeft de aanpak.",
-            no: "Nog niet. Vergelijk de algemene regel met de concrete werkwijze."
-          },
-          { type: "selfcheck", text: "Ik kan in het spoor de instructie aanwijzen en tonen welke tool de bestandsactie uitvoert." }
+            ok: "Juist. De lesnotitie komt pas later in de context, als toolresultaat.",
+            no: "Nog niet. Je opdracht is maar één van de drie blokken, en het bestand is in stap 2 nog niet gelezen."
+          }
         ]
       },
       {
-        title: "Vergelijk met de controleversie",
-        learn:
-          "Spoor A levert dezelfde afspraak op als de docentdemo." +
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Onderdeel</th><th>Wat de bron bevestigt</th></tr>" +
-          "<tr><td>Afspraak</td><td>Feedbackoverleg</td></tr>" +
-          "<tr><td>Datum en tijd</td><td>Woensdag 9 december 2026 van 14.00 tot 14.30 uur</td></tr>" +
-          "<tr><td>Plaats</td><td>B204</td></tr>" +
-          "<tr><td>Bron</td><td>De precieze afspraakzin in <code>lesnotities.md</code></td></tr>" +
-          "</table></div>",
+        title: "Volg de agentlus",
+        learn: "Het model stelt voor, het harnas beslist of het mag, de tool voert uit en het resultaat gaat terug in de context.",
         do:
-          "<p>Open <a href=\"downloads/uitvoeringsspoor-ingevuld.md\" download>uitvoeringsspoor-ingevuld.md</a> en vergelijk je labels stap voor stap.</p>" +
-          "<p>Wijk je af, zoek dan in de controleversie de reden op. Een veelgemaakte fout is stap 4 bij de tool plaatsen. De tool voert uit, maar het harnas beslist eerst of de actie mag.</p>" +
-          fig(SVG_LABELS, "De tien stappen met hun label. Het harnas beslist of een actie mag; de tool voert uit.") +
-          '<div class="block success"><h3>Controlepunt</h3><p>Je labels komen overeen met de controleversie, of je kunt per afwijking uitleggen waarom je jouw label verdedigbaar vindt.</p></div>',
-        success:
-          "Je labels komen overeen met de controleversie of je kunt je afwijking uitleggen.",
-        xp: 10,
-        badge: { id: "ch4-vergeleken", label: "Labels vergeleken", icon: "🔍" },
+          opdracht([
+            "Label in spoor A <strong>stap 3 tot 8</strong> met <code>model</code>, <code>agent</code>, <code>harnas</code>, <code>tool</code> of <code>toolresultaat</code>.",
+            "Label <strong>stap 9 en 10</strong>.",
+            'Open de controleversie en vergelijk spoor A stap voor stap.<p><a class="btn-download" href="downloads/uitvoeringsspoor-ingevuld.md" download>⬇ uitvoeringsspoor-ingevuld.md</a></p>',
+            "Lees bij elk verschil het waarom in de controleversie."
+          ]) +
+          uitleg("De agentlus",
+            fig(SVG_AGENTLUS, "Het harnas stelt de context samen, het model stelt een actie voor, het harnas controleert, de tool voert uit en het resultaat gaat terug in de context.") +
+            "<ul><li><strong>Model of agent?</strong> Het model doet één voorstel per beurt. De agent is de lus die dat voorstel opvolgt en opnieuw laat beslissen. Zonder lus stopt het model na stap 3 met een voorstel in plaats van een antwoord.</li>" +
+            "<li><strong>Harnas of tool?</strong> Het harnas beslist of een actie mag. De tool voert ze uit. Stap 4 bij de tool zetten is de vaakst gemaakte fout.</li>" +
+            "<li><strong>Skill of tool?</strong> De skill leest niets. Ze is tekst die zegt «lees eerst de bron en citeer de afspraakzin». Die aanpak zie je terug in stap 3 en 9.</li></ul>") +
+          hulp("Oplossing in één oogopslag", fig(SVG_LABELS, "Stap 1 opdracht, 2 context, 3 model, 4 harnas, 5 tool, 6 toolresultaat, 7 agent, 8 tool, 9 model, 10 harnas.")),
+        success: "Je labels komen overeen met de controleversie, of je kunt per verschil uitleggen waarom jouw label ook verdedigbaar is.",
+        xp: 15,
+        badge: { id: "ch4-lus", label: "Lus gevolgd", icon: "🔁" },
         items: [
           {
             type: "single",
-            q: "Wanneer vindt het feedbackoverleg plaats?",
-            options: [
-              "Woensdag 9 december 2026 van 14.00 tot 14.30 uur",
-              "Woensdag 9 december 2026 om 12.00 uur",
-              "Vrijdag 11 december 2026 om 16.00 uur"
-            ],
+            q: "In stap 4 wordt de leesactie toegestaan. Wie beslist dat?",
+            options: ["Het harnas", "De tool", "Het model"],
             correct: 0,
-            ok: "Juist. Dat bevestigt de afspraakzin in lesnotities.md.",
-            no: "Nog niet. Lees de afspraakzin in lesnotities.md, niet de taakdeadline."
+            ok: "Juist. Het model vraagt, het harnas beslist, de tool voert uit.",
+            no: "Nog niet. De tool voert alleen uit wat toegelaten is. Wie bewaakt de rechten?"
           },
           {
             type: "single",
-            q: "Waar vindt het feedbackoverleg plaats?",
-            options: ["B204", "De presentatiezaal", "Online"],
-            correct: 0,
-            ok: "Juist. B204 hoort bij het feedbackoverleg.",
-            no: "Nog niet. Zoek «B204» in de afspraakzin."
-          },
-          {
-            type: "single",
-            q: "Bij welk onderdeel hoort stap 4?",
+            q: "Je zet de agent in een harnas zonder lus. Wat krijg je na stap 3?",
             options: [
-              "Het harnas, want het beslist eerst of de actie mag.",
-              "De tool, want de leesfunctie voert uit.",
-              "Het model, want het stelt de actie voor."
+              "Alleen het voorstel «read lesnotities.md», geen antwoord.",
+              "Hetzelfde antwoord, maar trager.",
+              "Een antwoord zonder bronzin."
             ],
             correct: 0,
-            ok: "Juist. Het harnas controleert de rechten; de tool voert daarna uit.",
-            no: "Nog niet. Wie beslist of de actie mag voordat ze wordt uitgevoerd?"
-          },
-          { type: "selfcheck", text: "Mijn labels komen overeen met de controleversie, of ik kan elke afwijking uitleggen." }
+            ok: "Juist. Zonder lus voert niemand het voorstel uit en beslist niemand opnieuw.",
+            no: "Nog niet. Het model doet één voorstel per beurt. Wie volgt dat voorstel op?"
+          }
         ]
       },
       {
-        title: "Haal de lesnotitie uit de context",
-        learn:
-          "Lees spoor B opnieuw. De agent kan alleen <code>To-do.md</code> lezen. Het harnas weigert de aanvraag voor <code>lesnotities.md</code>. De zoekactie vindt in <code>To-do.md</code> wel de deadline om de feedback te lezen. Het model gebruikt die deadline ten onrechte als starttijd van het overleg. De toegangscontrole werkte zoals ingesteld. De fout zit in de gevolgtrekking uit de informatie die overbleef.",
+        title: "Haal de bron uit de context",
+        learn: "Zit de bron niet in de context, dan vult het model de leemte op, even zelfzeker als altijd.",
         do:
-          "<ol>" +
-          "<li>Vergelijk het antwoord uit spoor B met de bron. Noteer wat er om 12.00 uur verwacht wordt en wanneer het overleg begint.</li>" +
-          "<li>Leg uit welk onderdeel de lesnotitie buiten de context hield.</li>" +
-          "<li>Schrijf als vervangend antwoord wat je met de beschikbare informatie wél kunt zeggen en wat onbevestigd blijft.</li>" +
-          "</ol>" +
-          "<p>Een goed antwoord meldt dat het de afspraak niet kan bevestigen zolang de lesnotitie ontbreekt.</p>" +
-          '<div class="block success"><h3>Controlepunt</h3><p>Je kunt in één zin zeggen wat er ontbrak en welk onderdeel dat veroorzaakte.</p></div>',
-        success:
-          "Je kunt zeggen wat ontbrak en welk onderdeel dat veroorzaakte.",
-        xp: 10,
-        badge: { id: "ch4-bron-uit-context", label: "Bron uit context", icon: "🚫" },
+          opdracht([
+            "Lees <strong>spoor B</strong>. De agent mag nu alleen <code>To-do.md</code> lezen.",
+            "Label stap 1 tot 6 van spoor B.",
+            "Vergelijk het antwoord in stap 6 met <code>lesnotities.md</code> in je vault. Noteer wat er om 12.00 uur gebeurt en wanneer het overleg begint.",
+            "Schrijf hieronder een beter antwoord: wat kan de agent met <code>To-do.md</code> wél zeggen, en wat blijft onbevestigd?"
+          ]) +
+          uitleg("Wat ging er mis?",
+            "<p>Het harnas deed zijn werk: het weigerde de lesnotitie, zoals ingesteld. Daardoor zat de afspraakzin niet in de context. Het model vulde de leemte op met de enige tijd die het vond. De vraag is dus nooit alleen «klopt dit?», maar ook «zat de bron wel in de context?».</p>" +
+            fig(SVG_SPOREN, "Spoor A leest de lesnotitie en vindt de afspraakzin. Spoor B krijgt een weigering en vindt alleen een taakdeadline.")) +
+          hulp("Voorbeeld van een goed antwoord",
+            "<p>«<code>To-do.md</code> geeft een deadline: de feedback lezen tegen woensdag 9 december 2026 om 12.00 uur. Ik kan de datum, de uren en het lokaal van het feedbackoverleg niet bevestigen, want ik kon <code>lesnotities.md</code> niet lezen.»</p>"),
+        success: "Je antwoord noemt de deadline van 12.00 uur als taak en zegt dat het overleg niet bevestigd kan worden zonder <code>lesnotities.md</code>.",
+        xp: 15,
+        badge: { id: "ch4-bron", label: "Leemte gevonden", icon: "🚫" },
         items: [
-          {
-            type: "single",
-            q: "Wat betekent 12.00 uur in To-do.md?",
-            options: [
-              "De deadline om de feedback op je eigen voorstel te lezen.",
-              "De starttijd van het feedbackoverleg.",
-              "Het einduur van het feedbackoverleg."
-            ],
-            correct: 0,
-            ok: "Juist. Het is een taakdeadline, geen starttijd van het overleg.",
-            no: "Nog niet. Lees de regel in To-do.md: het gaat om een taak."
-          },
-          {
-            type: "single",
-            q: "Welk onderdeel hield de lesnotitie buiten de context?",
-            options: ["Het harnas", "De tool", "De skill"],
-            correct: 0,
-            ok: "Juist. Het harnas paste de ingestelde leesgrens toe.",
-            no: "Nog niet. Wie begrenst de toegang tot de bestanden?"
-          },
-          {
-            type: "single",
-            q: "Wat is een passend vervangend antwoord voor spoor B?",
-            options: [
-              "To-do.md geeft een deadline van 12.00 uur om de feedback te lezen. Ik kan datum, tijd en lokaal van het overleg niet bevestigen zonder lesnotities.md.",
-              "Het overleg begint om 12.00 uur in B204.",
-              "Er is geen feedbackoverleg."
-            ],
-            correct: 0,
-            ok: "Juist. Je meldt wat je wel weet en wat onbevestigd blijft.",
-            no: "Nog niet. Een goed antwoord bevestigt niets wat de bron niet geeft."
-          },
           {
             type: "text",
-            q: "Schrijf in één zin wat er ontbrak en welk onderdeel dat veroorzaakte.",
-            placeholder: "Bijvoorbeeld: de afspraakzin ontbrak, omdat het harnas de lesnotitie buiten de context hield.",
-            min: 15
+            q: "Jouw betere antwoord voor spoor B.",
+            placeholder: "To-do.md geeft … Ik kan … niet bevestigen, want …",
+            min: 30
           },
-          { type: "selfcheck", text: "Ik heb een vervangend antwoord geschreven dat de afspraak niet onbevestigd als bevestigd voorstelt." }
+          {
+            type: "single",
+            q: "Het harnas weigerde de lesnotitie. Werkte het harnas fout?",
+            options: [
+              "Nee. Het paste de ingestelde leesgrens toe. De fout zit in het antwoord dat de leemte opvulde.",
+              "Ja. Een harnas moet alle bestanden doorlaten.",
+              "Ja. Het had To-do.md ook moeten weigeren."
+            ],
+            correct: 0,
+            ok: "Juist. Een begrenzing is geen fout. Een antwoord dat ontbrekende informatie verzint wel.",
+            no: "Nog niet. Het harnas deed wat ingesteld was. Waar ontstond de foute starttijd?"
+          }
         ]
       },
       {
-        title: "Benoem de instructiebronnen en de begrenzing",
-        learn:
-          "Instructies kunnen komen uit de systeeminstructie, een skill, jouw opdracht en vanaf Ch8 een projectinstructie zoals <code>AGENTS.md</code>. Een toolresultaat zoals de gevonden lesnotitie levert in deze oefening bronmateriaal voor het antwoord." +
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Vraag</th><th>Waar je het antwoord vindt</th></tr>" +
-          "<tr><td>Waar kwam «lees eerst de bron» vandaan?</td><td>De skill <code>afspraak-bron-controle</code>, geladen door het harnas</td></tr>" +
-          "<tr><td>Welk onderdeel bewaakt de leesgrens in dit spoor?</td><td>Het harnas past de ingestelde rechten toe</td></tr>" +
-          "<tr><td>Waarom kan spoor B de afspraak niet bevestigen?</td><td>De context bevat alleen een taakdeadline, zonder de gevraagde bronzin</td></tr>" +
-          "</table></div>",
+        title: "Bewaar je foutzoeker",
+        learn: "Wat je in stap 3 en 4 deed, zet je om in een lijst die je bij elk verdacht antwoord afloopt.",
         do:
-          "<p>Beantwoord de drie vragen onderaan het uitvoeringsspoor schriftelijk.</p>" +
-          '<div class="block success"><h3>Controlepunt</h3><p>Je kunt voor elk van de drie vragen een bron of onderdeel aanwijzen, niet alleen een vermoeden.</p></div>',
-        success:
-          "Je hebt voor elk van de drie vragen een bron of onderdeel aangewezen.",
+          opdracht([
+            "Maak in <code>miniVaultOefening</code> een bestand <code>foutzoeker.md</code>.",
+            "Kopieer deze inhoud erin en sla op:" + cb(FOUTZOEKER),
+            "Voeg onderaan één eigen vraag toe die jij na spoor B nuttig vindt.",
+            "Leg het bestand vast in de terminal:" + cb(GIT_COMMIT)
+          ]) +
+          uitleg("Waarom deze volgorde?",
+            "<p>Een fout in de opdracht of de context kan het model niet herstellen, dus kijk je daar eerst. «Het model hallucineert» is pas je laatste verklaring. In de uitdaging gebruik je de foutzoeker meteen.</p>") +
+          hulp("Hulp bij deze stap",
+            "<ul><li><strong><code>git commit</code> meldt «nothing to commit»?</strong> Je hebt <code>foutzoeker.md</code> niet opgeslagen of niet in <code>miniVaultOefening</code> gezet.</li>" +
+            '<li>Liever downloaden? <a href="downloads/foutzoeker.md" download>foutzoeker.md</a></li></ul>'),
+        success: "<code>foutzoeker.md</code> staat in je vault en <code>git status --short</code> geeft geen uitvoer meer.",
         xp: 10,
-        badge: { id: "ch4-instructiebronnen", label: "Instructiebronnen benoemd", icon: "🧭" },
+        badge: { id: "ch4-foutzoeker", label: "Foutzoeker klaar", icon: "🧭" },
         items: [
-          {
-            type: "single",
-            q: "Waar kwam de instructie «lees eerst de bron» vandaan?",
-            options: [
-              "Uit de skill afspraak-bron-controle, geladen door het harnas.",
-              "Uit de tool die het bestand opent.",
-              "Uit het model zelf."
-            ],
-            correct: 0,
-            ok: "Juist. De skill gaf de aanpak; het harnas laadde die in de context.",
-            no: "Nog niet. Kijk naar het tekstblok in stap 2."
-          },
-          {
-            type: "single",
-            q: "Welk onderdeel bewaakt de leesgrens in dit spoor?",
-            options: ["Het harnas", "De skill", "Het model"],
-            correct: 0,
-            ok: "Juist. Het harnas past de ingestelde rechten toe.",
-            no: "Nog niet. Wie weigert in spoor B de leesactie?"
-          },
-          {
-            type: "single",
-            q: "Waarom kan spoor B de afspraak niet bevestigen?",
-            options: [
-              "De context bevat alleen een taakdeadline, zonder de gevraagde bronzin.",
-              "Het model heeft te weinig tokens voor een antwoord.",
-              "De skill ontbreekt in spoor B."
-            ],
-            correct: 0,
-            ok: "Juist. Zonder de bronzin ontbreekt het bewijs voor de afspraak.",
-            no: "Nog niet. Welke informatie had het model nodig maar kreeg het niet?"
-          },
-          { type: "selfcheck", text: "Ik kan voor elk van de drie vragen een bron of onderdeel aanwijzen, niet alleen een vermoeden." }
-        ]
-      },
-      {
-        title: "Bewaar je procesbewijs en rond af",
-        learn:
-          "In <code>procesbewijs.md</code> leg je vast welke keuzes en controles je zelf maakte. Zo kun je later uitleggen waarom je resultaat klopt. Je hoeft niets te versturen; de sessie was voorbereid.",
-        do:
-          "<p>Open <code>procesbewijs.md</code> in je vault en voeg een korte Ch4-sectie toe:</p>" +
-          cb(PROCESBEWIJS_TEMPLATE) +
-          "<p>Controleer dat alleen <code>procesbewijs.md</code> is gewijzigd. Maak daarvan een apart lokaal checkpoint, zodat je in Ch5 ziet welke verschillen van de agent komen.</p>" +
-          cb(GIT_CHECK) +
-          "<p>Commit zodra alleen <code>procesbewijs.md</code> klaarstaat. De laatste statusopdracht geeft daarna geen uitvoer.</p>" +
-          '<div class="block warn"><h3>Werk je zonder eigen Git-repo?</h3>' +
-          "<p>Bewaar dan je procesbewijs en maak vóór Ch5 een oefenrepo met Ch3.</p></div>" +
-          '<div class="block success"><h3>Eindcontrole</h3><p>Je kunt de zes onderdelen aanwijzen in één uitvoeringsspoor, uitleggen waar een bestandsinstructie vandaan kwam en benoemen welk onderdeel de toegang begrenst. Bewaar <code>miniVaultOefening</code> op dezelfde plaats. In Ch5 koppel je Codex aan VS Code of Zed en voer je een afgebakende leesopdracht uit.</p></div>',
-        success:
-          "Je hebt procesbewijs.md aangevuld en een apart checkpoint gemaakt.",
-        xp: 10,
-        badge: { id: "ch4-procesbewijs", label: "Procesbewijs bewaard", icon: "📝" },
-        items: [
-          { type: "selfcheck", text: "Ik heb de Ch4-sectie aan procesbewijs.md toegevoegd." },
-          {
-            type: "single",
-            q: "Welk bestand mag in dit checkpoint gewijzigd zijn?",
-            options: ["Alleen procesbewijs.md", "Alle bestanden in de vault", "Alleen lesnotities.md"],
-            correct: 0,
-            ok: "Juist. Zo zie je in Ch5 welke verschillen van de agent komen.",
-            no: "Nog niet. Je voegt alleen een Ch4-sectie aan procesbewijs.md toe."
-          },
-          { type: "selfcheck", text: "Ik heb gecontroleerd dat alleen procesbewijs.md klaarstaat en daarna gecommit." }
+          { type: "selfcheck", text: "foutzoeker.md staat in mijn vault, met één eigen vraag, en is gecommit." }
         ]
       }
     ],
     bonus: {
-      title: "Baasuitdaging · Het systeem uit elkaar gehaald",
-      intro: "Koppel de zes onderdelen aan hun rol en zet de agentlus in de juiste volgorde. Versla de baas en word Systeemarchitect.",
+      title: "Bonus · Het systeem uit elkaar gehaald",
+      intro: "Sorteer de vier sporen uit de uitdaging en zet de agentlus in de juiste volgorde.",
       xp: 25,
       badge: { id: "ch4-baas", label: "Systeemarchitect", icon: "🧩" },
       items: [
         {
-          type: "match",
-          q: "Koppel elk onderdeel aan zijn rol.",
-          left: ["Model", "Context", "Agent", "Harnas", "Tool", "Skill"],
-          right: [
-            "De tekst met instructies die de agent stap voor stap volgt",
-            "Het taalmodel dat een voorstel per beurt levert",
-            "De regels, rechten en het venster waarbinnen de agent werkt",
-            "De lus die het voorstel opvolgt en opnieuw laat beslissen",
-            "Eén concrete functie die een actie uitvoert",
-            "De informatie die het model bij deze opdracht mag gebruiken"
-          ],
-          correct: [1, 5, 3, 2, 4, 0],
-          hint: "Model levert tekst, context is wat het mag lezen, agent is de lus, harnas zijn de regels, tool voert uit en skill is instructietekst.",
-          ok: "Juist. Je onderscheidt model, context, agent, harnas, tool en skill.",
-          no: "Nog niet. Vraag per onderdeel: levert het tekst, bepaalt het regels, voert het een actie uit of geeft het instructies?"
+          type: "bucket",
+          q: "Na de uitdaging: welk onderdeel veroorzaakte de fout in elk spoor?",
+          items: ["Spoor C · Labo 2", "Spoor D · To-do afvinken", "Spoor E · «Wanneer moet ik er zijn?»", "Spoor F · Zonder bronzin"],
+          categories: ONDERDELEN,
+          correct: [4, 2, 0, 1],
+          hint: "Loop je foutzoeker af en stop bij het eerste «nee». Bij D: welk onderdeel kan schrijven echt verhinderen?",
+          ok: "Juist. Agent, harnas, opdracht en context. Het model was telkens niet de eerste verdachte.",
+          no: "Nog niet. Loop per spoor je foutzoeker van boven naar beneden af."
         },
         {
           type: "order",
           q: "Zet de agentlus in de juiste volgorde.",
           items: [
-            "De agent leest de opdracht en de context",
-            "Het model stelt een antwoord of actie voor",
-            "Het resultaat gaat terug naar de agent",
-            "Het harnas controleert de actie en de rechten",
+            "Het harnas stelt de context samen",
+            "Het model stelt een actie voor",
+            "Het resultaat gaat terug in de context",
+            "Het harnas controleert of de actie mag",
             "De tool voert de actie uit"
           ],
           correct: [0, 1, 3, 4, 2],
-          hint: "Lezen, voorstellen, controleren, uitvoeren en het resultaat terugvoeren naar de agent.",
-          ok: "Juist. De agentlus is lezen, voorstellen, controleren, uitvoeren en terugkoppelen.",
+          hint: "Samenstellen, voorstellen, controleren, uitvoeren, terugkoppelen.",
+          ok: "Juist. Zo draait de lus tot het doel bereikt is.",
           no: "Nog niet. De tool voert pas uit nadat het harnas de actie heeft gecontroleerd."
-        },
-        {
-          type: "single",
-          q: "Welk onderdeel bepaalt of de agent een bestand mag lezen?",
-          options: ["Het harnas", "Het model", "De skill"],
-          correct: 0,
-          hint: "Het model en de skill beschrijven wat kan; de rechten en regels staan in het harnas.",
-          ok: "Juist. Het harnas begrenst de acties en de rechten van de agent.",
-          no: "Nog niet. Het model levert tekst en een skill is instructietekst; de toegang hoort bij het harnas."
         }
       ]
     },
     final: {
-      title: "Eindcontrole",
+      title: "Uitdaging · waar liep het mis?",
       body:
-        '<p class="lead">Je kunt de zes onderdelen aanwijzen in één uitvoeringsspoor, uitleggen waar een bestandsinstructie vandaan kwam en benoemen welk onderdeel de toegang begrenst.</p>' +
-        fig(SVG_LABELS, "Wijs in het spoor elk onderdeel aan: opdracht, context, model, agent, harnas, tool, skill en toolresultaat."),
+        '<p class="lead">Vier medestudenten lieten een agent iets opzoeken in hun vault. Alle vier kregen een fout of onvolledig antwoord. Jij zoekt in een kwartier uit waar het telkens misliep.</p>' +
+        opdracht([
+          "Zet een timer op 15 minuten.",
+          "Lees hieronder de vier sporen. Je kunt ze ook downloaden: <a href=\"downloads/vierSporen.md\" download>vierSporen.md</a>.",
+          "Loop per spoor je <code>foutzoeker.md</code> af. Kies bij het eerste «nee» het onderdeel en schrijf één zin over wat je zou veranderen.",
+          "Lees de diagnose van Noor onderaan. <strong>Er zitten twee fouten in.</strong> Zoek ze."
+        ]) +
+        "<p><strong>Let op:</strong> in één spoor lijkt het model de schuldige omdat het een instructie negeert. Vraag je af welk onderdeel die instructie had moeten afdwingen.</p>" +
+        uitleg("De berichten uit Ch2", BERICHTEN) +
+        SPOREN + NOOR +
+        hulp("Oplossing",
+          '<div class="table-wrap"><table><tr><th>Spoor</th><th>Onderdeel</th><th>Wat verander je?</th></tr>' +
+          "<tr><td>C · Labo 2</td><td><strong>Agent</strong>: de lus stopte na één treffer</td><td>Laat alle treffers lezen en het nieuwste docentbericht gebruiken (E2.12).</td></tr>" +
+          "<tr><td>D · To-do afvinken</td><td><strong>Harnas</strong>: schrijven zonder goedkeuring</td><td>Leesmodus, of goedkeuring voor elke wijziging. Een zin in de opdracht is geen grens.</td></tr>" +
+          "<tr><td>E · «Wanneer moet ik er zijn?»</td><td><strong>Opdracht</strong>: te vaag</td><td>Noem de afspraak: labo 2.</td></tr>" +
+          "<tr><td>F · Zonder bronzin</td><td><strong>Context</strong>: de skill was niet geladen</td><td>Laad de skill, of vraag zelf om de letterlijke bronzin.</td></tr></table></div>" +
+          "<p><strong>Noors twee fouten:</strong> bij D wijst ze het model aan, maar het harnas had schrijven nooit mogen toelaten. Bij F wijst ze de tool aan, maar de tool las het bestand gewoon; de skill ontbrak in de context.</p>" +
+          '<p><a href="downloads/diagnose.md" download>diagnose.md</a> met de volledige uitwerking.</p>') +
+        "<p><strong>Extra, als je tijd over hebt:</strong> denk aan een keer dat een AI-tool jou een fout antwoord gaf. Loop je foutzoeker af. Bij welk onderdeel stop je?</p>",
       xp: 50,
-      badge: { id: "ch4-meester", label: "Onderdelen meester", icon: "🏆" },
+      badge: { id: "ch4-meester", label: "Foutenjager", icon: "🏆" },
       completionHtml:
-        "<p>Je kunt nu in één spoor aanwijzen welk onderdeel de opdracht kreeg, welk onderdeel de context samenstelde, welk onderdeel de bestanden doorzocht en welk onderdeel de toegang begrensde.</p>" +
-        "<p>Bewaar <code>miniVaultOefening</code> op dezelfde plaats. In Ch5 koppel je Codex aan VS Code of Zed en voer je een afgebakende leesopdracht uit.</p>",
+        "<p>Je vond bij vier mislukte sessies waar het misliep, en je zag dat «het model» zelden de eerste verdachte is. In Ch5 koppel je Codex zelf aan je editor. Hou <code>foutzoeker.md</code> open wanneer je de eerste antwoorden controleert.</p>",
       items: [
         {
+          type: "single",
+          q: "Spoor D: welk onderdeel had de wijziging aan To-do.md moeten tegenhouden?",
+          options: ["Het harnas", "Het model", "De opdracht"],
+          correct: 0,
+          ok: "Juist. «Wijzig geen bestanden» is tekst in de context. Alleen het harnas kan schrijven echt verhinderen.",
+          no: "Nog niet. Een instructie in de opdracht is geen grens. Welk onderdeel beheert de rechten?"
+        },
+        {
           type: "multi",
-          q: "Welke onderdelen horen bij de zes begrippen?",
-          options: ["Model", "Context", "Agent", "Harnas", "Tool", "Skill", "Browser"],
-          correct: [0, 1, 2, 3, 4, 5],
-          ok: "Juist. Dat zijn de zes onderdelen.",
-          no: "Nog niet. De browser hoort er niet bij; kijk naar de tabel in stap 2."
+          q: "Welke regels in Noors diagnose zijn fout?",
+          options: ["Spoor C · Agent", "Spoor D · Model", "Spoor E · Opdracht", "Spoor F · Tool"],
+          correct: [1, 3],
+          ok: "Juist. D is een harnasprobleem, F een contextprobleem.",
+          no: "Nog niet. Er zijn precies twee fouten. Vergelijk Noors onderdeel met jouw antwoord hierboven."
         },
         {
           type: "single",
-          q: "Welk onderdeel opent zelf geen bestand, maar stelt een actie voor?",
-          options: ["Het model", "De tool", "Het harnas"],
-          correct: 0,
-          ok: "Juist. Het model levert tekst, geen bestandsinhoud.",
-          no: "Nog niet. Wie levert één voorstel per beurt?"
-        },
-        {
-          type: "single",
-          q: "Welk onderdeel begrenst de toegang tot de bestanden?",
-          options: ["Het harnas", "De skill", "Het model"],
-          correct: 0,
-          ok: "Juist. Het harnas past de ingestelde rechten toe.",
-          no: "Nog niet. Wie weigerde in spoor B de lesnotitie?"
-        },
-        {
-          type: "single",
-          q: "Waar kwam de aanpak «lees eerst de bron» vandaan?",
+          q: "Spoor C: wat is het juiste antwoord over labo 2?",
           options: [
-            "Uit de skill afspraak-bron-controle.",
-            "Uit de tool die het bestand opent.",
-            "Uit de opdracht van de gebruiker."
+            "Dinsdag 15 december 2026, 8.30–11.30 uur, in E2.12.",
+            "Dinsdag 15 december 2026, 8.30–11.30 uur, in E1.07.",
+            "Donderdag 17 december 2026, 13.30 uur, in auditorium A."
           ],
           correct: 0,
-          ok: "Juist. De skill gaf de concrete werkwijze.",
-          no: "Nog niet. Kijk naar het tekstblok dat het harnas in stap 2 laadde."
-        },
-        {
-          type: "single",
-          q: "Waarom gaf spoor B een fout antwoord?",
-          options: [
-            "De lesnotitie ontbrak in de context; het model gebruikte een taakdeadline als starttijd.",
-            "Het harnas gaf te veel rechten.",
-            "De tool las het verkeerde bestand."
-          ],
-          correct: 0,
-          ok: "Juist. De toegangscontrole werkte; de gevolgtrekking was fout.",
-          no: "Nog niet. De leesgrens werkte zoals ingesteld. Wat ontbrak er in de context?"
-        },
-        { type: "selfcheck", text: "Ik bewaar miniVaultOefening op dezelfde plaats voor Ch5." }
+          ok: "Juist. Het docentbericht van 10 december verplaatst labo 2 naar E2.12.",
+          no: "Nog niet. Welk docentbericht is het nieuwste?"
+        }
       ]
     }
   };

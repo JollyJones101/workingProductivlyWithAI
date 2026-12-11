@@ -29,25 +29,26 @@ style: |
 
 <!-- _paginate: false -->
 
+<!-- _paginate: false -->
+
 # Onderdelen van een AI-systeem
 
-**Week 6 · Van opdracht tot toolresultaat**
+**Week 6 · Waar loopt een agent mis?**
 
-Wie doet wat wanneer je een agent een afspraak laat opzoeken?
+Dezelfde vraag, twee keer gesteld. Eén keer juist, één keer fout. Waarom?
 
-<!-- Open met de vraag. Laat studenten gokken welk onderdeel de bestanden opent en welk onderdeel beslist dat het genoeg heeft gelezen. Hou de antwoorden bij voor het laatste controlepunt. -->
+<!-- Open met de vraag. Laat studenten gokken. Hou de gokken bij voor de uitdaging. -->
 
 ---
 
-## Waar sta je nu?
+## Vandaag
 
-In Ch2 zocht een agent voor de docent het **feedbackoverleg** op.
+1. Een voorbereide agentsessie ontleden
+2. Zien wat er gebeurt als de bron ontbreekt
+3. Een **foutzoeker** maken
+4. **Uitdaging:** vier mislukte sessies, één kwartier
 
-Na Ch3 heb je een Git-checkpoint in `miniVaultOefening`.
-
-**Vandaag volg je de zoekactie. Volgende week probeer je zelf een leesopdracht.**
-
-<!-- Controleer kort de werkmap en git status. Wie geen repo heeft, werkt mee met de voorbereide sessie; dat is geen blokkade. -->
+<!-- Geen account of sleutel nodig. Iedereen opent uitvoeringsspoor.md naast de vault. -->
 
 ---
 
@@ -55,9 +56,11 @@ Na Ch3 heb je een Git-checkpoint in `miniVaultOefening`.
 
 > Zoek in `lesnotities.md` wanneer en waar het feedbackoverleg plaatsvindt. Citeer de bronzin.
 
-Eén opdracht. Eén voorbereide sessie. **Jij labelt elk onderdeel.**
+Je kent het antwoord al: **woensdag 9 december, 14.00–14.30 uur, B204**.
 
-<!-- Toon de volledige opdracht uit startbestanden/uitvoeringsspoor.md. Gebruik desgewenst ook de voorbereiding uit Ch2/startbestanden/voorbeeldAgentZoekactie.md. Vandaag volgt de klas het uitgewerkte spoor. -->
+Vandaag kijk je naar **hoe** de agent er komt.
+
+<!-- Stap 1: laat iedereen spoor A lezen zonder in te vullen. -->
 
 ---
 
@@ -65,199 +68,39 @@ Eén opdracht. Eén voorbereide sessie. **Jij labelt elk onderdeel.**
 
 | Onderdeel | Rol |
 | --- | --- |
-| Model | Voorspelt tekst |
-| Context | Wat het model in één beurt ziet |
-| Agent | Beslist de volgende stap |
+| Model | Voorspelt tekst, doet één voorstel per beurt |
+| Context | Alles wat het model in één beurt ziet |
+| Agent | De lus die het voorstel opvolgt |
 | Harnas | Draait de lus en begrenst de rechten |
 | Tool | Voert één actie uit |
-| Skill | Levert herbruikbare instructies |
+| Skill | Herbruikbare instructietekst |
 
-<!-- Dit is de kapstok voor de hele les. Laat studenten de tabel overschrijven of openhouden naast het uitvoeringsspoor. -->
-
----
-
-## Het model
-
-Voorspelt op basis van tekst de volgende tekst.
-
-Het leest de context en levert:
-
-- een antwoord, of
-- een voorstel voor een actie.
-
-**Het model opent zelf geen bestand.**
-
-<!-- Wijs op stap 3 van het spoor: het model stelt read lesnotities.md voor. Dat is tekst, nog geen bestandsinhoud. -->
+<!-- De kapstok voor de hele les. Laat de tabel openstaan. -->
 
 ---
 
-## De context
-
-Alles wat het model in één beurt ziet:
-
-- de systeeminstructie
-- jouw opdracht
-- geladen skillinstructies
-- eerdere stappen en toolresultaten
-
-**Tokens** meten de tekst. Het **contextvenster** is het maximum per beurt.
-
-<!-- Een token is ongeveer een woorddeel. Wat buiten het venster valt, is onzichtbaar. Dat wordt belangrijk in spoor B. -->
-
----
-
-## De agent
-
-Een beslislaag met een doel.
-
-In een **agentlus**:
-
-1. context samenstellen
-2. actie voorstellen
-3. rechten controleren
-4. uitvoeren
-5. resultaat teruggeven
-
-**Het model doet één voorstel. De agent volgt het op en laat opnieuw beslissen.**
-
-<!-- Vergelijk stap 3 en stap 7. In beide stelt het model iets voor, maar alleen de lus maakt er een tweede stap van. -->
-
----
-
-## Het harnas
-
-Het programma rond het model.
-
-- draait de lus
-- stelt de context samen
-- biedt tools aan
-- **begrenst de rechten**
-- geeft resultaten terug
-
-Dit spoor toont vereenvoudigd hoe een harnas zoals **Codex** een zoekvraag afhandelt.
-
-<!-- Het harnas is niet het model. Het is de omgeving die bepaalt wat mag. In Ch5 stel je hier de workspace en de toestemming in. -->
-
----
-
-## De tool
-
-Eén afgebakende functie:
-
-```text
-read lesnotities.md
-search "feedbackoverleg" in lesnotities.md
-```
-
-De tool **voert uit**. Het model **vraagt aan**.
-
-**Een tool doet alleen wat het harnas toelaat.**
-
-<!-- Wijs stap 5 en stap 8 aan. De leesfunctie en de zoekfunctie zijn twee verschillende tools binnen hetzelfde harnas. -->
-
----
-
-## De skill
-
-Een bundel herbruikbare instructies.
-
-`afspraak-bron-controle` geeft deze aanpak:
-
-- lees eerst `lesnotities.md`
-- zoek de precieze afspraakzin
-- citeer de zin en noem de bestandsnaam
-
-**De skill geeft de werkwijze. De tool leest het bestand.**
-
-<!-- Open startbestanden/skills/afspraakBronControle/SKILL.md. Vergelijk de afspraken in deze oefenskill met de systeeminstructie. -->
-
----
-
-## Stap 1 en 2 · opdracht en context
+## Opdracht of context?
 
 **Stap 1** · jij typt de opdracht.
+**Stap 2** · het harnas voegt de systeeminstructie en de skill toe.
 
-**Stap 2** · het harnas laadt:
+**Wat niet in de context zit, bestaat niet voor het model.**
 
-- de systeeminstructie
-- de skill
-- de opdracht
-
-Samen: de **context**.
-
-**Welk blok kwam van jou, welk blok voegde het harnas toe?**
-
-<!-- Laat studenten de labels invullen. De opdracht is één blok binnen de context, niet de hele context. -->
+<!-- Stap 2 van het leerpad. Laat studenten aanwijzen welk blok van hen kwam. -->
 
 ---
 
-## Stap 3 en 4 · model en harnas
+## De agentlus
 
-**Stap 3** · het model stelt voor:
+1. Het harnas stelt de context samen
+2. Het model stelt een actie voor: `read lesnotities.md`
+3. Het harnas controleert of het mag
+4. De tool voert uit
+5. Het resultaat gaat terug in de context
 
-```text
-read lesnotities.md
-```
+**Het model vraagt. Het harnas beslist. De tool voert uit.**
 
-**Stap 4** · het harnas controleert de rechten en roept de tool aan.
-
-**Wie beslist of de actie mag?**
-
-<!-- Het model vraagt, het harnas beslist. Laat dit onderscheid hardop zeggen. -->
-
----
-
-## Stap 5 en 6 · tool en toolresultaat
-
-**Stap 5** · de tool geeft de inhoud van `lesnotities.md` terug.
-
-**Stap 6** · die inhoud komt in de context van de volgende beurt.
-
-**Waarom is het resultaat nog geen antwoord?**
-
-<!-- Het toolresultaat is invoer voor de volgende modelbeurt. Het model heeft nu de bron die het in stap 3 nog niet had. -->
-
----
-
-## Stap 7 en 8 · de lus gaat verder
-
-**Stap 7** · de agent zet een tweede actie in gang:
-
-```text
-search "feedbackoverleg" in lesnotities.md
-```
-
-**Stap 8** · de tool vindt de precieze afspraakzin.
-
-**Wat controleert de agent hier eigenlijk?**
-
-<!-- Laat zien dat de tool de letterlijke afspraakzin teruggeeft, zoals die in Ch2 nodig was. -->
-
----
-
-## Stap 9 en 10 · antwoord
-
-**Stap 9** · het model geeft de datum, uren, locatie en bronzin.
-
-**Stap 10** · het harnas stopt de lus en toont het resultaat.
-
-**Jij controleert het tegen de bron.**
-
-<!-- Toon het antwoord over het feedbackoverleg. Vraag hoe je controleert of de geciteerde bronzin de uitkomst ondersteunt. -->
-
----
-
-## Het resultaat
-
-| Onderdeel | Wat de bron bevestigt |
-| --- | --- |
-| Afspraak | Feedbackoverleg |
-| Datum en tijd | Woensdag 9 december 2026, 14.00–14.30 uur |
-| Plaats | B204 |
-
-**Wijs de afspraakzin in `lesnotities.md` aan.**
-
-<!-- Leg de afspraakzin naast het antwoord uit Ch2. Vraag welk tijdstip bij de taak uit To-do.md hoort. -->
+<!-- Stap 3. Labels 3–10 invullen, dan vergelijken met de controleversie. Vaakste fout: stap 4 bij de tool. -->
 
 ---
 
@@ -265,40 +108,48 @@ search "feedbackoverleg" in lesnotities.md
 
 Spoor B · de agent mag alleen `To-do.md` lezen.
 
-- de agent vraagt `lesnotities.md` op
-- het harnas weigert
-- de zoekactie vindt de taakdeadline van **12.00 uur**
-- het model geeft die deadline ten onrechte als starttijd van het overleg
+- het harnas weigert `lesnotities.md`
+- de tool vindt een **taakdeadline** van 12.00 uur
+- het model maakt er de **starttijd** van het overleg van
 
-**Wat kan het model met deze bron wél bevestigen?**
+**Wat kan de agent hier wél zeggen?**
 
-<!-- Laat studenten de verkeerde gevolgtrekking aanwijzen. De ingestelde leesgrens hield de lesnotitie buiten de context. Een passend antwoord meldt dat de afspraak onbevestigd is. -->
-
----
-
-## Wie begrenst de toegang?
-
-**Het harnas.**
-
-In dit spoor bewaakt het harnas de ingestelde leesgrens.
-
-De tool voert alleen uit wat het harnas toelaat.
-
-**Daarom stel je in Ch5 eerst de grenzen in en pas daarna de opdracht.**
-
-<!-- Herhaal de drie vragen uit het uitvoeringsspoor. Laat studenten per vraag een onderdeel aanwijzen, niet alleen een vermoeden. -->
+<!-- Stap 4. Het harnas werkte correct. De fout is het antwoord dat de leemte opvult. Laat twee studenten hun betere antwoord voorlezen. -->
 
 ---
 
-## Naar Ch5
+## Je foutzoeker
 
-Je kunt nu in één spoor aanwijzen:
+1. **Opdracht** · duidelijk genoeg?
+2. **Context** · zat de bron erin? de skill?
+3. **Harnas** · juiste rechten?
+4. **Tool** · wat kwam er echt terug?
+5. **Agent** · stopte de lus te vroeg?
+6. **Model** · pas als laatste verdachte
 
-- welk onderdeel de opdracht kreeg
-- welk onderdeel de context samenstelde
-- welk onderdeel de bestanden doorzocht
-- welk onderdeel de toegang begrensde
+<!-- Stap 5. Kopiëren, één eigen vraag toevoegen, committen. -->
 
-**Volgende week koppel je Codex aan je editor en voer je een leesopdracht uit.**
+---
 
-<!-- Sluit af met de beginvraag. Laat iemand één moment tonen waarop het model iets voorstelde en één moment waarop het harnas besliste. -->
+## Uitdaging · waar liep het mis?
+
+**15 minuten.** Vier mislukte sessies in `vierSporen.md`.
+
+- Per spoor: welk onderdeel, en wat verander je?
+- Noor deed het ook. **Haar diagnose bevat twee fouten.**
+
+**Let op:** in één spoor lijkt het model schuldig.
+
+<!-- Stap 6. Timer aan. Nabespreking: C agent, D harnas, E opdracht, F context. Noors fouten: D en F. -->
+
+---
+
+## Wat je meeneemt
+
+- Een fout antwoord klinkt even zeker als een juist.
+- «Wijzig geen bestanden» is tekst. **Het harnas is de grens.**
+- Kijk eerst naar de opdracht en de context.
+
+**Volgende week:** je koppelt Codex zelf. Hou `foutzoeker.md` open.
+
+<!-- Laat de gokken van de eerste dia terugkomen: wie zat juist? -->
