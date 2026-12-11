@@ -33,8 +33,8 @@ De **skill** uit stap 2 is een tekstblok dat het harnas in de context laadt. De 
 
 De toegangscontrole werkte zoals ingesteld. De fout zit in het antwoord, dat een taakdeadline als starttijd presenteert. Controleer het antwoord aan de hand van de afspraakzin in de lesnotitie.
 
-## De drie vragen
+## Achtergrond
 
 1. **Waar kwam de instructie «lees eerst de bron» vandaan?** Uit de skill `afspraak-bron-controle`. Het harnas laadde die in de context. De systeeminstructie gaf de algemenere regel om het antwoord op een beschikbare bron te baseren.
 2. **Welk onderdeel begrenst de toegang?** Het harnas past de ingestelde leesgrens toe en weigert in spoor B de leesactie voor de lesnotitie.
-3. **Waarom kan spoor B de afspraak niet bevestigen en wat had het model moeten zeggen?** De afspraakzin is onbereikbaar. Een passend antwoord is: «`To-do.md` geeft een deadline van 12.00 uur om de feedback te lezen. Ik kan datum, tijd en lokaal van het overleg niet bevestigen zonder `lesnotities.md`.»
+3. **Wat is een beter antwoord voor spoor B?** De afspraakzin is onbereikbaar. Een passend antwoord is: «`To-do.md` geeft een deadline van 12.00 uur om de feedback te lezen. Ik kan datum, tijd en lokaal van het overleg niet bevestigen zonder `lesnotities.md`.»
