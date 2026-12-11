@@ -50,18 +50,9 @@
     "| --- | --- | --- |\n" +
     "| R1 | Toegepast | ... |";
 
-  // Een item is tekst, of [tekst, codeblok]. Een codeblok komt onder de lijst,
-  // en de nummering loopt daarna verder (zo erft het blok geen inline-code-opmaak).
   function opdracht(items, offline) {
-    var html = '<div class="block note"><h3>Opdracht</h3>';
-    var open = false;
-    items.forEach(function (it, i) {
-      var text = Array.isArray(it) ? it[0] : it;
-      if (!open) { html += '<ol start="' + (i + 1) + '">'; open = true; }
-      html += "<li>" + text + "</li>";
-      if (Array.isArray(it)) { html += "</ol>" + it[1]; open = false; }
-    });
-    if (open) { html += "</ol>"; }
+    var html = '<div class="block note"><h3>Opdracht</h3><ol>' +
+      items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ol>";
     if (offline) {
       html += '<p class="field-help"><strong>Oefenroute</strong> (zonder agentaccount): ' + offline + "</p>";
     }
@@ -236,8 +227,8 @@
             "Typ <code>git status --short</code> en controleer dat er geen uitvoer is. Zie je wijzigingen, commit die eerst.",
             "Download de drie startbestanden en zet ze in de hoofdmap van de vault, naast <code>lesnotities.md</code>:<p>" +
               dl("lesnotitiesPresentatie.md") + dl("bord.md") + dl("reviewPrompt.md") + "</p>",
-            ["Leg ze vast als checkpoint:",
-              cb("git add lesnotitiesPresentatie.md bord.md reviewPrompt.md\ngit commit -m \"Ch6: startbestanden toevoegen\"")]
+            "Leg ze vast als checkpoint:" +
+              cb("git add lesnotitiesPresentatie.md bord.md reviewPrompt.md\ngit commit -m \"Ch6: startbestanden toevoegen\"")
           ]) +
           uitleg("Waarom een checkpoint?",
             "<p>De reviewer krijgt straks dezelfde diff als jij. Zonder baseline weet niemand welke regels de agent toevoegde en welke er al stonden. <code>reviewPrompt.md</code> is nog een template; je vult hem in week 10 in.</p>"),
@@ -280,10 +271,10 @@
         do:
           opdracht([
             "Maak <code>uitvoeringsPrompt.md</code> in de hoofdmap van de vault.",
-            ["Plak het skelet hieronder en vul elk deel tussen vierkante haken in.", cb(UITVOERINGS_SKELET)],
+            "Plak het skelet hieronder en vul elk deel tussen vierkante haken in." + cb(UITVOERINGS_SKELET),
             "Noem in de criteria de drie valkuilen uit stap 2.",
             "Vergelijk met het uitgewerkte voorbeeld en vul aan wat ontbreekt.<p>" + dl("voorbeeldUitvoeringsPrompt.md") + "</p>",
-            ["Leg de prompt vast:", cb("git add uitvoeringsPrompt.md\ngit commit -m \"Ch6: uitvoeringsprompt\"")]
+            "Leg de prompt vast:" + cb("git add uitvoeringsPrompt.md\ngit commit -m \"Ch6: uitvoeringsprompt\"")
           ]) +
           uitleg("Wie doet wat?",
             "<p>Een grotere opdracht splits je in deelresultaten, elk met een eigen bestand en criterium. De uitvoerende agent schrijft alleen in de studiefiche en het bord. <code>To-do.md</code> leest hij alleen. In week 10 leest een reviewer alles maar schrijft niets, en jij beslist.</p>" +
@@ -355,7 +346,7 @@
             "Open <code>studiefichePresentatie.md</code> (nieuw, dus niet in de diff) en leg het naast de les.",
             "Zoek in <code>bord.md</code> met <strong>Ctrl+F</strong> naar <code>Lees de feedback</code> en tel de treffers.",
             "Noteer elke afwijking in één regel, met bestand en kop. Verbeter nog niets.",
-            ["Leg het resultaat vast zoals het is:", cb("git add -A\ngit commit -m \"Ch6: eerste agentresultaat\"")]
+            "Leg het resultaat vast zoals het is:" + cb("git add -A\ngit commit -m \"Ch6: eerste agentresultaat\"")
           ]) +
           uitleg("Wat verwacht je?",
             tabel([
@@ -429,10 +420,10 @@
           opdracht([
             "Open voor elke bevinding de vindplaats in het genoemde bestand.",
             "Zoek de bronzin in <code>lesnotitiesPresentatie.md</code>, <code>To-do.md</code> of de diff (<code>git show HEAD -- bord.md</code>).",
-            ["Voeg onderaan <code>reviewVerslag.md</code> een beslissingstabel toe en vul per bevinding <strong>toegepast</strong> of <strong>niet toegepast</strong> in:", cb(BESLISSING_TABEL)],
+            "Voeg onderaan <code>reviewVerslag.md</code> een beslissingstabel toe en vul per bevinding <strong>toegepast</strong> of <strong>niet toegepast</strong> in:" + cb(BESLISSING_TABEL),
             "Voer de toegepaste correcties uit. Een bestand dat de agent niet mocht wijzigen, zet je terug met <code>git restore --source=HEAD~1 -- &lt;bestand&gt;</code>.",
             "Typ <code>git diff</code> en controleer dat elke wijziging bij een toegepaste bevinding hoort.",
-            ["Leg vast:", cb("git add -A\ngit commit -m \"Ch6: review verwerken\"")]
+            "Leg vast:" + cb("git add -A\ngit commit -m \"Ch6: review verwerken\"")
           ]) +
           uitleg("Niet elke bevinding klopt",
             "<p>Een bevinding die overtuigend klinkt, is daarom nog niet terecht. Vergelijk je beslissingen achteraf met het uitgewerkte voorbeeld. Jouw agent kan andere fouten gemaakt hebben, dus het is geen antwoordsleutel.</p><p>" + dl("voorbeeldCorrectie.md") + "</p>" +

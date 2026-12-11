@@ -50,7 +50,7 @@ Elke stap begint met een **Opdracht** (genummerde handelingen). Stap 4 en 6 hebb
 ## Schema's en kopieerbare blokken
 
 - Vier inline SVG-schema's met `role="img"`, `title` en `desc`: de route over twee weken, één les met drie deelresultaten, de bouwstenen van de uitvoeringsprompt, en de reviewflow.
-- Kopieerbare blokken via `SCORM_UI.copyBlock`: de Git-commando's, het skelet van de uitvoeringsprompt en de beslissingstabel. Codeblokken staan onder de genummerde lijst, niet erin, zodat ze de opmaak van inline code niet erven.
+- Kopieerbare blokken via `SCORM_UI.copyBlock`: de Git-commando's, het skelet van de uitvoeringsprompt en de beslissingstabel.
 - Geen externe afbeeldingen en geen externe scripts.
 
 ## Importeren in Toledo Ultra
