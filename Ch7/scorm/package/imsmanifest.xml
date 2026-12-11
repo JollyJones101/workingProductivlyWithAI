@@ -12,9 +12,9 @@
   </metadata>
   <organizations default="ch7AiAlsPriveLeraarOrg">
     <organization identifier="ch7AiAlsPriveLeraarOrg">
-      <title>AI als privéleraar</title>
+      <title>AI als privéleraar: je eigen kennis versterken</title>
       <item identifier="itemch7AiAlsPriveLeraar" identifierref="resch7AiAlsPriveLeraar">
-        <title>AI als privéleraar</title>
+        <title>AI als privéleraar: je eigen kennis versterken</title>
       </item>
     </organization>
   </organizations>
@@ -25,6 +25,11 @@
       <file href="assets/scormApi.js"/>
       <file href="assets/engine.js"/>
       <file href="assets/content.js"/>
+      <file href="downloads/oefenuitvoer.md"/>
+      <file href="downloads/opgaven.md"/>
+      <file href="downloads/schoolnetwerk.md"/>
+      <file href="downloads/studiePrompt.md"/>
+      <file href="downloads/voeding.md"/>
     </resource>
   </resources>
 </manifest>

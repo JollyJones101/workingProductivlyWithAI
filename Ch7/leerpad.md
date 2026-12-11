@@ -1,191 +1,179 @@
 # Ch7 — AI als privéleraar: je eigen kennis versterken
 
-In Ch1 leerde je een vage opdracht omzetten in een precieze prompt en het antwoord tegen de bron controleren. In Ch6 leerde je een grotere opdracht opsplitsen en laten reviewen. Die vaardigheden gebruik je hier voor iets anders dan een vault bouwen: je eigen vakken leren.
+Je zit vast op een oefening elektronica. Je typt «los dit op», krijgt een nette uitwerking, schrijft ze over en denkt dat je het snapt. De avond voor het examen probeer je een gelijkaardige oefening en je zit meteen weer vast. De oplossing stond in je schrift, maar niet in je hoofd.
 
-Een AI-agent weet veel meer dan jij en kan je bijna alles uitleggen. Dat maakt hem gevaarlijk handig. Je kunt een antwoord kopiëren zonder er iets van te begrijpen. Het examen leg je dan alleen af met wat je zelf hebt opgestoken. Dit hoofdstuk toont het verschil tussen AI als **antwoordenmachine** en AI als **privéleraar**. Bij de tweede blijft de kennis uiteindelijk bij jou.
+In deze les laat je de AI werken als een **privéleraar** in plaats van als een **antwoordenmachine**: hij stelt vragen, jij denkt en rekent, hij controleert. Je oefent op opgaven uit elektronica en netwerken van het niveau van je lessen, en je leert een fout van de leraar zelf te betrappen.
 
-Je werkt met fictieve opgaven uit elektronica en ICT, van hetzelfde niveau als in je lessen. Je hebt geen account nodig: elk voorbeeld bevat een slechte en een goede route, en je kunt de gesprekken ook op papier of in de oefenuitvoer volgen.
+**Wat je aan het eind hebt:** een eigen studieprompt die je bij elk vak opnieuw kunt gebruiken, en een grote ontwerptaak die je in twintig minuten zelf hebt onderbouwd.
 
-| # | Type | Vak | Wat je oefent |
-| --- | --- | --- | --- |
-| 1 | Theorievraag | Elektronica | Je eigen denkfout vinden bij een concept |
-| 2 | Theorievraag | ICT/netwerken | Begrip toetsen met «wat als…?» |
-| 3 | Kleine oefening | Elektronica | Tussenstappen zelf zetten |
-| 4 | Kleine oefening | ICT/netwerken | Een procedure zelf uitleggen |
-| 5 | Grote taak | Elektronica | Eisen, plan en review per stap |
-| 6 | Grote taak | ICT/netwerken | Ontwerpkeuzes en trade-offs |
+| Bestand | Wat vind je erin? |
+| --- | --- |
+| `opgaven.md` | De zes oefenopgaven, met schema's |
+| `oefenuitvoer.md` | Voorbereide antwoorden A tot G voor wie geen chat gebruikt |
+| `studiePrompt.md` | Jouw herbruikbare prompt, die je in stap 7 maakt |
 
-- [Waarom «los dit op» niet werkt](#waarom-los-dit-op-niet-werkt)
-- [Waarom zelf leren als de AI het al kan?](#waarom-zelf-leren-als-de-ai-het-al-kan)
-- [Het leergesprek in vijf stappen](#het-leergesprek-in-vijf-stappen)
-- [1 · Theorievraag elektronica](#1--theorievraag-elektronica)
-- [2 · Theorievraag ICT/netwerken](#2--theorievraag-ictnetwerken)
-- [3 · Kleine oefening elektronica](#3--kleine-oefening-elektronica)
-- [4 · Kleine oefening ICT/netwerken](#4--kleine-oefening-ictnetwerken)
-- [5 · Grote taak elektronica](#5--grote-taak-elektronica)
-- [6 · Grote taak ICT/netwerken](#6--grote-taak-ictnetwerken)
-- [Herbruikbare prompt](#herbruikbare-prompt)
-- [Afronden](#afronden)
+**Zo lees je elke stap.** Bovenaan staat de **opdracht**: genummerde handelingen die je uitvoert. Daaronder staat **klaar als**: waaraan je ziet dat je verder mag. Daarna volgt de uitleg. Alleen oplossingen en hulp bij problemen zijn ingeklapt.
 
-## Wat heb je hieraan?
+**Met of zonder chat?** Heb je een door je opleiding toegelaten chatdienst, gebruik die dan. Zonder chat volg je de **oefenroute**: je leest de voorbereide antwoorden in [`oefenuitvoer.md`](startbestanden/oefenuitvoer.md) en verstuurt niets. Elke stap zegt wat je op de oefenroute doet. Plak nooit persoonlijke gegevens of examenvragen die je niet mag delen.
 
-Je loopt vast op een oefening. Je typt «los dit op», krijgt een volledige uitwerking, kopieert ze netjes over en denkt dat je het snapt. De avond voor het examen probeer je een gelijkaardige oefening en je zit meteen opnieuw vast: je herkent de stappen niet, want je hebt de redenering nooit zelf gezet. De oplossing stond in je schrift, maar niet in je hoofd.
+## 1. Zet je studiemap klaar
 
-In dit hoofdstuk leer je de AI als privéleraar gebruiken: eerst zelf denken, om hints vragen, je denkfout zoeken en het op het einde zelf uitleggen. Je oefent dat met zes herkenbare opgaven uit elektronica en ICT, van een theorievraag tot een grote taak. Zo blijft de kennis bij jou en niet in de chat.
+**Opdracht**
 
-## Waarom «los dit op» niet werkt
+1. Maak in je vault `miniVaultOefening` een map `studie`.
+2. Kopieer [`opgaven.md`](startbestanden/opgaven.md) en [`oefenuitvoer.md`](startbestanden/oefenuitvoer.md) naar `studie`.
+3. Leg een blad papier en een rekenmachine klaar. Je gaat zelf rekenen.
 
-De meeste studenten sturen één van deze drie dingen:
+**Klaar als:** `studie` de twee bestanden bevat en je papier klaar ligt.
 
-| Wat je typt | Wat je terugkrijgt | Waarom je er weinig van leert |
-| --- | --- | --- |
-| «Los dit op.» | Een volledige uitwerking. | Je leest het resultaat, niet de redenering. Je eigen denkfout blijft verborgen. |
-| «Maak geen fouten.» | Een antwoord dat zelfzeker klinkt. | De agent weet niet waar jij twijfelt. «Geen fouten» is geen opdracht die je achteraf kunt controleren. |
-| «Is dit juist? Ja of nee.» | «Ja.» of «Nee.» | Je leert niet waarom. Bij «nee» weet je nog niet welke stap fout liep. |
+```text
+miniVaultOefening/
+└── studie/
+    ├── opgaven.md
+    └── oefenuitvoer.md
+```
 
-Daar komt een tweede gewoonte bij: de oplossing niet nalezen en niet doorvragen. Je krijgt een antwoord, je knikt, je sluit het venster. De agent heeft dan gewerkt; jij niet.
+<details>
+<summary>Hulp bij deze stap</summary>
 
-Een **privéleraar** werkt anders. Die stelt eerst vragen, laat jou proberen, wijst je denkfout aan en vraagt je op het einde om het zelf uit te leggen. De agent kan dat ook. Je moet hem alleen zo opdracht geven.
+- Geen `miniVaultOefening` meer? Maak de map `studie` gewoon in je documentenmap. Deze les heeft geen Git nodig.
+- In GitHub zie je alleen een opgemaakte weergave? Open **Raw** en bewaar de tekst onder dezelfde naam.
+- Heet je bestand `opgaven.md.txt`? Hernoem het naar `opgaven.md`.
+
+</details>
+
+## 2. Vraag eerst om de oplossing
+
+Eerst doe je het zoals de meeste studenten: je vraagt gewoon de oplossing. Daarna test je wat er is blijven hangen.
+
+> **Opgave 3.** R1 = 220 Ω staat in serie met R2 = 470 Ω en R3 = 1 kΩ, die parallel staan. De bron levert 12 V. Bereken de totale stroom en de stroom door R3. Het schema staat in `opgaven.md`.
+
+**Opdracht**
+
+1. Open een nieuw gesprek en stuur: `Los op: bereken de totale stroom en de stroom door R3.` met de opgave erbij.
+2. Lees de uitwerking één keer en sluit het venster.
+3. Zet een timer op 3 minuten.
+4. Los op papier de variant op met **R3 = 2,2 kΩ**, zonder terug te kijken.
+
+**Oefenroute:** lees [antwoord A](startbestanden/oefenuitvoer.md#a--de-oplossing) in plaats van handeling 1, en verberg het daarna.
+
+**Klaar als:** je na 3 minuten een uitkomst hebt, of weet bij welke stap je vastliep.
+
+<details>
+<summary>Oplossing van de variant</summary>
+
+R2 ∥ R3 = (470 · 2200) / (470 + 2200) ≈ 387 Ω. R_tot ≈ 220 + 387 = 607 Ω. I_tot = 12 / 607 ≈ 19,8 mA. Spanning over de parallelgroep ≈ 19,8 mA · 387 Ω ≈ 7,65 V. Stroom door R3 ≈ 7,65 / 2200 ≈ 3,5 mA.
+
+</details>
+
+**Wat gebeurde er?** Lukte de variant niet vlot, dan heb je het resultaat gelezen, niet de redenering. Dat is geen schande: zo werkt lezen. Een **antwoordenmachine** geeft je het eindpunt. Een **privéleraar** laat jou de weg afleggen.
 
 | Antwoordenmachine | Privéleraar |
 | --- | --- |
 | Jij vraagt, hij antwoordt. | Hij vraagt, jij denkt, hij reageert. |
 | Het antwoord is het eindpunt. | Jouw begrip is het eindpunt. |
 | Je controleert niets. | Je controleert de uitleg tegen je cursus. |
-| Je kunt het niet zonder de AI. | Je kunt het uitleggen zonder de AI. |
+| Zonder AI sta je stil. | Je kunt het uitleggen zonder AI. |
 
-**Controlepunt.** Je kunt in eigen woorden uitleggen waarom «los dit op» en «maak geen fouten» allebei te weinig informatie geven om iets van te leren.
+**Waarom zelf leren als de AI het al kan?** Omdat het examen, het labo en later je job jou meten. Je moet een antwoord van een AI kunnen **beoordelen**, want hij klinkt even zelfzeker als hij fout zit. En je moet een **variant** herkennen die niet in je chat staat. De AI is er om sneller te leren, niet om het leren te vervangen.
 
-## Waarom zelf leren als de AI het al kan?
+## 3. Laat de leraar eerst vragen stellen
 
-Een eerlijke vaststelling: voor veel oefeningen lost een AI-agent het sneller en vaak correcter op dan jij. Dat is geen reden om het niet te leren. Het is de reden om jezelf een andere vraag te stellen: **wat moet jij kunnen wanneer de AI niet naast je zit?**
+Nu dezelfde AI, maar als leraar. Hij mag niets uitleggen voor hij weet wat jij denkt.
 
-- **Je moet de uitvoer kunnen beoordelen.** Een agent klinkt zelfzeker, ook wanneer hij fout zit. Zonder eigen kennis kun je een fout niet onderscheiden van een juist antwoord. Je controleert dan alleen of het antwoord mooi geformuleerd is.
-- **Je moet kunnen bijsturen en toepassen.** Een examen of lab geeft je een variant die niet in je chatgeschiedenis staat. Je moet de regel herkennen in een nieuwe situatie, niet alleen het voorbeeld van de agent herkennen.
-- **De verantwoordelijkheid blijft bij jou.** In het lab, op stage en later in je job onderteken jij de beslissing. Je moet kunnen uitleggen waarom een ontwerp of een meting klopt, ook als de AI het voorstel deed.
+> **Opgave 1.** Een spanningsdeler met R1 en R2 levert onbelast 5 V over R2. Je sluit een lamp aan op de uitgang. De spanning over R2 zakt naar 4,2 V. Verklaar waarom.
 
-| De AI kan… | Jij moet kunnen… |
-| --- | --- |
-| een uitwerking geven | beoordelen of ze klopt |
-| een standaardantwoord geven | een variant herkennen en aanpassen |
-| overtuigend klinken | een fout herkennen |
-| het werk doen | de verantwoordelijkheid dragen |
+**Opdracht**
 
-Daarom is de agent hier een **privéleraar** en geen antwoordenmachine. Hij weet veel meer dan jij, maar de kennis moet op het einde bij jou zitten. Het examen, het lab en je job meten jou, niet de AI. Gebruik de AI dus om sneller te leren, niet om het leren te vervangen.
+1. Open een nieuw gesprek en stuur deze prompt:
 
-**Controlepunt.** Je kunt één situatie noemen waarin een juist AI-antwoord je toch niet helpt, omdat jij het niet kunt beoordelen of toepassen.
+   ```text
+   Je bent mijn privéleraar elektronica voor een eerstejaars. Ik leer voor een
+   examen. Geef me nog geen uitleg en geen oplossing.
 
-## Het leergesprek in vijf stappen
+   Opgave: een spanningsdeler met R1 en R2 levert onbelast 5 V over R2. Ik sluit
+   een lamp aan op de uitgang en de spanning zakt naar 4,2 V. Waarom?
 
-Elk voorbeeld in dit hoofdstuk volgt dezelfde vijf stappen. Je hoeft ze niet allemaal in één bericht te stoppen; het is een gesprek.
+   Stel me eerst drie korte vragen om te peilen wat ik al weet. Wacht daarna op
+   mijn antwoorden.
+   ```
 
-| Stap | Wat je doet | Voorbeeldvraag |
+2. Beantwoord de drie vragen zelf, ook als je twijfelt.
+3. Stuur daarna:
+
+   ```text
+   Waar zit mijn denkfout of mijn ontbrekende stap? Stel één tegenvraag die me
+   het zelf laat inzien. Geef nog steeds geen volledige uitleg.
+   ```
+
+4. Beantwoord de tegenvraag en schrijf de verklaring in drie zinnen op papier.
+
+**Oefenroute:** lees [antwoord B](startbestanden/oefenuitvoer.md#b--de-leraar-vraagt) en beantwoord de vragen daar op papier, voor je verder leest.
+
+**Klaar als:** je de verklaring in drie zinnen hebt, in je eigen woorden.
+
+<details>
+<summary>Voorbeeldverklaring</summary>
+
+De lamp staat parallel aan R2, dus de weerstand van dat deel wordt kleiner dan R2 alleen. Een kleinere weerstand krijgt in een serieschakeling een kleiner deel van de totale spanning. Daarom zakt de uitgang van 5 V naar 4,2 V.
+
+</details>
+
+Dit zijn de eerste twee stappen van een **leergesprek**. Je ziet ze in elk vak terug:
+
+| Stap | Wat je doet | Je vraagt bijvoorbeeld |
 | --- | --- | --- |
-| 1 · Activeer wat je al weet | Zeg eerst zelf wat je denkt. Zo ziet de agent je vertrekpunt. | «Ik denk dat de stroom overal gelijk blijft omdat… Klopt mijn redenering?» |
-| 2 · Vraag om hints, niet om de oplossing | Laat je stap voor stap bijsturen. | «Geef me nog geen uitwerking. Welke wet moet ik hier als eerste gebruiken?» |
-| 3 · Los zelf op of formuleer zelf | Jij doet het denkwerk, de agent wacht. | «Ik reken nu zelf verder. Zeg alleen of mijn tussenstap klopt.» |
-| 4 · Vraag naar de fout en het waarom | Niet «is dit juist», maar «waar zit de denkfout». | «Waar zit de fout in mijn redenering, en waarom is die stap fout?» |
-| 5 · Leg terug uit en laat je toetsen | Bewijs dat de kennis bij jou zit. | «Ik leg het nu in eigen woorden uit. Beoordeel mijn uitleg en stel één examenvraag.» |
+| 1 · Vertrekpunt | Laat peilen wat je al weet. | «Stel me eerst drie vragen.» |
+| 2 · Denkfout | Laat je fout aanwijzen, niet oplossen. | «Waar zit mijn denkfout? Eén tegenvraag.» |
+| 3 · Zelf doen | Jij rekent, hij controleert. | «Controleer alleen mijn tussenstappen.» |
+| 4 · Doorvragen | Vraag naar het waarom en de grens. | «Waarom?» en «Wat als…?» |
+| 5 · Terug uitleggen | Leg uit en laat je toetsen. | «Beoordeel mijn uitleg en stel één examenvraag.» |
 
-Twee doorvragen gebruik je bijna altijd, ongeacht het vak:
+## 4. Reken zelf, laat alleen controleren
 
-- **«Waarom?»** — laat de agent de redenering achter een formule of regel tonen.
-- **«Wat als…?»** — laat je zien of je de regel ook in een nieuwe situatie herkent. Dat is precies wat een examen vraagt.
+> **Opgave 4.** Je krijgt 192.168.10.0/24. Maak vier subnetten voor vier afdelingen van maximaal 50 hosts. Geef per subnet het netwerkadres, de bruikbare hosts en het broadcastadres.
 
-**Controlepunt.** Je kunt de vijf stappen in volgorde noemen en bij elke stap één vraag formuleren die je zelf zou stellen.
+**Opdracht**
 
-## 1 · Theorievraag elektronica
+1. Bepaal op papier hoeveel hostbits je nodig hebt, en welk masker dat geeft.
+2. Reken de eerste **twee** subnetten volledig uit.
+3. Stuur je tussenstappen in een nieuw gesprek:
 
-### De opgave
+   ```text
+   Je bent mijn privéleraar netwerken. Geef me geen tabel en geen oplossing.
+   Opgave: 192.168.10.0/24 opdelen in vier subnetten van maximaal 50 hosts.
+   Mijn tussenstappen: [plak je berekening].
+   Controleer alleen mijn tussenstappen. Zit ik fout, geef dan één hint en
+   laat mij opnieuw rekenen.
+   ```
 
-> Een spanningsdeler met R1 en R2 levert onbelast 5 V over R2. Je sluit een lamp op de uitgang aan. De spanning over R2 zakt naar 4,2 V. Verklaar waarom de spanning daalt.
+4. Verbeter wat de leraar aanwijst en reken subnet 3 en 4 zelf af.
 
-Dit is een **theorievraag**: je moet een verschijnsel uitleggen, niet alleen een getal berekenen. De valkuil is dat een net antwoord over «inwendige weerstand» of «Thevenin» overtuigend klinkt, terwijl je zelf nog steeds niet weet waarom de belasting de deler verandert.
+**Oefenroute:** lees [antwoord C](startbestanden/oefenuitvoer.md#c--alleen-tussenstappen). Daar stuurt een student een berekening met een fout. Zoek de fout eerst zelf, vergelijk dan met de hint.
 
-### Route 1 · de slechte vraag
+**Klaar als:** je vier subnetten op papier staan en je weet waarom er per subnet twee adressen wegvallen.
 
-```text
-Leg uit waarom de spanning van een spanningsdeler daalt bij belasting.
-```
+<details>
+<summary>Oplossing</summary>
 
-Je krijgt waarschijnlijk een alinea zoals: «De belasting staat parallel aan R2, waardoor de vervangingsweerstand daalt. Daardoor verandert de verhouding van de deler en daalt de uitgangsspanning. Dit kun je modelleren met de inwendige weerstand of de Thevenin-vervangschakeling.»
+6 hostbits: 2⁶ = 64 adressen, waarvan 62 bruikbaar. Masker /26 = 255.255.255.192.
 
-Dat antwoord is niet fout. Toch leert het je weinig:
+| Subnet | Bruikbare hosts | Broadcast |
+| --- | --- | --- |
+| 192.168.10.0 | .1 – .62 | .63 |
+| 192.168.10.64 | .65 – .126 | .127 |
+| 192.168.10.128 | .129 – .190 | .191 |
+| 192.168.10.192 | .193 – .254 | .255 |
 
-- Je ziet niet **waar jouw eigen denkfout** zat, want je hebt niets over je eigen redenering verteld.
-- Je leest «vervangingsweerstand daalt» en denkt dat je het snapt, maar je kunt het waarschijnlijk niet opnieuw uitleggen.
-- Je hebt geen idee of je dit op het examen in een **andere** schakeling herkent.
-- Je hebt de uitleg niet tegen je cursus gecontroleerd.
+Het netwerkadres en het broadcastadres krijgt geen host.
 
-### Route 2 · het leergesprek
+</details>
 
-**Prompt 1 · rol en vertrekpunt**
+**Waarom alleen tussenstappen?** Op het examen moet je die stappen zelf zetten. Als de AI rekent, oefen jij niets. Als jij rekent en hij controleert, oefen je precies wat het examen vraagt, en zie je meteen waar je fout loopt.
 
-```text
-Je bent mijn privéleraar elektronica voor een eerstejaars. Ik leer voor een
-examen. Geef me nog geen uitleg en geen oplossing.
+## 5. Vraag door en leg het zelf uit
 
-Stel me eerst drie korte vragen om te peilen wat ik al weet over
-spanningsdelers en over wat er gebeurt als je een belasting aansluit.
-Wacht daarna op mijn antwoorden.
-```
-
-*De agent stelt vragen zoals: «Wat is de formule voor de uitgangsspanning van een onbelaste deler?», «Wat betekent het dat de lamp parallel aan R2 staat?» en «Wat gebeurt er met de totale weerstand als je twee weerstanden parallel zet?»*
-
-Je antwoordt zelf, ook als je twijfelt. Twijfel is hier nuttig: dat is precies wat de agent moet zien.
-
-**Prompt 2 · laat je denkfout zoeken**
-
-```text
-Dit zijn mijn antwoorden: [plak je eigen antwoorden].
-Waar zit mijn denkfout of mijn ontbrekende stap? Stel één gerichte tegenvraag
-die me zelf laat inzien wat er met de weerstand gebeurt als de lamp
-parallel aan R2 komt. Geef nog steeds geen volledige uitleg.
-```
-
-*De agent wijst bijvoorbeeld aan dat je de lamp als een extra weerstand naast R2 vergat, en vraagt: «Als de lamp een weerstand heeft, wordt de totale weerstand tussen de uitgangsklemmen groter of kleiner dan R2 alleen?»*
-
-**Prompt 3 · jij redeneert, de agent controleert**
-
-```text
-Ik denk nu: de lamp staat parallel aan R2, dus de vervangingsweerstand van dat
-deel wordt kleiner dan R2. Daardoor krijgt dat deel een kleiner aandeel van de
-totale spanning. Klopt deze tussenstap? Geef alleen een hint als ik fout zit.
-```
-
-*De agent bevestigt of corrigeert alleen die ene stap. Jij gaat zelf verder.*
-
-**Prompt 4 · vraag naar het waarom en de grens**
-
-```text
-Waarom daalt de spanning juist, en niet gewoon de stroom? En wat als de lamp
-een veel grotere weerstand had dan R2 — zou de daling dan groot of klein zijn?
-```
-
-*De agent legt de spanningsverhouding uit en laat je zien dat een «lichte» belasting (grote weerstand) de deler bijna niet verstoort. Dit is de «wat als»-vraag waarmee je de regel leert toepassen.*
-
-**Prompt 5 · leg terug uit en laat je toetsen**
-
-```text
-Ik leg het nu in eigen woorden uit: [jouw uitleg].
-Beoordeel mijn uitleg: wat is juist, wat ontbreekt, en welke zin zou een
-examinator te vaag vinden? Stel daarna één examenvraag over een andere
-belasting, zonder het antwoord te geven.
-```
-
-*De agent beoordeelt je uitleg en geeft je een nieuwe oefening. Jij lost die eerst zelf op.*
-
-### Verificatie en controlepunt
-
-Een agent kan ook in de elektronica zelfzeker fout zitten. Controleer de kern altijd tegen je cursus of handboek: de formule van de deler, de regel voor parallelle weerstanden en de conclusie over de spanningsverhouding. Klopt de uitleg van de agent niet met je bron, dan geldt je bron. Noteer het verschil.
-
-**Controlepunt.** Je kunt zonder de AI in drie zinnen uitleggen waarom de spanning daalt, en je kunt één situatie noemen waarin de daling klein blijft. Je hebt minstens één bewering van de agent tegen je cursus gecontroleerd.
-
-## 2 · Theorievraag ICT/netwerken
-
-### De opgave
-
-> Een schoolnetwerk heeft twee switches die aan elkaar hangen. Op switch 1 staan pc1, pc2 en pc4. Op switch 2 staan pc3 en pc5. pc1 stuurt een ARP-broadcast. Verklaar waarom pc5 die broadcast ontvangt, en waarom je een router nodig hebt om het broadcast-domein te splitsen.
+> **Opgave 2.** Switch 1 (pc1, pc2, pc4) hangt aan switch 2 (pc3, pc5). pc1 stuurt een ARP-broadcast. Waarom ontvangt pc5 die? Waarom heb je een router nodig om het broadcast-domein te splitsen?
 
 ```text
    pc1 ─┐
@@ -193,467 +181,170 @@ Een agent kan ook in de elektronica zelfzeker fout zitten. Controleer de kern al
    pc4 ─┘                              └── pc5
 ```
 
-Dit is opnieuw een **theorievraag**, maar nu over een netwerk. Veel studenten denken dat een switch broadcasts tegenhoudt. De vraag test precies dat misverstand.
+**Opdracht**
 
-### Route 1 · de slechte vraag
+1. Start een leergesprek over opgave 2 zoals in stap 3: laat de leraar eerst drie vragen stellen en antwoord zelf.
+2. Stuur daarna:
 
-```text
-Leg het verschil uit tussen een switch en een router.
-```
+   ```text
+   Waarom splitst een router het broadcast-domein wel en een switch niet?
+   En wat als ik de twee switches met VLAN's scheid in plaats van met een router?
+   ```
 
-Je krijgt een algemeen antwoord over OSI-lagen: «Een switch werkt op laag 2 met MAC-adressen, een router op laag 3 met IP-adressen.» Dat is juist, maar het zegt niets over de broadcast in **jouw** tekening. Je leert niet waarom pc5 het bericht ziet, en je ontdekt je eigen misvatting niet.
+3. Schrijf je uitleg in eigen woorden, in maximaal vijf zinnen.
+4. Stuur:
 
-### Route 2 · het leergesprek
+   ```text
+   Ik leg het nu uit in eigen woorden: [jouw uitleg].
+   Beoordeel mijn uitleg: wat is juist, wat ontbreekt, welke zin is te vaag
+   voor een examinator? Stel daarna één examenvraag, zonder het antwoord.
+   ```
 
-**Prompt 1 · rol en vertrekpunt**
+5. Beantwoord de examenvraag op papier, voor je verder chat.
 
-```text
-Je bent mijn privéleraar netwerken voor een eerstejaars. Ik leer over
-broadcast- en collision-domeinen. Geef nog geen uitleg.
+**Oefenroute:** lees [antwoord D](startbestanden/oefenuitvoer.md#d--doorvragen-en-terug-uitleggen) en beantwoord de examenvraag die erin staat.
 
-Stel me eerst drie vragen: wat een switch met een broadcast doet, wat een
-router met een broadcast doet, en wat er gebeurt als twee switches aan
-elkaar hangen. Wacht op mijn antwoorden.
-```
+**Klaar als:** je een uitleg hebt die de leraar beoordeelde, en een antwoord op de examenvraag.
 
-*De agent vraagt bijvoorbeeld: «Naar welke poorten stuurt een switch een broadcast?», «Wat doet een router standaard met een broadcast?» en «Wat is het broadcast-domein van switch 1 als switch 2 eraan hangt?»*
+<details>
+<summary>Oplossing van de examenvraag uit antwoord D</summary>
 
-**Prompt 2 · laat je denkfout zoeken**
+Drie switches en één router met twee interfaces: switch A op interface 1, switch B en C aan elkaar op interface 2. Dat geeft **twee** broadcast-domeinen: één per routerinterface. Switches splitsen een broadcast-domein niet.
 
-```text
-Mijn antwoorden: [plak je antwoorden].
-Waar zit mijn denkfout? Stel één tegenvraag over wat er gebeurt als ik twee
-switches zonder router verbind. Geef nog geen volledige uitleg.
-```
+</details>
 
-*De agent merkt bijvoorbeeld op dat je dacht dat switch 2 de broadcast tegenhoudt, en vraagt: «Als switch 2 geen router is, weet hij dan welke pc's achter hem zitten voordat hij een broadcast verstuurt?»*
+**«Waarom?»** toont de redenering achter een regel. **«Wat als…?»** test of je de regel in een nieuwe situatie herkent, en dat is precies wat een examen doet. Terug uitleggen is de echte test: wat je niet kunt uitleggen, heb je nog niet geleerd.
 
-**Prompt 3 · jij redeneert, de agent controleert**
+## 6. Betrap de leraar
 
-```text
-Ik denk nu: een switch stuurt een broadcast naar alle poorten behalve de
-inkomende, dus ook naar de uplink naar switch 2. Switch 2 doet hetzelfde naar
-pc3 en pc5. Klopt deze tussenstap? Geef alleen een hint als ik fout zit.
-```
+Een AI klinkt even zelfzeker als hij fout zit. Een medestudent kreeg uitleg over opgave 3 en schreef die over. Er zitten **twee** fouten in.
 
-*De agent bevestigt of corrigeert alleen die stap.*
+**Opdracht**
 
-**Prompt 4 · vraag naar het waarom en de grens**
+1. Lees [antwoord E](startbestanden/oefenuitvoer.md#e--de-uitleg-van-een-medestudent).
+2. Controleer elke bewering tegen je cursus of tegen je eigen berekening uit stap 2.
+3. Noteer per fout de zin uit E en wat er volgens je bron moet staan.
+4. Gebruik je chat? Kies één bewering uit je eigen gesprek van stap 3, 4 of 5 en zoek ze op in je cursus.
 
-```text
-Waarom splitst een router het broadcast-domein wel en een switch niet?
-En wat als ik de twee switches met een VLAN verbind in plaats van met een
-router?
-```
+**Klaar als:** je beide fouten in E hebt gevonden en weet welke bron het juiste antwoord geeft.
 
-*De agent legt uit dat een router op laag 3 een broadcast standaard niet doorstuurt, en dat een VLAN een logische scheiding maakt zonder extra router. Dit is de «wat als»-vraag.*
+<details>
+<summary>Oplossing</summary>
 
-**Prompt 5 · leg terug uit en laat je toetsen**
+- **Bewering 3 · «Over de parallelgroep staat de volle 12 V.»** Fout. R1 staat in serie en neemt ook spanning. Over de parallelgroep staat ongeveer 7,1 V.
+- **Bewering 4 · «De grootste weerstand krijgt de grootste stroom.»** Fout. Bij parallelle takken krijgt de **kleinste** weerstand de grootste stroom. Door R3 = 1 kΩ loopt ongeveer 7,1 mA, door R2 = 470 Ω ongeveer 15,1 mA.
 
-```text
-Ik leg het uit in eigen woorden: [jouw uitleg].
-Beoordeel mijn uitleg en stel daarna één examenvraag over een netwerk met
-drie switches en één router, zonder het antwoord te geven.
-```
+</details>
 
-### Verificatie en controlepunt
+**Wat geldt bij twijfel?** Je cursus of handboek. Spreekt de AI je bron tegen, dan geldt je bron, en vraag je de AI waar het verschil vandaan komt. Zonder eigen kennis merk je zo'n fout niet. Daarom leer je het zelf.
 
-Controleer tegen je cursus: een switch werkt op laag 2 en **floodt** een broadcast naar alle poorten behalve de inkomende. Een router werkt op laag 3 en stuurt broadcasts standaard niet door. Een VLAN splitst logisch. Noteer het verschil als de agent iets anders beweert.
+## 7. Bewaar je studieprompt
 
-**Controlepunt.** Je kunt in eigen woorden uitleggen waarom pc5 de broadcast ontvangt, en je kunt twee manieren noemen om het broadcast-domein te splitsen.
+**Opdracht**
 
-## 3 · Kleine oefening elektronica
+1. Maak in `studie` een bestand `studiePrompt.md`.
+2. Kopieer dit skelet erin:
 
-### De opgave
+   ```markdown
+   # Studieprompt · privéleraar
 
-> Bereken de totale stroom en de stroom door R3 in de schakeling hieronder. De bron levert 12 V.
+   Je bent mijn privéleraar [vak] voor een eerstejaars bachelor Elektronica-ICT.
+   Ik leer voor een examen. Mijn doel is dat ik het zelf kan uitleggen en
+   toepassen, niet dat ik een antwoord kopieer.
 
-```text
-          R1 = 220 Ω
-   ┌──────/\/\/──────┬────────────┐
-   │                 │            │
-   │               R2 = 470 Ω   R3 = 1 kΩ
-   │                 │            │
-   │                 └─────┬──────┘
-   │                       │
-  (+)                      │
- 12 V                      │
-  (−)                      │
-   └───────────────────────┘
-```
+   Regels:
+   - Geef nog geen volledige oplossing of uitwerking.
+   - Stel me eerst drie vragen om te peilen wat ik al weet.
+   - Wijs mijn denkfout aan met één hint of tegenvraag.
+   - Laat mij rekenen of redeneren en controleer alleen mijn tussenstappen.
+   - [Jouw eigen regel]
+   - Sluit af met één examenvraag of variant, zonder het antwoord.
 
-Dit is een **kleine oefening**: R1 staat in serie met de parallelschakeling van R2 en R3. Je moet zelf de stappen zetten: vervangingsweerstand, totale stroom, spanning over de parallelgroep, stroom per tak.
+   Mijn opgave: [plak hier de opgave]
+   Mijn eigen eerste idee: [wat ik al denk]
+   ```
 
-### Route 1 · de slechte vraag
+3. Vervang `[Jouw eigen regel]` door iets wat je vandaag miste, bijvoorbeeld «Zeg bij elke regel of formule in welk hoofdstuk van mijn cursus ik ze terugvind.»
+4. Sla op.
 
-```text
-Los op: bereken de stroom door R3.
-```
+**Klaar als:** `studiePrompt.md` in `studie` staat, met een eigen regel.
 
-Je krijgt meteen de volledige uitwerking: `R2 || R3`, dan `R_tot`, dan `I_tot`, dan de stroomdeler. Je kopieert het resultaat en leert niet waar de fout zit als je zelf rekent. Op het examen moet je die stappen alleen zetten.
+Vergelijk eventueel met de [referentieversie](referentie/studiePrompt.md). In [Ch8](../Ch8/leerpad.md) zet je deze prompt in je persoonlijke repo, zodat je hem niet elke keer hoeft op te zoeken.
 
-### Route 2 · het leergesprek
+## 8. Uitdaging: een grote taak in twintig minuten
 
-**Prompt 1 · rol en vertrekpunt**
+Nu blijkt of je prompt werkt, op een taak die te groot is om te gokken. Kies er één.
 
-```text
-Je bent mijn privéleraar elektronica. Geef me geen oplossing.
-Vraag me eerst welke wet of welke stap ik als eerste moet gebruiken om de
-stroom door R3 te vinden, en waarom. Wacht op mijn antwoord.
-```
+> **A · Voeding.** Ontwerp een 5 V-voeding voor maximaal 500 mA uit 230 V AC: transformator, bruggelijkrichter, afvlakcondensator en 7805. Onderbouw elke keuze met een berekening.
+>
+> **B · Schoolnetwerk.** Drie lokalen met elk 20 pc's, een serverlokaal en wifi. Je krijgt 192.168.20.0/24 en één router. Maak een topologie en een IP-plan, en onderbouw je keuzes.
 
-*De agent vraagt: «Welke weerstanden staan in serie en welke parallel?» en «Wat moet je eerst vervangen voordat je de totale stroom kent?»*
+**Opdracht**
 
-**Prompt 2 · jij zet de eerste stap**
+1. Zet een timer op 20 minuten.
+2. Schrijf op papier je eigen plan: de blokken of subnetten, met een eerste berekening.
+3. Open een nieuw gesprek, plak je prompt uit `studiePrompt.md` en vul de opgave en je plan in.
+4. Laat de leraar elke tussenstap controleren. Pas aan wat hij aanwijst.
+5. Controleer minstens één bewering van de leraar tegen je cursus.
+6. Beantwoord de examenvraag waarmee hij afsluit.
+7. Bewaar je plan als `studie/uitdaging.md`.
 
-```text
-Ik denk: eerst R2 en R3 parallel vervangen, dan die vervangingsweerstand
-optellen bij R1. Klopt de volgorde? Geef alleen een hint als ik fout zit.
-```
+**Oefenroute:** lees [antwoord F](startbestanden/oefenuitvoer.md#f--uitdaging-voeding) (voeding) of [antwoord G](startbestanden/oefenuitvoer.md#g--uitdaging-schoolnetwerk) (schoolnetwerk) in plaats van handelingen 3 en 4. Daarin geeft de leraar feedback op een plan, maar hij maakt **twee** fouten. Vind ze.
 
-*De agent bevestigt de volgorde of wijst op een fout.*
+**Klaar als:** elke waarde in `uitdaging.md` aan een eis of berekening hangt, en je de examenvraag zelf hebt beantwoord. Op de oefenroute: je hebt beide fouten gevonden.
 
-**Prompt 3 · jij rekent, de agent controleert**
+Heb je een echte opgave uit een ander vak die je mag delen? Gebruik die gerust in plaats van A of B.
 
-```text
-Mijn berekening: R2 || R3 = (470 · 1000) / (470 + 1000) = 319,7 Ω.
-R_tot = 220 + 319,7 = 539,7 Ω. I_tot = 12 / 539,7 = 22,2 mA.
-Controleer alleen mijn tussenstappen.
-```
+<details>
+<summary>Oplossing voor A · Voeding</summary>
 
-*De agent controleert de tussenstappen en laat jou de rest doen: de spanning over de parallelgroep en de stroomdeler.*
+- 9 V RMS geeft 9 · √2 ≈ 12,7 V piek. In een brug staan **twee** diodes in serie: −1,4 V, dus ≈ 11,3 V.
+- De 7805 heeft ≈ 2 V dropout: de ingang mag nooit onder 7 V zakken.
+- Rimpel van ≈ 3 V toegestaan: C ≈ I / (2 · f · ΔV) = 0,5 / (2 · 50 · 3) ≈ 1700 µF. Kies 2200 µF, minstens 25 V.
+- Met 2200 µF zakt de spanning tot ≈ 9,0 V. Dissipatie in de 7805 ≈ (10,2 V − 5 V) · 0,5 A ≈ 2,6 W: een koelprofiel is nodig.
+- **Examenvraag:** bij 1 A verdubbelt de rimpel tot ≈ 4,5 V. De spanning zakt dan tot ≈ 6,8 V, onder de 7 V van de 7805. Je hebt een grotere condensator nodig.
+- **De fouten in F:** de leraar rekent met één diode (12,0 V) in plaats van twee, en zegt dat de 7805 aan 0,5 V marge genoeg heeft.
 
-**Prompt 4 · vraag naar het waarom en de grens**
+Vergelijk met de [referentie](referentie/uitdaging/voeding.md).
 
-```text
-Waarom is de stroom door R3 kleiner dan door R2? En wat als R3 veel groter
-wordt — wat gebeurt er dan met de stroom door R2?
-```
+</details>
 
-*De agent laat je de stroomdeler uitleggen: de grootste weerstand krijgt de kleinste stroom. Bij een veel grotere R3 gaat bijna alle stroom door R2.*
+<details>
+<summary>Oplossing voor B · Schoolnetwerk</summary>
 
-**Prompt 5 · leg terug uit en laat je toetsen**
+- Lokalen: /27 = 32 adressen, **30** bruikbaar, genoeg voor 20 pc's. Lokaal 1 .0/27, lokaal 2 .32/27, lokaal 3 .64/27.
+- Servers: .96/28 (14 bruikbaar). Wifi: .128/26 (62 bruikbaar, uitgaand van ongeveer 50 toestellen).
+- Een VLAN per lokaal, per dienst en voor wifi: elk VLAN is een eigen broadcast-domein.
+- Een vierde lokaal past nog: .192/27 is vrij.
+- **Examenvraag:** voor 40 pc's heb je een /26 nodig (62 bruikbaar). Een /27 heeft er maar 30.
+- **De fouten in G:** de leraar zegt dat een /27 32 bruikbare hosts heeft, en dat een vierde lokaal niet meer past.
 
-```text
-Ik leg mijn volledige oplossing stap voor stap uit: [jouw uitwerking].
-Beoordeel mijn redenering en stel één variant met andere weerstanden,
-zonder het antwoord te geven.
-```
+Vergelijk met de [referentie](referentie/uitdaging/schoolnetwerk.md).
 
-### Verificatie en controlepunt
+</details>
 
-Controleer je rekenwerk tegen de formules uit je cursus: `R_parallel = (R2·R3)/(R2+R3)`, `I = U/R` en de stroomdeler. Een rekenfout van de agent zie je alleen als je zelf de tussenstappen kent.
+<details>
+<summary>Hulp bij problemen</summary>
 
-**Controlepunt.** Je kunt de vier stappen (vervangingsweerstand, totale stroom, spanning over de groep, stroomdeler) zelf uitleggen en je hebt je eigen tussenstappen gecontroleerd.
+| Situatie | Wat doe je? |
+| --- | --- |
+| De AI geeft toch meteen de hele oplossing | Stuur: «Stop. Je gaf de oplossing. Verwijder ze niet, maar stel me nu alleen één vraag.» Zet de regel bovenaan je prompt. |
+| De AI zegt dat alles juist is | Vraag: «Welke tussenstap is het zwakst, en waarom?» |
+| De AI spreekt je cursus tegen | Je cursus geldt. Vraag de AI waar het verschil vandaan komt. |
+| Je raakt niet voorbij de eerste vraag | Vraag één hint en schrijf je gok op. Een fout antwoord is bruikbaar, geen antwoord niet. |
 
-## 4 · Kleine oefening ICT/netwerken
-
-### De opgave
-
-> Je krijgt het netwerk 192.168.10.0/24. Je moet vier subnetten maken voor vier afdelingen met elk maximaal 50 hosts. Bepaal het subnetmasker, de netwerkadressen, de bruikbare hostrange en het broadcastadres van elk subnet.
-
-Dit is een **kleine oefening** met een vaste procedure. De valkuil is dat je de tabel van de agent overneemt zonder de stappen te begrijpen. Op het examen krijg je een ander masker.
-
-### Route 1 · de slechte vraag
-
-```text
-Bereken de subnetten voor 192.168.10.0/24 met vier afdelingen van 50 hosts.
-```
-
-Je krijgt een kant-en-klare tabel. Je leert niet waarom je 6 bits kiest, waarom er twee adressen per subnet wegvallen, of hoe je dit met een ander masker aanpakt.
-
-### Route 2 · het leergesprek
-
-**Prompt 1 · rol en vertrekpunt**
-
-```text
-Je bent mijn privéleraar netwerken. Geef me geen tabel of oplossing.
-Vraag me eerst hoeveel hostbits ik nodig heb voor 50 hosts en waarom.
-Wacht op mijn antwoord.
-```
-
-*De agent vraagt: «Hoeveel hosts moet een subnet aankunnen?» en «Welke macht van 2 past daarbij, en waarom trek je er twee af?»*
-
-**Prompt 2 · jij onderbouwt de keuze**
-
-```text
-Ik denk 6 hostbits, want 2^6 = 64 en 64 − 2 = 62 bruikbare hosts.
-Klopt dat? Geef alleen een hint als ik fout zit.
-```
-
-*De agent bevestigt of corrigeert. Daarna leid je zelf het masker af: /26 = 255.255.255.192.*
-
-**Prompt 3 · jij rekent, de agent controleert**
-
-```text
-Ik reken nu zelf de vier netwerkadressen uit: .0, .64, .128, .192.
-Mijn eerste hostrange is .1 tot .62 en mijn broadcast is .63.
-Controleer alleen mijn tussenstappen.
-```
-
-*De agent controleert de stappen en laat jou de resterende subnetten afwerken.*
-
-**Prompt 4 · vraag naar het waarom en de grens**
-
-```text
-Waarom blijven er twee adressen per subnet onbruikbaar? En wat als ik 60
-hosts per afdeling nodig had — verandert mijn masker dan?
-```
-
-*De agent laat je uitleggen dat het netwerkadres en het broadcastadres niet aan een host gegeven worden, en dat 60 hosts nog steeds in /26 past (62 bruikbaar).*
-
-**Prompt 5 · leg terug uit en laat je toetsen**
-
-```text
-Ik leg mijn IP-plan uit: [jouw tabel en redenering].
-Beoordeel mijn plan en geef één examenvraag met een ander masker,
-zonder het antwoord te geven.
-```
-
-### Verificatie en controlepunt
-
-Controleer tegen je cursus: /26 geeft 64 adressen per subnet, 62 bruikbaar. De vier subnetten zijn .0, .64, .128 en .192, met broadcast .63, .127, .191 en .255. Reken één subnet volledig na.
-
-**Controlepunt.** Je kunt uitleggen waarom je 6 hostbits koos, en je kunt met een ander masker opnieuw beginnen zonder de tabel te kopiëren.
-
-## 5 · Grote taak elektronica
-
-### De opgave
-
-> Ontwerp een eenvoudige 5 V-voeding die maximaal 500 mA levert, gevoed uit 230 V AC. Kies de transformator, de bruggelijkrichter, de afvlakcondensator en de regelaar. Onderbouw elke keuze met een berekening.
-
-```text
-┌───────────┐   ┌──────────────┐   ┌───────────────┐   ┌──────────────┐   ┌───────────┐
-│ 230 V AC  │──▶│ transformator│──▶│ bruggelijk-   │──▶│ afvlak-      │──▶│ 7805      │──▶ 5 V DC
-│           │   │ 230/9 V~     │   │ richter       │   │ condensator  │   │ regelaar  │
-└───────────┘   └──────────────┘   └───────────────┘   └──────────────┘   └───────────┘
-```
-
-De uitgangstrap met de regelaar ziet er zo uit:
-
-```text
-  V_in ──┬────────┐
-         │      ┌─┴─┐
-        === C1  │IN │
-         │      │   ├──┬──── 5 V
-        GND     │GND│  │
-                └─┬─┘ === C2
-                  │    │
-                 GND   GND
-```
-
-Dit is een **grote taak**: je moet eisen vertalen naar deelstappen, keuzes onderbouwen en het geheel controleren. De agent mag je niet het hele ontwerp geven. Jij maakt het plan en de berekeningen; hij controleert per stap.
-
-### Route 1 · de slechte vraag
-
-```text
-Maak dit ontwerp.
-```
-
-Je krijgt een volledig schema met waarden. Je kunt het overtekenen, maar je weet niet waarom de transformator 9 V is, waarom de condensator die waarde heeft, of waarom de 7805 minstens 2 V meer nodig heeft aan de ingang. Bij een vraag op het examen of in het lab sta je vast.
-
-### Route 2 · het leergesprek
-
-**Prompt 1 · rol en vertrekpunt**
-
-```text
-Je bent mijn privéleraar elektronica. Ik moet een 5 V-voeding ontwerpen voor
-maximaal 500 mA uit 230 V AC. Geef nog geen ontwerp.
-
-Stel me eerst vragen over de eisen en over de deelstappen die ik nodig heb.
-Wacht op mijn antwoorden.
-```
-
-*De agent vraagt: «Welke uitgangsspanning en stroom heb je nodig?», «Welke blokken heb je minimaal?» en «Welke marge moet je regelaar hebben?»*
-
-**Prompt 2 · jij maakt het plan**
-
-```text
-Mijn plan: transformator 230/9 V, bruggelijkrichter, afvlakcondensator,
-7805. Waar zit een risico of een ontbrekende stap? Stel één vraag, geen
-volledig ontwerp.
-```
-
-*De agent wijst bijvoorbeeld op de spanningsval over de diodes en de dropout van de 7805, en vraagt of je die hebt meegerekend.*
-
-**Prompt 3 · jij rekent, de agent controleert**
-
-```text
-Mijn berekening: 9 V RMS geeft ongeveer 12,7 V piek. Na twee diodes
-ongeveer 11,3 V. De 7805 heeft minstens 7 V nodig. Klopt mijn tussenstap?
-Controleer alleen wat ik schrijf.
-```
-
-*De agent controleert de tussenstappen en laat jou de condensator en de dissipatie berekenen.*
-
-**Prompt 4 · vraag naar het waarom en de grens**
-
-```text
-Waarom heeft de 7805 minstens 2 V meer nodig aan de ingang? En wat als de
-stroom 1 A wordt — welke onderdelen moet ik dan opnieuw bekijken?
-```
-
-*De agent laat je de dropout en de dissipatie uitleggen, en wijst op de warmte en de transformator bij 1 A.*
-
-**Prompt 5 · leg terug uit en laat je toetsen**
-
-```text
-Ik verdedig mijn ontwerp: [jouw blokken, waarden en berekeningen].
-Beoordeel mijn onderbouwing en stel één ontwerpvraag, zonder het antwoord
-te geven.
-```
-
-### Verificatie en controlepunt
-
-Controleer tegen je cursus: de 7805 heeft ongeveer 2 V dropout, dus de ingang moet minstens 7 V zijn. Een 9 V-transformator geeft na gelijkrichting en afvlakking genoeg marge bij 500 mA. Controleer ook de dissipatie: `P = (V_in − 5 V) · I`. Bij 1 A wordt die warmte een echt ontwerpprobleem.
-
-**Controlepunt.** Je kunt elke gekozen waarde aan een berekening of eis koppelen, en je kunt één risico noemen dat je zelf hebt gecontroleerd.
-
-## 6 · Grote taak ICT/netwerken
-
-### De opgave
-
-> Ontwerp het netwerk voor een kleine school met drie lokalen (elk 20 pc's), een serverlokaal en wifi. Je krijgt 192.168.20.0/24 en één internetrouter. Teken de topologie, maak een IP-plan en onderbouw je keuzes.
-
-```text
-                     ┌──────────────┐
-                     │   Internet   │
-                     └──────┬───────┘
-                            │
-                     ┌──────┴───────┐
-                     │    Router    │
-                     └──────┬───────┘
-                            │
-                     ┌──────┴───────┐
-                     │ Core switch  │
-                     └─┬──┬──┬──┬──┘
-        ┌──────────────┘  │  │  └───────────────┐
-  ┌─────┴─────┐  ┌────────┴──┐  ┌──────┴─────┐  ┌──────┴───────┐
-  │ Lokaal 1  │  │ Lokaal 2  │  │ Lokaal 3   │  │ Serverlokaal │
-  │ switch    │  │ switch    │  │ switch     │  │ switch       │
-  └─────┬─────┘  └─────┬─────┘  └─────┬──────┘  └──────┬───────┘
-    20 pc's        20 pc's        20 pc's         servers + AP
-```
-
-Dit is een **grote taak**: je moet eisen verzamelen, een topologie kiezen, een IP-plan maken en je keuzes verdedigen. De agent stelt vragen en reviewt per onderdeel; jij ontwerpt.
-
-### Route 1 · de slechte vraag
-
-```text
-Ontwerp een netwerk voor een school met drie lokalen en een serverlokaal.
-```
-
-Je krijgt een compleet ontwerp met VLAN's en adressen. Je kunt het overnemen, maar je weet niet waarom je die VLAN's koos, waarom je /27 gebruikt, of wat er gebeurt als er een lokaal bij komt. Op het examen of in een lab moet je die keuzes zelf kunnen verdedigen.
-
-### Route 2 · het leergesprek
-
-**Prompt 1 · rol en vertrekpunt**
-
-```text
-Je bent mijn privéleraar netwerken. Ik ontwerp een schoolnetwerk met drie
-lokalen van 20 pc's, een serverlokaal en wifi, op 192.168.20.0/24 met één
-router. Geef nog geen ontwerp.
-
-Stel me eerst vragen over de eisen: hoeveel hosts per lokaal, welke diensten
-de servers leveren en of de lokalen elkaar mogen bereiken.
-```
-
-*De agent vraagt naar het aantal hosts, de servers, de wifi en of de afdelingen gescheiden moeten blijven.*
-
-**Prompt 2 · jij maakt het plan**
-
-```text
-Mijn plan: een core switch, drie access switches, een switch in het
-serverlokaal en een accesspoint. Per lokaal een eigen VLAN.
-Waar zit een risico of een ontbrekende stap? Stel één vraag, geen ontwerp.
-```
-
-*De agent wijst bijvoorbeeld op de uplink-capaciteit, de plaats van de router of het beheer-VLAN, en vraagt hoe je dat aanpakt.*
-
-**Prompt 3 · jij maakt het IP-plan, de agent controleert**
-
-```text
-Ik maak nu zelf het IP-plan. Lokaal 1: 192.168.20.0/27, lokaal 2:
-192.168.20.32/27, lokaal 3: 192.168.20.64/27, servers: 192.168.20.96/28.
-Controleer alleen mijn tussenstappen.
-```
-
-*De agent controleert of elk subnet genoeg hosts heeft (20 pc's passen in /27 met 30 bruikbare adressen) en of de ranges niet overlappen.*
-
-**Prompt 4 · vraag naar het waarom en de grens**
-
-```text
-Waarom een VLAN per lokaal in plaats van één groot netwerk? En wat als de
-school een vierde lokaal krijgt — past dat nog in mijn plan?
-```
-
-*De agent laat je de voordelen uitleggen (broadcast-domeinen, beheer, veiligheid) en laat je zien hoeveel ruimte er nog is in 192.168.20.0/24.*
-
-**Prompt 5 · leg terug uit en laat je toetsen**
-
-```text
-Ik verdedig mijn ontwerp: [jouw topologie, IP-plan en keuzes].
-Beoordeel mijn onderbouwing en stel één ontwerpvraag, zonder het antwoord
-te geven.
-```
-
-### Verificatie en controlepunt
-
-Controleer tegen je cursus: een /27 geeft 32 adressen en 30 bruikbare hosts, genoeg voor 20 pc's. Een /28 geeft 14 bruikbare adressen voor de servers. Controleer dat de subnetten niet overlappen en dat elk VLAN een eigen broadcast-domein is. Reken één subnet volledig na.
-
-**Controlepunt.** Je kunt elke VLAN- en subnetkeuze aan een eis koppelen, en je kunt uitleggen wat er verandert als de school groeit.
-
-## Herbruikbare prompt
-
-Bewaar deze opdracht als startpunt. Vervang de delen tussen vierkante haken.
-
-```text
-Je bent mijn privéleraar [vak] voor een eerstejaars. Ik leer voor een examen.
-Mijn doel is dat ik het op het einde zelf kan uitleggen en toepassen, niet dat
-ik een antwoord kopieer.
-
-Regels:
-- Geef nog geen volledige oplossing of uitwerking.
-- Stel me eerst vragen om te peilen wat ik al weet.
-- Geef hints en tegenvragen in plaats van het antwoord.
-- Wijs mijn denkfout aan en leg uit waarom die stap fout is.
-- Laat mij zelf rekenen of redeneren en controleer alleen mijn tussenstappen.
-- Sluit af met één examenvraag of variant, zonder het antwoord te geven.
-
-Mijn opgave: [plak hier de opgave of je vraag].
-Mijn eigen eerste idee: [wat je zelf al denkt].
-```
-
-**Controlepunt.** Je kunt deze prompt invullen zonder de agent als antwoordenmachine te gebruiken, en je weet welke twee doorvragen («waarom?» en «wat als…?») je daarna zeker stelt.
-
-## Afronden
-
-Noteer in je procesbewijs kort:
-
-```markdown
-# Procesbewijs · AI als privéleraar
-
-- Vak en type opgave:
-- Mijn eigen eerste idee vóór de uitleg:
-- De denkfout die de agent mij liet vinden:
-- Eén bewering die ik tegen mijn cursus controleerde:
-- Mijn uitleg in eigen woorden, en de examenvraag die ik kreeg:
-```
-
-**Eindcontrole.** Je kunt één voorbeeld tonen waarin je eerst zelf dacht, daarna een hint kreeg, je fout vond en het op het einde zelf uitlegde. Je kunt ook één bewering van de agent aan je cursus koppelen. Lukt dat niet, dan heb je vooral een antwoord gekopieerd en nog niet geleerd.
-
-In [Ch8](../Ch8/leerpad.md) leg je je terugkerende studieprompts vast in een persoonlijke repo, zodat je ze niet elke keer opnieuw hoeft te typen.
+</details>
 
 ## Tijdens de live les
 
-De docent doorloopt route 1 en route 2 van de theorievraag elektronica en van de kleine oefening elektronica. Studenten kiezen daarna één opgave uit hun eigen vak, schrijven de vijf prompts uit en testen die in een toegelaten chatdienst of met de oefenuitvoer.
+Volg dezelfde stappen en wacht bij elk «klaar als» tot iedereen mee is. De [Marp-slides](cursus/slides.md) ondersteunen de uitleg. Laat studenten bij stap 2 echt de timer gebruiken: het moment waarop de variant niet lukt, draagt de rest van de les.
 
 | Verstreken tijd | Stappen |
 | --- | --- |
-| 0–30 min | 1 · Waarom «los dit op» niet werkt en waarom je zelf leert |
-| 30–60 min | 2 · Het leergesprek in vijf stappen |
-| 60–120 min | 3 · Route 1 en route 2 naast elkaar |
+| 0–30 min | 1–2 · Studiemap en de oplossing vragen |
+| 30–80 min | 3 · De leraar vraagt eerst |
+| 80–120 min | 4 · Zelf rekenen, laten controleren |
 | 120–135 min | Pauze |
-| 135–180 min | 4 · Zelf een opgave uitwerken met de vijf stappen |
-| 180–210 min | 5 · Uitleg teruggeven en examenvraag beantwoorden |
-| 210–240 min | 6 · Procesbewijs en nabespreking |
+| 135–180 min | 5 · Doorvragen en terug uitleggen |
+| 180–200 min | 6–7 · De leraar betrappen en de prompt bewaren |
+| 200–240 min | 8 · Uitdaging en nabespreking |

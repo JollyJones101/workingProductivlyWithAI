@@ -54,7 +54,11 @@ Volg het [leerpad](Ch6/leerpad.md) in twee lessen of zelfstandig. Een uitvoerend
 
 ## Ch7 — AI als privéleraar
 
-Volg het [leerpad](Ch7/leerpad.md) in één les of zelfstandig. Je oefent met zes fictieve opgaven uit elektronica en ICT hoe je een AI-agent als privéleraar gebruikt: eerst zelf denken, om hints vragen, je denkfout zoeken en het op het einde zelf uitleggen. Elk voorbeeld toont een slechte en een goede route, met schema's en netwerkdiagrammen.
+Volg het [leerpad](Ch7/leerpad.md) in één les of zelfstandig. Je laat een AI eerst vragen stellen, rekent zelf en laat alleen je tussenstappen controleren, en je betrapt de leraar op een fout met je cursus in de hand. Je houdt er een eigen studieprompt aan over, die je op het einde test op een grote ontwerptaak in elektronica of netwerken.
+
+- [Oefenopgaven en voorbereide antwoorden voor de oefenroute](Ch7/startbestanden/)
+- [Ondersteunende Marp-slides](Ch7/cursus/slides.md)
+- [Referentie: studieprompt en uitwerking van de uitdaging](Ch7/referentie/)
 
 ## Ch8 — Een persoonlijke AGENTS-repo
 

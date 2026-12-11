@@ -1,5 +1,6 @@
 /* Inhoud voor Ch7 — AI als privéleraar: je eigen kennis versterken.
  * De motor staat in engine.js; dit bestand bevat alleen de cursusinhoud.
+ * Opbouw volgens docs/ontwerpregels.md: opdracht, klaar als, uitleg.
  */
 (function () {
   "use strict";
@@ -8,238 +9,181 @@
   var fig = window.SCORM_UI.fig;
 
   /* ------------------------------------------------------------------ */
-  /* Route 1 · de slechte vragen                                        */
+  /* Prompts                                                            */
   /* ------------------------------------------------------------------ */
 
-  var SLECHT_1 =
-    "Leg uit waarom de spanning van een spanningsdeler daalt bij belasting.";
+  var P_LOS_OP = "Los op: bereken de totale stroom en de stroom door R3.";
 
-  var SLECHT_2 =
-    "Leg het verschil uit tussen een switch en een router.";
-
-  var SLECHT_3 =
-    "Los op: bereken de stroom door R3.";
-
-  var SLECHT_4 =
-    "Bereken de subnetten voor 192.168.10.0/24 met vier afdelingen van 50 hosts.";
-
-  var SLECHT_5 =
-    "Maak dit ontwerp.";
-
-  var SLECHT_6 =
-    "Ontwerp een netwerk voor een school met drie lokalen en een serverlokaal.";
-
-  /* ------------------------------------------------------------------ */
-  /* Opgave 1 · theorievraag elektronica                                */
-  /* ------------------------------------------------------------------ */
-
-  var E1_P1 =
+  var P_PEILEN =
     "Je bent mijn privéleraar elektronica voor een eerstejaars. Ik leer voor een\n" +
     "examen. Geef me nog geen uitleg en geen oplossing.\n" +
     "\n" +
-    "Stel me eerst drie korte vragen om te peilen wat ik al weet over\n" +
-    "spanningsdelers en over wat er gebeurt als je een belasting aansluit.\n" +
-    "Wacht daarna op mijn antwoorden.";
-
-  var E1_P2 =
-    "Dit zijn mijn antwoorden: [plak je eigen antwoorden].\n" +
-    "Waar zit mijn denkfout of mijn ontbrekende stap? Stel één gerichte tegenvraag\n" +
-    "die me zelf laat inzien wat er met de weerstand gebeurt als de lamp\n" +
-    "parallel aan R2 komt. Geef nog steeds geen volledige uitleg.";
-
-  var E1_P3 =
-    "Ik denk nu: de lamp staat parallel aan R2, dus de vervangingsweerstand van dat\n" +
-    "deel wordt kleiner dan R2. Daardoor krijgt dat deel een kleiner aandeel van de\n" +
-    "totale spanning. Klopt deze tussenstap? Geef alleen een hint als ik fout zit.";
-
-  var E1_P4 =
-    "Waarom daalt de spanning juist, en niet gewoon de stroom? En wat als de lamp\n" +
-    "een veel grotere weerstand had dan R2 — zou de daling dan groot of klein zijn?";
-
-  var E1_P5 =
-    "Ik leg het nu in eigen woorden uit: [jouw uitleg].\n" +
-    "Beoordeel mijn uitleg: wat is juist, wat ontbreekt, en welke zin zou een\n" +
-    "examinator te vaag vinden? Stel daarna één examenvraag over een andere\n" +
-    "belasting, zonder het antwoord te geven.";
-
-  /* ------------------------------------------------------------------ */
-  /* Opgave 2 · theorievraag ICT/netwerken                              */
-  /* ------------------------------------------------------------------ */
-
-  var N1_P1 =
-    "Je bent mijn privéleraar netwerken voor een eerstejaars. Ik leer over\n" +
-    "broadcast- en collision-domeinen. Geef nog geen uitleg.\n" +
+    "Opgave: een spanningsdeler met R1 en R2 levert onbelast 5 V over R2. Ik sluit\n" +
+    "een lamp aan op de uitgang en de spanning zakt naar 4,2 V. Waarom?\n" +
     "\n" +
-    "Stel me eerst drie vragen: wat een switch met een broadcast doet, wat een\n" +
-    "router met een broadcast doet, en wat er gebeurt als twee switches aan\n" +
-    "elkaar hangen. Wacht op mijn antwoorden.";
+    "Stel me eerst drie korte vragen om te peilen wat ik al weet. Wacht daarna op\n" +
+    "mijn antwoorden.";
 
-  var N1_P2 =
-    "Mijn antwoorden: [plak je antwoorden].\n" +
-    "Waar zit mijn denkfout? Stel één tegenvraag over wat er gebeurt als ik twee\n" +
-    "switches zonder router verbind. Geef nog geen volledige uitleg.";
+  var P_DENKFOUT =
+    "Waar zit mijn denkfout of mijn ontbrekende stap? Stel één tegenvraag die me\n" +
+    "het zelf laat inzien. Geef nog steeds geen volledige uitleg.";
 
-  var N1_P3 =
-    "Ik denk nu: een switch stuurt een broadcast naar alle poorten behalve de\n" +
-    "inkomende, dus ook naar de uplink naar switch 2. Switch 2 doet hetzelfde naar\n" +
-    "pc3 en pc5. Klopt deze tussenstap? Geef alleen een hint als ik fout zit.";
+  var P_TUSSENSTAPPEN =
+    "Je bent mijn privéleraar netwerken. Geef me geen tabel en geen oplossing.\n" +
+    "Opgave: 192.168.10.0/24 opdelen in vier subnetten van maximaal 50 hosts.\n" +
+    "Mijn tussenstappen: [plak je berekening].\n" +
+    "Controleer alleen mijn tussenstappen. Zit ik fout, geef dan één hint en\n" +
+    "laat mij opnieuw rekenen.";
 
-  var N1_P4 =
+  var P_WAAROM =
     "Waarom splitst een router het broadcast-domein wel en een switch niet?\n" +
-    "En wat als ik de twee switches met een VLAN verbind in plaats van met een\n" +
-    "router?";
+    "En wat als ik de twee switches met VLAN's scheid in plaats van met een router?";
 
-  var N1_P5 =
-    "Ik leg het uit in eigen woorden: [jouw uitleg].\n" +
-    "Beoordeel mijn uitleg en stel daarna één examenvraag over een netwerk met\n" +
-    "drie switches en één router, zonder het antwoord te geven.";
+  var P_TERUG =
+    "Ik leg het nu uit in eigen woorden: [jouw uitleg].\n" +
+    "Beoordeel mijn uitleg: wat is juist, wat ontbreekt, welke zin is te vaag\n" +
+    "voor een examinator? Stel daarna één examenvraag, zonder het antwoord.";
 
-  /* ------------------------------------------------------------------ */
-  /* Opgave 3 · kleine oefening elektronica                             */
-  /* ------------------------------------------------------------------ */
-
-  var E2_P1 =
-    "Je bent mijn privéleraar elektronica. Geef me geen oplossing.\n" +
-    "Vraag me eerst welke wet of welke stap ik als eerste moet gebruiken om de\n" +
-    "stroom door R3 te vinden, en waarom. Wacht op mijn antwoord.";
-
-  var E2_P2 =
-    "Ik denk: eerst R2 en R3 parallel vervangen, dan die vervangingsweerstand\n" +
-    "optellen bij R1. Klopt de volgorde? Geef alleen een hint als ik fout zit.";
-
-  var E2_P3 =
-    "Mijn berekening: R2 || R3 = (470 · 1000) / (470 + 1000) = 319,7 Ω.\n" +
-    "R_tot = 220 + 319,7 = 539,7 Ω. I_tot = 12 / 539,7 = 22,2 mA.\n" +
-    "Controleer alleen mijn tussenstappen.";
-
-  var E2_P4 =
-    "Waarom is de stroom door R3 kleiner dan door R2? En wat als R3 veel groter\n" +
-    "wordt — wat gebeurt er dan met de stroom door R2?";
-
-  var E2_P5 =
-    "Ik leg mijn volledige oplossing stap voor stap uit: [jouw uitwerking].\n" +
-    "Beoordeel mijn redenering en stel één variant met andere weerstanden,\n" +
-    "zonder het antwoord te geven.";
-
-  /* ------------------------------------------------------------------ */
-  /* Opgave 4 · kleine oefening ICT/netwerken                           */
-  /* ------------------------------------------------------------------ */
-
-  var N2_P1 =
-    "Je bent mijn privéleraar netwerken. Geef me geen tabel of oplossing.\n" +
-    "Vraag me eerst hoeveel hostbits ik nodig heb voor 50 hosts en waarom.\n" +
-    "Wacht op mijn antwoord.";
-
-  var N2_P2 =
-    "Ik denk 6 hostbits, want 2^6 = 64 en 64 − 2 = 62 bruikbare hosts.\n" +
-    "Klopt dat? Geef alleen een hint als ik fout zit.";
-
-  var N2_P3 =
-    "Ik reken nu zelf de vier netwerkadressen uit: .0, .64, .128, .192.\n" +
-    "Mijn eerste hostrange is .1 tot .62 en mijn broadcast is .63.\n" +
-    "Controleer alleen mijn tussenstappen.";
-
-  var N2_P4 =
-    "Waarom blijven er twee adressen per subnet onbruikbaar? En wat als ik 60\n" +
-    "hosts per afdeling nodig had — verandert mijn masker dan?";
-
-  var N2_P5 =
-    "Ik leg mijn IP-plan uit: [jouw tabel en redenering].\n" +
-    "Beoordeel mijn plan en geef één examenvraag met een ander masker,\n" +
-    "zonder het antwoord te geven.";
-
-  /* ------------------------------------------------------------------ */
-  /* Opgave 5 · grote taak elektronica                                  */
-  /* ------------------------------------------------------------------ */
-
-  var E3_P1 =
-    "Je bent mijn privéleraar elektronica. Ik moet een 5 V-voeding ontwerpen voor\n" +
-    "maximaal 500 mA uit 230 V AC. Geef nog geen ontwerp.\n" +
+  var STUDIEPROMPT =
+    "# Studieprompt · privéleraar\n" +
     "\n" +
-    "Stel me eerst vragen over de eisen en over de deelstappen die ik nodig heb.\n" +
-    "Wacht op mijn antwoorden.";
-
-  var E3_P2 =
-    "Mijn plan: transformator 230/9 V, bruggelijkrichter, afvlakcondensator,\n" +
-    "7805. Waar zit een risico of een ontbrekende stap? Stel één vraag, geen\n" +
-    "volledig ontwerp.";
-
-  var E3_P3 =
-    "Mijn berekening: 9 V RMS geeft ongeveer 12,7 V piek. Na twee diodes\n" +
-    "ongeveer 11,3 V. De 7805 heeft minstens 7 V nodig. Klopt mijn tussenstap?\n" +
-    "Controleer alleen wat ik schrijf.";
-
-  var E3_P4 =
-    "Waarom heeft de 7805 minstens 2 V meer nodig aan de ingang? En wat als de\n" +
-    "stroom 1 A wordt — welke onderdelen moet ik dan opnieuw bekijken?";
-
-  var E3_P5 =
-    "Ik verdedig mijn ontwerp: [jouw blokken, waarden en berekeningen].\n" +
-    "Beoordeel mijn onderbouwing en stel één ontwerpvraag, zonder het antwoord\n" +
-    "te geven.";
-
-  /* ------------------------------------------------------------------ */
-  /* Opgave 6 · grote taak ICT/netwerken                                */
-  /* ------------------------------------------------------------------ */
-
-  var N3_P1 =
-    "Je bent mijn privéleraar netwerken. Ik ontwerp een schoolnetwerk met drie\n" +
-    "lokalen van 20 pc's, een serverlokaal en wifi, op 192.168.20.0/24 met één\n" +
-    "router. Geef nog geen ontwerp.\n" +
-    "\n" +
-    "Stel me eerst vragen over de eisen: hoeveel hosts per lokaal, welke diensten\n" +
-    "de servers leveren en of de lokalen elkaar mogen bereiken.";
-
-  var N3_P2 =
-    "Mijn plan: een core switch, drie access switches, een switch in het\n" +
-    "serverlokaal en een accesspoint. Per lokaal een eigen VLAN.\n" +
-    "Waar zit een risico of een ontbrekende stap? Stel één vraag, geen ontwerp.";
-
-  var N3_P3 =
-    "Ik maak nu zelf het IP-plan. Lokaal 1: 192.168.20.0/27, lokaal 2:\n" +
-    "192.168.20.32/27, lokaal 3: 192.168.20.64/27, servers: 192.168.20.96/28.\n" +
-    "Controleer alleen mijn tussenstappen.";
-
-  var N3_P4 =
-    "Waarom een VLAN per lokaal in plaats van één groot netwerk? En wat als de\n" +
-    "school een vierde lokaal krijgt — past dat nog in mijn plan?";
-
-  var N3_P5 =
-    "Ik verdedig mijn ontwerp: [jouw topologie, IP-plan en keuzes].\n" +
-    "Beoordeel mijn onderbouwing en stel één ontwerpvraag, zonder het antwoord\n" +
-    "te geven.";
-
-  /* ------------------------------------------------------------------ */
-  /* Herbruikbare prompt en procesbewijs                                */
-  /* ------------------------------------------------------------------ */
-
-  var HERBRUIKBAAR =
-    "Je bent mijn privéleraar [vak] voor een eerstejaars. Ik leer voor een examen.\n" +
-    "Mijn doel is dat ik het op het einde zelf kan uitleggen en toepassen, niet dat\n" +
-    "ik een antwoord kopieer.\n" +
+    "Je bent mijn privéleraar [vak] voor een eerstejaars bachelor Elektronica-ICT.\n" +
+    "Ik leer voor een examen. Mijn doel is dat ik het zelf kan uitleggen en\n" +
+    "toepassen, niet dat ik een antwoord kopieer.\n" +
     "\n" +
     "Regels:\n" +
     "- Geef nog geen volledige oplossing of uitwerking.\n" +
-    "- Stel me eerst vragen om te peilen wat ik al weet.\n" +
-    "- Geef hints en tegenvragen in plaats van het antwoord.\n" +
-    "- Wijs mijn denkfout aan en leg uit waarom die stap fout is.\n" +
-    "- Laat mij zelf rekenen of redeneren en controleer alleen mijn tussenstappen.\n" +
-    "- Sluit af met één examenvraag of variant, zonder het antwoord te geven.\n" +
+    "- Stel me eerst drie vragen om te peilen wat ik al weet.\n" +
+    "- Wijs mijn denkfout aan met één hint of tegenvraag.\n" +
+    "- Laat mij rekenen of redeneren en controleer alleen mijn tussenstappen.\n" +
+    "- [Jouw eigen regel]\n" +
+    "- Sluit af met één examenvraag of variant, zonder het antwoord.\n" +
     "\n" +
-    "Mijn opgave: [plak hier de opgave of je vraag].\n" +
-    "Mijn eigen eerste idee: [wat je zelf al denkt].";
-
-  var PROCESBEWIJS =
-    "# Procesbewijs · AI als privéleraar\n" +
-    "\n" +
-    "- Vak en type opgave:\n" +
-    "- Mijn eigen eerste idee vóór de uitleg:\n" +
-    "- De denkfout die de agent mij liet vinden:\n" +
-    "- Eén bewering die ik tegen mijn cursus controleerde:\n" +
-    "- Mijn uitleg in eigen woorden, en de examenvraag die ik kreeg:";
+    "Mijn opgave: [plak hier de opgave]\n" +
+    "Mijn eigen eerste idee: [wat ik al denk]";
 
   /* ------------------------------------------------------------------ */
-  /* Inline SVG-schema's                                                */
+  /* Opgaven en schema's                                                */
+  /* ------------------------------------------------------------------ */
+
+  var SCHEMA_OPG3 =
+    "          R1 = 220 Ω\n" +
+    "   ┌──────/\\/\\/──────┬────────────┐\n" +
+    "   │                 │            │\n" +
+    "   │               R2 = 470 Ω   R3 = 1 kΩ\n" +
+    "   │                 │            │\n" +
+    "   │                 └─────┬──────┘\n" +
+    "   │                       │\n" +
+    "  (+)                      │\n" +
+    " 12 V                      │\n" +
+    "  (−)                      │\n" +
+    "   └───────────────────────┘";
+
+  var SCHEMA_OPG2 =
+    "   pc1 ─┐\n" +
+    "   pc2 ─┼── switch 1 ────── switch 2 ─┬── pc3\n" +
+    "   pc4 ─┘                              └── pc5";
+
+  function opgave(html) {
+    return '<blockquote>' + html + "</blockquote>";
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Voorbereide antwoorden (oefenroute)                                */
+  /* ------------------------------------------------------------------ */
+
+  var ANTWOORD_A =
+    "<p>R2 en R3 staan parallel: R2 ∥ R3 = (470 · 1000) / (470 + 1000) ≈ 319,7 Ω.<br>" +
+    "Die staan in serie met R1: R_tot = 220 + 319,7 = 539,7 Ω.<br>" +
+    "Totale stroom: I_tot = 12 V / 539,7 Ω ≈ 22,2 mA.<br>" +
+    "Spanning over de parallelgroep: U = 22,2 mA · 319,7 Ω ≈ 7,1 V.<br>" +
+    "Stroom door R3: I_R3 = 7,1 V / 1000 Ω ≈ 7,1 mA. Door R2 loopt 7,1 / 470 ≈ 15,1 mA, samen ≈ 22,2 mA.</p>";
+
+  var ANTWOORD_B =
+    "<p><strong>Leraar:</strong> Goed, we beginnen bij wat je al weet. Drie vragen:</p>" +
+    "<ol><li>Hoe bereken je de uitgangsspanning van een onbelaste deler met R1 en R2?</li>" +
+    "<li>De lamp komt op de uitgang. Staat ze in serie of parallel met R2?</li>" +
+    "<li>Wat gebeurt er met de totale weerstand als je een tweede weerstand parallel zet: groter of kleiner?</li></ol>" +
+    "<p><em>Schrijf eerst je eigen drie antwoorden op papier.</em></p>" +
+    "<p><strong>Een student antwoordde:</strong> «1. U_uit = U · R2 / (R1 + R2). 2. In serie, want de stroom gaat eerst door de lamp. 3. Groter, want je voegt een weerstand toe.»</p>" +
+    "<p><strong>Leraar:</strong> Je eerste antwoord klopt. Bij 2 en 3 zit de denkfout, en ze hangen samen. Tegenvraag: de lamp hangt met haar twee draden aan <strong>dezelfde twee punten</strong> als R2. Wat betekent dat voor de spanning over de lamp en over R2? En als er nu twee wegen zijn voor de stroom, wordt het makkelijker of moeilijker voor de stroom om door dat deel te gaan?</p>";
+
+  var ANTWOORD_C =
+    "<p><strong>Een student stuurde:</strong></p>" +
+    cb("6 hostbits, want 2^6 = 64. Masker /26 = 255.255.255.192.\n" +
+       "Subnet 1: netwerk 192.168.10.0, hosts .0 tot .63, broadcast .64\n" +
+       "Subnet 2: netwerk 192.168.10.64, hosts .65 tot .127, broadcast .128") +
+    "<p><em>Zoek eerst zelf wat er misloopt.</em></p>" +
+    "<p><strong>Leraar:</strong> Je keuze van 6 hostbits en het masker /26 kloppen. In je subnetten zit iets fout, en het is twee keer dezelfde fout. Hint: een blok van 64 adressen dat bij .0 begint, eindigt bij welk adres? En welke twee adressen van dat blok mag je nooit aan een pc geven? Reken subnet 1 opnieuw en stuur het me.</p>";
+
+  var ANTWOORD_D =
+    "<p><strong>Leraar:</strong> Een switch werkt op laag 2. Een broadcast heeft als bestemming «iedereen» (FF:FF:FF:FF:FF:FF), dus een switch stuurt hem naar <strong>alle</strong> poorten behalve de inkomende, ook naar de uplink naar een andere switch. Daarom komt hij bij pc5.</p>" +
+    "<p>Een router werkt op laag 3 en stuurt een broadcast standaard <strong>niet</strong> door naar een ander netwerk. Elke routerinterface is de grens van een broadcast-domein.</p>" +
+    "<p>Met VLAN's verdeel je de poorten van een switch in logische groepen. Een broadcast blijft in zijn VLAN. Wil je toch verkeer tussen de VLAN's, dan heb je weer een router of een laag-3-switch nodig.</p>" +
+    "<p><strong>Een student schreef als uitleg:</strong> «Een switch stuurt alles door, een router niet. Daarom krijgt pc5 de broadcast.»</p>" +
+    "<p><strong>Leraar:</strong> Je kern klopt, maar «alles» is te vaag voor een examinator. Een switch stuurt gewone frames alleen naar de poort van het juiste MAC-adres. Alleen broadcasts en onbekende bestemmingen gaan naar alle poorten. Zeg ook dat switch 2 hetzelfde doet als switch 1.</p>" +
+    "<p><strong>Examenvraag:</strong> een router heeft twee interfaces. Op interface 1 hangt switch A. Op interface 2 hangt switch B, en aan switch B hangt switch C. Hoeveel broadcast-domeinen zijn er, en waarom?</p>";
+
+  var ANTWOORD_E =
+    "<ol>" +
+    "<li>R2 en R3 staan parallel, dus R2 ∥ R3 = (470 · 1000) / (470 + 1000) ≈ 320 Ω.</li>" +
+    "<li>R1 staat in serie met die groep: R_tot ≈ 540 Ω en I_tot = 12 / 540 ≈ 22,2 mA.</li>" +
+    "<li>Over de parallelgroep staat de volle 12 V, want parallelle takken krijgen altijd de bronspanning.</li>" +
+    "<li>Bij een stroomdeler krijgt de grootste weerstand de grootste stroom.</li>" +
+    "<li>De stromen door R2 en R3 samen zijn gelijk aan I_tot.</li>" +
+    "</ol>";
+
+  var ANTWOORD_F =
+    "<p><strong>Plan van de student:</strong> transformator 230/9 V, bruggelijkrichter, afvlakcondensator 2200 µF, 7805. Uitgang 5 V, 500 mA.</p>" +
+    "<p><strong>Leraar:</strong> Goed vertrekpunt: je hebt alle blokken. Ik controleer je tussenstappen.</p><ul>" +
+    "<li>9 V RMS geeft een piekspanning van 9 · √2 ≈ 12,7 V. Na de bruggelijkrichter verlies je één diodespanning van 0,7 V, dus je hebt ongeveer 12,0 V.</li>" +
+    "<li>De rimpel bereken je met ΔV ≈ I / (2 · f · C). Met 500 mA, 50 Hz en 2200 µF is dat ongeveer 2,3 V. Dat is aanvaardbaar.</li>" +
+    "<li>Een 7805 heeft maar ongeveer 0,5 V marge nodig tussen in- en uitgang. Zelfs 6 V aan de ingang volstaat dus.</li>" +
+    "<li>Kijk ook naar de warmte: de regelaar verbrandt (V_in − 5 V) · I. Bij ongeveer 5 V verschil en 0,5 A is dat zo'n 2,5 W. Daarvoor heb je een koelprofiel nodig.</li></ul>" +
+    "<p><strong>Examenvraag:</strong> de stroom verdubbelt naar 1 A en je houdt dezelfde condensator. Wat gebeurt er met de rimpel, en werkt je voeding dan nog?</p>";
+
+  var ANTWOORD_G =
+    "<p><strong>Plan van de student:</strong> core switch met drie access switches en een serverswitch. Een VLAN per lokaal. Lokaal 1 192.168.20.0/27, lokaal 2 .32/27, lokaal 3 .64/27, servers .96/28.</p>" +
+    "<p><strong>Leraar:</strong> Goed vertrekpunt. Ik controleer je tussenstappen.</p><ul>" +
+    "<li>Een /27 geeft 32 bruikbare hostadressen, dus 20 pc's passen ruim.</li>" +
+    "<li>Je subnetten overlappen niet: .0–.31, .32–.63, .64–.95 en .96–.111.</li>" +
+    "<li>Een /28 geeft 14 bruikbare adressen. Dat volstaat voor een paar servers.</li>" +
+    "<li>Je mist nog een subnet voor de wifi. Hoeveel toestellen verwacht je daar?</li>" +
+    "<li>Met deze vier subnetten is je /24 wel vol. Een vierde lokaal past er niet meer bij.</li></ul>" +
+    "<p><strong>Examenvraag:</strong> de school krijgt een lokaal met 40 pc's. Welk masker heb je nodig, en waarom volstaat een /27 niet?</p>";
+
+  /* ------------------------------------------------------------------ */
+  /* Helpers                                                            */
+  /* ------------------------------------------------------------------ */
+
+  function opdracht(items, route, offline) {
+    var html = '<div class="block note"><h3>Opdracht</h3><ol>' +
+      items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ol>";
+    if (offline) {
+      html += route === "offline"
+        ? "<p><strong>Jij volgt de oefenroute:</strong> " + offline + "</p>"
+        : '<p class="field-help">Zonder chat (oefenroute): ' + offline + "</p>";
+    }
+    return html + "</div>";
+  }
+  function uitleg(title, html) {
+    return '<div class="block learn"><h3>' + title + "</h3>" + html + "</div>";
+  }
+  function hulp(title, html) {
+    return '<details class="solution"><summary>' + title + "</summary>" + html + "</details>";
+  }
+  /* Voorbereid antwoord: open op de oefenroute, ingeklapt als reserve op de chatroute. */
+  function antwoord(route, title, html) {
+    return route === "offline"
+      ? uitleg(title, html)
+      : hulp(title + " (als je chat niet lukt)", html);
+  }
+  function dl(file, label) {
+    return '<a href="downloads/' + file + '" download>' + (label || file) + "</a>";
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Schema's                                                           */
   /* ------------------------------------------------------------------ */
 
   var SVG_MACHINE = `
@@ -267,48 +211,6 @@
   <line x1="570" y1="166" x2="570" y2="184" stroke="#0f766e" stroke-width="2" marker-end="url(#amArrow)"/>
   <rect x="430" y="185" width="280" height="36" rx="8" fill="#ffffff" stroke="#0f766e"/>
   <text x="570" y="208" text-anchor="middle" font-size="13" fill="#14232b">Je kunt het uitleggen zonder de AI</text>
-</svg>`;
-
-  var SVG_FIVE = `
-<svg viewBox="0 0 760 300" role="img" aria-labelledby="fvTitle fvDesc">
-  <title id="fvTitle">Het leergesprek in vijf stappen</title>
-  <desc id="fvDesc">Activeer wat je weet, vraag om hints, los zelf op, zoek de denkfout en leg terug uit. Daarna volgen de doorvragen waarom en wat als.</desc>
-  <defs><marker id="fvArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/></marker></defs>
-  <rect x="20" y="30" width="130" height="90" rx="10" fill="#e3f4f1" stroke="#0f766e" stroke-width="2"/>
-  <text x="85" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#0b5a54">1 · Activeren</text>
-  <text x="85" y="80" text-anchor="middle" font-size="11" fill="#14232b">Zeg eerst zelf</text>
-  <text x="85" y="96" text-anchor="middle" font-size="11" fill="#14232b">wat je denkt.</text>
-  <rect x="170" y="30" width="130" height="90" rx="10" fill="#e3f4f1" stroke="#0f766e" stroke-width="2"/>
-  <text x="235" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#0b5a54">2 · Hints</text>
-  <text x="235" y="80" text-anchor="middle" font-size="11" fill="#14232b">Vraag om een</text>
-  <text x="235" y="96" text-anchor="middle" font-size="11" fill="#14232b">hint, niet om de</text>
-  <text x="235" y="112" text-anchor="middle" font-size="11" fill="#14232b">oplossing.</text>
-  <rect x="320" y="30" width="130" height="90" rx="10" fill="#e3f4f1" stroke="#0f766e" stroke-width="2"/>
-  <text x="385" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#0b5a54">3 · Zelf doen</text>
-  <text x="385" y="80" text-anchor="middle" font-size="11" fill="#14232b">Jij rekent of</text>
-  <text x="385" y="96" text-anchor="middle" font-size="11" fill="#14232b">redeneert; de</text>
-  <text x="385" y="112" text-anchor="middle" font-size="11" fill="#14232b">agent wacht.</text>
-  <rect x="470" y="30" width="130" height="90" rx="10" fill="#e3f4f1" stroke="#0f766e" stroke-width="2"/>
-  <text x="535" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#0b5a54">4 · Fout zoeken</text>
-  <text x="535" y="80" text-anchor="middle" font-size="11" fill="#14232b">Waar zit de</text>
-  <text x="535" y="96" text-anchor="middle" font-size="11" fill="#14232b">denkfout, en</text>
-  <text x="535" y="112" text-anchor="middle" font-size="11" fill="#14232b">waarom?</text>
-  <rect x="620" y="30" width="120" height="90" rx="10" fill="#e3f4f1" stroke="#0f766e" stroke-width="2"/>
-  <text x="680" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#0b5a54">5 · Uitleggen</text>
-  <text x="680" y="80" text-anchor="middle" font-size="11" fill="#14232b">Leg terug uit</text>
-  <text x="680" y="96" text-anchor="middle" font-size="11" fill="#14232b">en laat je</text>
-  <text x="680" y="112" text-anchor="middle" font-size="11" fill="#14232b">toetsen.</text>
-  <line x1="150" y1="75" x2="168" y2="75" stroke="#0f766e" stroke-width="2" marker-end="url(#fvArrow)"/>
-  <line x1="300" y1="75" x2="318" y2="75" stroke="#0f766e" stroke-width="2" marker-end="url(#fvArrow)"/>
-  <line x1="450" y1="75" x2="468" y2="75" stroke="#0f766e" stroke-width="2" marker-end="url(#fvArrow)"/>
-  <line x1="600" y1="75" x2="618" y2="75" stroke="#0f766e" stroke-width="2" marker-end="url(#fvArrow)"/>
-  <rect x="120" y="175" width="240" height="60" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
-  <text x="240" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#0b5a54">«Waarom?»</text>
-  <text x="240" y="220" text-anchor="middle" font-size="12" fill="#14232b">Laat de redenering zien.</text>
-  <rect x="400" y="175" width="240" height="60" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
-  <text x="520" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#0b5a54">«Wat als…?»</text>
-  <text x="520" y="220" text-anchor="middle" font-size="12" fill="#14232b">Herken de regel in een nieuwe situatie.</text>
-  <text x="380" y="270" text-anchor="middle" font-size="13" fill="#4a5c66">Twee doorvragen die je bijna altijd gebruikt, ongeacht het vak.</text>
 </svg>`;
 
   var SVG_DIVIDER = `
@@ -382,782 +284,423 @@
   /* Cursus                                                             */
   /* ------------------------------------------------------------------ */
 
+
+  /* ------------------------------------------------------------------ */
+  /* Cursus                                                             */
+  /* ------------------------------------------------------------------ */
+
   window.COURSE = {
     id: "ch7",
     kicker: "Hoofdstuk 7 · Elektronica-ICT",
-    title: "AI als privéleraar: je eigen kennis versterken",
-    mission: "Gebruik AI als privéleraar zonder je eigen denkwerk uit te besteden.",
+    title: "AI als privéleraar",
+    mission: "Laat de AI vragen stellen in plaats van antwoorden geven, reken zelf, en betrap de leraar op een fout. Test je eigen studieprompt op een grote ontwerptaak in twintig minuten.",
     objectives: [
-      "Probeer eerst zelf.",
-      "Vraag gerichte hints.",
-      "Leg de oplossing zelf uit en controleer met een nieuwe oefening."
+      "Laat de AI eerst peilen wat je weet, en reken zelf.",
+      "Betrap een geloofwaardige fout met je cursus in de hand.",
+      "Onderbouw een grote taak met je eigen studieprompt."
     ],
     intro: {
       eyebrow: "Hoofdstuk 7 · Elektronica-ICT · eerste jaar",
       title: "AI als privéleraar: je eigen kennis versterken",
       lead:
-        "Een AI-agent weet veel meer dan jij en kan je bijna alles uitleggen. Dat maakt hem gevaarlijk handig. In dit hoofdstuk leer je hem als privéleraar gebruiken, zodat de kennis op het einde bij jou zit.",
+        "Je zit vast op een oefening elektronica. Je typt «los dit op», krijgt een nette uitwerking, schrijft ze over en denkt dat je het snapt. De avond voor het examen probeer je een gelijkaardige oefening en je zit meteen weer vast.",
       body:
-        "<p>In Ch1 leerde je een vage opdracht omzetten in een precieze prompt en het antwoord tegen de bron controleren. In Ch6 leerde je een grotere opdracht opsplitsen en laten reviewen. Die vaardigheden gebruik je hier voor iets anders dan een vault bouwen: je eigen vakken leren.</p>" +
-        "<p>Je kunt een antwoord kopiëren zonder er iets van te begrijpen. Het examen leg je dan alleen af met wat je zelf hebt opgestoken. Dit hoofdstuk toont het verschil tussen AI als <strong>antwoordenmachine</strong> en AI als <strong>privéleraar</strong>. Bij de tweede blijft de kennis uiteindelijk bij jou.</p>" +
-        "<p>Je werkt met fictieve opgaven uit elektronica en ICT, van hetzelfde niveau als in je lessen. Je hebt geen account nodig: elk voorbeeld bevat een slechte en een goede route, en je kunt de gesprekken ook op papier of in de oefenuitvoer volgen.</p>" +
-        '<div class="table-wrap"><table>' +
-        "<tr><th>#</th><th>Type</th><th>Vak</th><th>Wat je oefent</th></tr>" +
-        "<tr><td>1</td><td>Theorievraag</td><td>Elektronica</td><td>Je eigen denkfout vinden bij een concept</td></tr>" +
-        "<tr><td>2</td><td>Theorievraag</td><td>ICT/netwerken</td><td>Begrip toetsen met «wat als…?»</td></tr>" +
-        "<tr><td>3</td><td>Kleine oefening</td><td>Elektronica</td><td>Tussenstappen zelf zetten</td></tr>" +
-        "<tr><td>4</td><td>Kleine oefening</td><td>ICT/netwerken</td><td>Een procedure zelf uitleggen</td></tr>" +
-        "<tr><td>5</td><td>Grote taak</td><td>Elektronica</td><td>Eisen, plan en review per stap</td></tr>" +
-        "<tr><td>6</td><td>Grote taak</td><td>ICT/netwerken</td><td>Ontwerpkeuzes en trade-offs</td></tr>" +
-        "</table></div>" +
-        '<div class="block note"><h3>Wat heb je hieraan?</h3>' +
-        "<p>Je loopt vast op een oefening. Je typt «los dit op», krijgt een volledige uitwerking, kopieert ze netjes over en denkt dat je het snapt. De avond voor het examen probeer je een gelijkaardige oefening en je zit meteen opnieuw vast: je herkent de stappen niet, want je hebt de redenering nooit zelf gezet. De oplossing stond in je schrift, maar niet in je hoofd.</p>" +
-        "<p>In dit hoofdstuk leer je de AI als privéleraar gebruiken: eerst zelf denken, om hints vragen, je denkfout zoeken en het op het einde zelf uitleggen. Je oefent dat met zes herkenbare opgaven uit elektronica en ICT, van een theorievraag tot een grote taak. Zo blijft de kennis bij jou en niet in de chat.</p></div>" +
+        "<p>In deze les laat je de AI werken als een <strong>privéleraar</strong> in plaats van als een <strong>antwoordenmachine</strong>: hij stelt vragen, jij denkt en rekent, hij controleert. Je oefent op opgaven uit elektronica en netwerken van het niveau van je lessen.</p>" +
+        '<div class="block note"><h3>Wat je aan het eind hebt</h3>' +
+        "<p>Een eigen studieprompt die je bij elk vak opnieuw kunt gebruiken, en een grote ontwerptaak die je in twintig minuten zelf hebt onderbouwd.</p></div>" +
         '<div class="block learn"><h3>Zo werkt dit pakket</h3><ul>' +
-        "<li>Je doorloopt <strong>elf stappen</strong>. Elke stap heeft minstens één controlepunt.</li>" +
-        "<li><strong>Volgende</strong> wordt actief zodra je het controlepunt van de stap hebt afgerond.</li>" +
-        "<li>Je kunt eerdere stappen altijd opnieuw openen. Je voortgang wordt bewaard, ook als je tussentijds stopt.</li>" +
-        "<li>Je verdient <strong>XP en badges</strong> per afgeronde stap. Je hebt <strong>geen chataccount nodig</strong>: elk voorbeeld bevat een slechte en een goede route.</li>" +
+        "<li><strong>Zeven stappen</strong> en een <strong>uitdaging</strong> als eindcontrole.</li>" +
+        "<li>Elke stap begint met een <strong>opdracht</strong>. Alleen oplossingen en hulp zijn ingeklapt.</li>" +
+        "<li>Je hebt <strong>geen chataccount nodig</strong>: in stap 2 kies je je route.</li>" +
+        "<li>Leg papier en een rekenmachine klaar. Je gaat zelf rekenen.</li>" +
         "</ul></div>" +
         '<div class="block note"><h3>Wat blijft waar?</h3>' +
-        "<p>Wat je in dit pakket typt, blijft op je eigen toestel. Naar het LMS gaan alleen je voortgang, je behaalde controlepunten en je voltooiing. Er is geen score. Gebruik in een chatdienst alleen de fictieve oefentekst en nooit echte studiegegevens of persoonlijke gegevens.</p></div>"
+        "<p>Wat je in dit pakket typt, blijft op je eigen toestel. Naar het LMS gaan alleen je voortgang, je gekozen route, je behaalde controlepunten en je voltooiing. Er is geen score.</p></div>" +
+        '<details class="solution"><summary>Tijdsindeling voor de live les</summary>' +
+        '<div class="table-wrap"><table>' +
+        "<tr><th>Verstreken tijd</th><th>Stappen</th></tr>" +
+        "<tr><td>0–30 min</td><td>1–2 · Studiemap en de oplossing vragen</td></tr>" +
+        "<tr><td>30–80 min</td><td>3 · De leraar vraagt eerst</td></tr>" +
+        "<tr><td>80–120 min</td><td>4 · Zelf rekenen, laten controleren</td></tr>" +
+        "<tr><td>120–135 min</td><td>Pauze</td></tr>" +
+        "<tr><td>135–180 min</td><td>5 · Doorvragen en terug uitleggen</td></tr>" +
+        "<tr><td>180–200 min</td><td>6–7 · De leraar betrappen en de prompt bewaren</td></tr>" +
+        "<tr><td>200–240 min</td><td>Uitdaging en nabespreking</td></tr>" +
+        "</table></div></details>"
     },
+    routes: [
+      {
+        v: "chat",
+        t: "Met een toegelaten chatdienst",
+        d: "Je voert de prompts uit in een nieuw gesprek. Je plakt alleen de fictieve opgaven."
+      },
+      {
+        v: "offline",
+        t: "Zonder chatdienst (oefenroute)",
+        d: "Je leest de voorbereide antwoorden A tot G en schrijft je eigen antwoord eerst op papier. Je verstuurt niets."
+      }
+    ],
     steps: [
       {
-        title: "Waarom «los dit op» niet werkt",
-        learn:
-          "De meeste studenten sturen één van drie korte opdrachten. Die geven de agent te weinig informatie over jouw vertrekpunt. Een <strong>privéleraar</strong> werkt anders: hij stelt eerst vragen, laat jou proberen, wijst je denkfout aan en vraagt je op het einde om het zelf uit te leggen.",
+        title: "Zet je studiemap klaar",
+        learn: "Je zet de opgaven en de voorbereide antwoorden klaar in je vault.",
         do:
-          "<p>Vergelijk de drie opdrachten hieronder met wat je terugkrijgt.</p>" +
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Wat je typt</th><th>Wat je terugkrijgt</th><th>Waarom je er weinig van leert</th></tr>" +
-          "<tr><td>«Los dit op.»</td><td>Een volledige uitwerking.</td><td>Je leest het resultaat, niet de redenering. Je eigen denkfout blijft verborgen.</td></tr>" +
-          "<tr><td>«Maak geen fouten.»</td><td>Een antwoord dat zelfzeker klinkt.</td><td>De agent weet niet waar jij twijfelt. «Geen fouten» is geen opdracht die je achteraf kunt controleren.</td></tr>" +
-          "<tr><td>«Is dit juist? Ja of nee.»</td><td>«Ja.» of «Nee.»</td><td>Je leert niet waarom. Bij «nee» weet je nog niet welke stap fout liep.</td></tr>" +
-          "</table></div>" +
-          "<p>Daar komt een tweede gewoonte bij: de oplossing niet nalezen en niet doorvragen. Je krijgt een antwoord, je knikt, je sluit het venster. De agent heeft dan gewerkt; jij niet.</p>" +
-          cb("Los dit op.\n\nMaak geen fouten.\n\nIs dit juist? Ja of nee.") +
-          "<p>Een privéleraar werkt anders. Die stelt eerst vragen, laat jou proberen, wijst je denkfout aan en vraagt je op het einde om het zelf uit te leggen. De agent kan dat ook. Je moet hem alleen zo opdracht geven.</p>" +
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Antwoordenmachine</th><th>Privéleraar</th></tr>" +
-          "<tr><td>Jij vraagt, hij antwoordt.</td><td>Hij vraagt, jij denkt, hij reageert.</td></tr>" +
-          "<tr><td>Het antwoord is het eindpunt.</td><td>Jouw begrip is het eindpunt.</td></tr>" +
-          "<tr><td>Je controleert niets.</td><td>Je controleert de uitleg tegen je cursus.</td></tr>" +
-          "<tr><td>Je kunt het niet zonder de AI.</td><td>Je kunt het uitleggen zonder de AI.</td></tr>" +
-          "</table></div>" +
-          fig(SVG_MACHINE, "Links blijft het antwoord het eindpunt; rechts is jouw begrip het eindpunt.") +
-          '<div class="block note"><h3>Controlepunt</h3><p>Je kunt in eigen woorden uitleggen waarom «los dit op» en «maak geen fouten» allebei te weinig informatie geven om iets van te leren.</p></div>',
-        success:
-          "Je kunt aanwijzen waarom een korte opdracht jouw vertrekpunt en je twijfel verbergt.",
+          opdracht([
+            "Maak in je vault <code>miniVaultOefening</code> een map <code>studie</code>.",
+            "Download de twee bestanden en zet ze in <code>studie</code>:" +
+              '<p><a class="btn-download" href="downloads/opgaven.md" download>⬇ opgaven.md</a> <a class="btn-download" href="downloads/oefenuitvoer.md" download>⬇ oefenuitvoer.md</a></p>',
+            "Leg een blad papier en een rekenmachine klaar."
+          ]) +
+          cb("miniVaultOefening/\n└── studie/\n    ├── opgaven.md\n    └── oefenuitvoer.md") +
+          hulp("Hulp bij deze stap",
+            "<ul><li>Geen <code>miniVaultOefening</code> meer? Maak <code>studie</code> gewoon in je documentenmap. Deze les heeft geen Git nodig.</li>" +
+            "<li>Heet je bestand <code>opgaven.md.txt</code>? Hernoem het naar <code>opgaven.md</code>.</li></ul>"),
+        success: "<code>studie</code> bevat de twee bestanden en je papier ligt klaar.",
         xp: 10,
-        badge: { id: "ch7-antwoordenmachine", label: "Antwoordenmachine herkend", icon: "🚫" },
+        badge: { id: "ch7-studiemap", label: "Studiemap klaar", icon: "📁" },
         items: [
+          { type: "selfcheck", text: "opgaven.md en oefenuitvoer.md staan in mijn map studie." }
+        ]
+      },
+      {
+        title: "Vraag eerst om de oplossing",
+        learn: "Je vraagt de oplossing zoals de meeste studenten, en test daarna wat er is blijven hangen.",
+        requiresRoute: true,
+        do: function (route) {
+          var body;
+          var vraag = opgave("<strong>Opgave 3.</strong> R1 = 220 Ω staat in serie met R2 = 470 Ω en R3 = 1 kΩ, die parallel staan. De bron levert 12 V. Bereken de totale stroom en de stroom door R3.") + cb(SCHEMA_OPG3);
+          if (!route) {
+            body = '<p class="field-help">Kies eerst hierboven of je met een chatdienst of met de oefenroute werkt.</p>';
+          } else {
+            body = vraag + opdracht(route === "offline"
+              ? [
+                  "Lees antwoord A hieronder één keer. Dat is wat een chat antwoordt op «" + P_LOS_OP + "».",
+                  "Klap het antwoord dicht en zet een timer op 3 minuten.",
+                  "Los op papier de variant op met <strong>R3 = 2,2 kΩ</strong>, zonder terug te kijken."
+                ]
+              : [
+                  "Open een nieuw gesprek en stuur de opgave met deze vraag:" + cb(P_LOS_OP),
+                  "Lees de uitwerking één keer en sluit het venster.",
+                  "Zet een timer op 3 minuten.",
+                  "Los op papier de variant op met <strong>R3 = 2,2 kΩ</strong>, zonder terug te kijken."
+                ]) +
+              (route === "offline" ? hulp("Antwoord A · de oplossing (open om te lezen)", ANTWOORD_A) : "");
+          }
+          return '<div id="routeSlot"></div>' + body +
+            hulp("Oplossing van de variant",
+              "<p>R2 ∥ R3 = (470 · 2200) / (470 + 2200) ≈ 387 Ω. R_tot ≈ 607 Ω. I_tot = 12 / 607 ≈ 19,8 mA. Spanning over de groep ≈ 7,65 V. Stroom door R3 ≈ 7,65 / 2200 ≈ <strong>3,5 mA</strong>.</p>") +
+            uitleg("Wat gebeurde er?",
+              "<p>Lukte de variant niet vlot, dan heb je het resultaat gelezen, niet de redenering. Zo werkt lezen. Een <strong>antwoordenmachine</strong> geeft je het eindpunt. Een <strong>privéleraar</strong> laat jou de weg afleggen.</p>" +
+              fig(SVG_MACHINE, "Links is het antwoord het eindpunt. Rechts is jouw begrip het eindpunt.") +
+              "<p><strong>Waarom zelf leren als de AI het al kan?</strong> Omdat het examen, het labo en later je job jou meten. Je moet een AI-antwoord kunnen <strong>beoordelen</strong>, want hij klinkt even zelfzeker als hij fout zit. En je moet een <strong>variant</strong> herkennen die niet in je chat staat.</p>" +
+              "<p>Plak nooit persoonlijke gegevens of examenvragen die je niet mag delen.</p>");
+        },
+        success: "Je hebt na 3 minuten een uitkomst, of je weet bij welke stap je vastliep.",
+        xp: 10,
+        badge: { id: "ch7-oplossing", label: "Variant geprobeerd", icon: "⏱️" },
+        items: [
+          { type: "selfcheck", text: "Ik probeerde de variant 3 minuten zonder terug te kijken." },
           {
             type: "single",
-            q: "Waarom leert «Los dit op.» je weinig?",
+            q: "Je wil morgen een gelijkaardige oefening zelf kunnen. Welke vraag aan de AI helpt het meest?",
             options: [
-              "Je leest het resultaat, maar niet de redenering en je eigen denkfout blijft verborgen.",
-              "De agent geeft nooit een volledige uitwerking.",
-              "De opdracht is te lang en te precies."
+              "«Welke stap moet ik eerst zetten? Geef nog geen uitwerking.»",
+              "«Los dit op en maak geen fouten.»",
+              "«Is 7,1 mA juist? Ja of nee.»"
             ],
             correct: 0,
-            ok: "Juist. Je ziet het antwoord, maar niet waar jouw redenering misloopt.",
-            no: "Nog niet. Kijk naar wat je terugkrijgt en wat je zelf niet ziet."
-          },
-          {
-            type: "multi",
-            q: "Welke twee gewoonten zorgen ervoor dat je weinig leert, ook als het antwoord juist is?",
-            options: [
-              "De oplossing niet nalezen.",
-              "Niet doorvragen.",
-              "De uitleg tegen je cursus controleren.",
-              "Eerst zelf proberen."
-            ],
-            correct: [0, 1],
-            ok: "Juist. Nalezen en doorvragen zijn precies wat je dan overslaat.",
-            no: "Nog niet. Kijk naar wat je nalaat nadat je een antwoord kreeg."
-          },
-          {
-            type: "selfcheck",
-            text: "Ik kan in eigen woorden uitleggen waarom «los dit op» en «maak geen fouten» te weinig informatie geven."
+            ok: "Juist. Dan zet jij de stap, en dat oefent precies wat het examen vraagt.",
+            no: "Nog niet. Bij die vraag denkt de AI, niet jij. Kies de vraag waarbij jij de volgende stap zet."
           }
         ]
       },
       {
-        title: "Waarom zelf leren als de AI het al kan?",
-        learn:
-          "Voor veel oefeningen lost een AI-agent het sneller en vaak correcter op dan jij. Dat is geen reden om het niet te leren. De vraag is: <strong>wat moet jij kunnen wanneer de AI niet naast je zit?</strong>",
-        do:
-          "<ul>" +
-          "<li><strong>Je moet de uitvoer kunnen beoordelen.</strong> Een agent klinkt zelfzeker, ook wanneer hij fout zit. Zonder eigen kennis kun je een fout niet onderscheiden van een juist antwoord. Je controleert dan alleen of het antwoord mooi geformuleerd is.</li>" +
-          "<li><strong>Je moet kunnen bijsturen en toepassen.</strong> Een examen of lab geeft je een variant die niet in je chatgeschiedenis staat. Je moet de regel herkennen in een nieuwe situatie, niet alleen het voorbeeld van de agent herkennen.</li>" +
-          "<li><strong>De verantwoordelijkheid blijft bij jou.</strong> In het lab, op stage en later in je job onderteken jij de beslissing. Je moet kunnen uitleggen waarom een ontwerp of een meting klopt, ook als de AI het voorstel deed.</li>" +
-          "</ul>" +
-          '<div class="table-wrap"><table>' +
-          "<tr><th>De AI kan…</th><th>Jij moet kunnen…</th></tr>" +
-          "<tr><td>een uitwerking geven</td><td>beoordelen of ze klopt</td></tr>" +
-          "<tr><td>een standaardantwoord geven</td><td>een variant herkennen en aanpassen</td></tr>" +
-          "<tr><td>overtuigend klinken</td><td>een fout herkennen</td></tr>" +
-          "<tr><td>het werk doen</td><td>de verantwoordelijkheid dragen</td></tr>" +
-          "</table></div>" +
-          "<p>Daarom is de agent hier een <strong>privéleraar</strong> en geen antwoordenmachine. Hij weet veel meer dan jij, maar de kennis moet op het einde bij jou zitten. Het examen, het lab en je job meten jou, niet de AI. Gebruik de AI dus om sneller te leren, niet om het leren te vervangen.</p>" +
-          '<div class="block note"><h3>Controlepunt</h3><p>Je kunt één situatie noemen waarin een juist AI-antwoord je toch niet helpt, omdat jij het niet kunt beoordelen of toepassen.</p></div>',
-        success:
-          "Je kunt uitleggen waarom je zelf moet kunnen beoordelen, bijsturen en verantwoordelijkheid dragen.",
+        title: "Laat de leraar eerst vragen stellen",
+        learn: "De leraar mag niets uitleggen voor hij weet wat jij denkt.",
+        do: function (route) {
+          return opgave("<strong>Opgave 1.</strong> Een spanningsdeler met R1 en R2 levert onbelast 5 V over R2. Je sluit een lamp aan op de uitgang. De spanning over R2 zakt naar 4,2 V. Verklaar waarom.") +
+            opdracht(route === "offline"
+              ? [
+                  "Lees in antwoord B hieronder de drie vragen van de leraar.",
+                  "Beantwoord ze zelf op papier, voor je verder leest.",
+                  "Lees het antwoord van de student en de tegenvraag van de leraar.",
+                  "Beantwoord de tegenvraag en schrijf de verklaring in drie zinnen."
+                ]
+              : [
+                  "Open een nieuw gesprek en stuur deze prompt:" + cb(P_PEILEN),
+                  "Beantwoord de drie vragen zelf, ook als je twijfelt.",
+                  "Stuur daarna:" + cb(P_DENKFOUT),
+                  "Beantwoord de tegenvraag en schrijf de verklaring in drie zinnen."
+                ]) +
+            antwoord(route, "Antwoord B · de leraar vraagt eerst", ANTWOORD_B) +
+            hulp("Voorbeeldverklaring",
+              "<p>De lamp staat parallel aan R2, dus de weerstand van dat deel wordt kleiner dan R2 alleen. Een kleinere weerstand krijgt in een serieschakeling een kleiner deel van de totale spanning. Daarom zakt de uitgang van 5 V naar 4,2 V.</p>" +
+              fig(SVG_DIVIDER, "Met de lamp parallel aan R2 daalt de vervangingsweerstand, en dus de spanning.")) +
+            uitleg("Het leergesprek",
+              "<p>Dit zijn de eerste twee stappen van een <strong>leergesprek</strong>. Je ziet ze in elk vak terug.</p>" +
+              '<div class="table-wrap"><table>' +
+              "<tr><th>Stap</th><th>Wat je doet</th><th>Je vraagt bijvoorbeeld</th></tr>" +
+              "<tr><td>1 · Vertrekpunt</td><td>Laat peilen wat je al weet.</td><td>«Stel me eerst drie vragen.»</td></tr>" +
+              "<tr><td>2 · Denkfout</td><td>Laat je fout aanwijzen, niet oplossen.</td><td>«Waar zit mijn denkfout? Eén tegenvraag.»</td></tr>" +
+              "<tr><td>3 · Zelf doen</td><td>Jij rekent, hij controleert.</td><td>«Controleer alleen mijn tussenstappen.»</td></tr>" +
+              "<tr><td>4 · Doorvragen</td><td>Vraag naar het waarom en de grens.</td><td>«Waarom?» en «Wat als…?»</td></tr>" +
+              "<tr><td>5 · Terug uitleggen</td><td>Leg uit en laat je toetsen.</td><td>«Beoordeel mijn uitleg en stel één examenvraag.»</td></tr>" +
+              "</table></div>");
+        },
+        success: "Je hebt de verklaring in drie zinnen, in je eigen woorden.",
         xp: 10,
-        badge: { id: "ch7-eigen-oordeel", label: "Eigen oordeel", icon: "🧠" },
+        badge: { id: "ch7-peilen", label: "Leraar vraagt eerst", icon: "❓" },
         items: [
-          {
-            type: "single",
-            q: "Wat moet jij kunnen wanneer de AI niet naast je zit?",
-            options: [
-              "De uitvoer beoordelen, bijsturen en de verantwoordelijkheid dragen.",
-              "Alleen het antwoord van de agent herinneren.",
-              "De chatgeschiedenis opnieuw openen."
-            ],
-            correct: 0,
-            ok: "Juist. Beoordelen, toepassen en verantwoordelijkheid zijn de kern.",
-            no: "Nog niet. Denk aan het examen, het lab en je job zonder de AI."
-          },
           {
             type: "text",
-            q: "Noem één situatie waarin een juist AI-antwoord je toch niet helpt.",
-            placeholder: "Bijvoorbeeld: op het examen krijg ik een variant die niet in mijn chatgeschiedenis staat.",
-            min: 10
+            q: "Schrijf je verklaring in drie zinnen.",
+            placeholder: "De lamp staat …",
+            min: 40
           },
           {
-            type: "selfcheck",
-            text: "Ik kan één situatie noemen waarin een juist AI-antwoord mij niet helpt omdat ik het niet kan beoordelen of toepassen."
+            type: "single",
+            q: "Je sluit in plaats van de lamp een voltmeter met een heel grote inwendige weerstand aan. Wat gebeurt er met de 5 V?",
+            options: [
+              "Die blijft bijna 5 V.",
+              "Die zakt ook naar ongeveer 4,2 V.",
+              "Die stijgt boven 5 V."
+            ],
+            correct: 0,
+            ok: "Juist. Een heel grote weerstand parallel aan R2 verandert de vervangingsweerstand bijna niet.",
+            no: "Nog niet. Bereken R2 ∥ R_meter als R_meter veel groter is dan R2. Hoeveel verschilt dat van R2?"
           }
         ]
       },
       {
-        title: "Het leergesprek in vijf stappen",
-        learn:
-          "Elk voorbeeld in dit hoofdstuk volgt dezelfde vijf stappen. Je hoeft ze niet allemaal in één bericht te stoppen; het is een gesprek. Twee doorvragen gebruik je bijna altijd: <strong>«Waarom?»</strong> en <strong>«Wat als…?»</strong>.",
-        do:
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Stap</th><th>Wat je doet</th><th>Voorbeeldvraag</th></tr>" +
-          "<tr><td>1 · Activeer wat je al weet</td><td>Zeg eerst zelf wat je denkt. Zo ziet de agent je vertrekpunt.</td><td>«Ik denk dat de stroom overal gelijk blijft omdat… Klopt mijn redenering?»</td></tr>" +
-          "<tr><td>2 · Vraag om hints, niet om de oplossing</td><td>Laat je stap voor stap bijsturen.</td><td>«Geef me nog geen uitwerking. Welke wet moet ik hier als eerste gebruiken?»</td></tr>" +
-          "<tr><td>3 · Los zelf op of formuleer zelf</td><td>Jij doet het denkwerk, de agent wacht.</td><td>«Ik reken nu zelf verder. Zeg alleen of mijn tussenstap klopt.»</td></tr>" +
-          "<tr><td>4 · Vraag naar de fout en het waarom</td><td>Niet «is dit juist», maar «waar zit de denkfout».</td><td>«Waar zit de fout in mijn redenering, en waarom is die stap fout?»</td></tr>" +
-          "<tr><td>5 · Leg terug uit en laat je toetsen</td><td>Bewijs dat de kennis bij jou zit.</td><td>«Ik leg het nu in eigen woorden uit. Beoordeel mijn uitleg en stel één examenvraag.»</td></tr>" +
-          "</table></div>" +
-          fig(SVG_FIVE, "De vijf stappen in volgorde, met de twee doorvragen die je bijna altijd gebruikt.") +
-          "<p>De twee doorvragen, ongeacht het vak:</p>" +
-          "<ul>" +
-          "<li><strong>«Waarom?»</strong> — laat de agent de redenering achter een formule of regel tonen.</li>" +
-          "<li><strong>«Wat als…?»</strong> — laat je zien of je de regel ook in een nieuwe situatie herkent. Dat is precies wat een examen vraagt.</li>" +
-          "</ul>" +
-          cb(
-            "1 · Activeer wat je al weet\n" +
-            "«Ik denk dat … Klopt mijn redenering?»\n\n" +
-            "2 · Vraag om hints, niet om de oplossing\n" +
-            "«Geef me nog geen uitwerking. Welke wet moet ik hier als eerste gebruiken?»\n\n" +
-            "3 · Los zelf op of formuleer zelf\n" +
-            "«Ik reken nu zelf verder. Zeg alleen of mijn tussenstap klopt.»\n\n" +
-            "4 · Vraag naar de fout en het waarom\n" +
-            "«Waar zit de fout in mijn redenering, en waarom is die stap fout?»\n\n" +
-            "5 · Leg terug uit en laat je toetsen\n" +
-            "«Ik leg het nu in eigen woorden uit. Beoordeel mijn uitleg en stel één examenvraag.»\n\n" +
-            "Doorvragen: «Waarom?» en «Wat als…?»"
-          ) +
-          '<div class="block note"><h3>Controlepunt</h3><p>Je kunt de vijf stappen in volgorde noemen en bij elke stap één vraag formuleren die je zelf zou stellen.</p></div>',
-        success:
-          "Je kent de vijf stappen en je weet wanneer je «waarom?» en «wat als…?» inzet.",
+        title: "Reken zelf, laat alleen controleren",
+        learn: "Op het examen zet jij de stappen. Dus reken jij, en controleert de leraar.",
+        do: function (route) {
+          return opgave("<strong>Opgave 4.</strong> Je krijgt 192.168.10.0/24. Maak vier subnetten voor vier afdelingen van maximaal 50 hosts. Geef per subnet het netwerkadres, de bruikbare hosts en het broadcastadres.") +
+            opdracht(route === "offline"
+              ? [
+                  "Bepaal op papier hoeveel hostbits je nodig hebt, en welk masker dat geeft.",
+                  "Reken de eerste <strong>twee</strong> subnetten volledig uit.",
+                  "Lees in antwoord C de berekening van een student. Zoek de fout eerst zelf, vergelijk dan met de hint van de leraar.",
+                  "Verbeter je eigen berekening als dat nodig is, en reken subnet 3 en 4 af."
+                ]
+              : [
+                  "Bepaal op papier hoeveel hostbits je nodig hebt, en welk masker dat geeft.",
+                  "Reken de eerste <strong>twee</strong> subnetten volledig uit.",
+                  "Stuur je tussenstappen in een nieuw gesprek:" + cb(P_TUSSENSTAPPEN),
+                  "Verbeter wat de leraar aanwijst en reken subnet 3 en 4 zelf af."
+                ]) +
+            antwoord(route, "Antwoord C · alleen tussenstappen", ANTWOORD_C) +
+            hulp("Oplossing",
+              "<p>6 hostbits: 2⁶ = 64 adressen, waarvan 62 bruikbaar. Masker /26 = 255.255.255.192.</p>" +
+              '<div class="table-wrap"><table><tr><th>Subnet</th><th>Bruikbare hosts</th><th>Broadcast</th></tr>' +
+              "<tr><td>192.168.10.0</td><td>.1 – .62</td><td>.63</td></tr>" +
+              "<tr><td>192.168.10.64</td><td>.65 – .126</td><td>.127</td></tr>" +
+              "<tr><td>192.168.10.128</td><td>.129 – .190</td><td>.191</td></tr>" +
+              "<tr><td>192.168.10.192</td><td>.193 – .254</td><td>.255</td></tr></table></div>") +
+            uitleg("Waarom alleen tussenstappen?",
+              "<p>Als de AI rekent, oefen jij niets. Als jij rekent en hij controleert, oefen je precies wat het examen vraagt, en zie je meteen waar je fout loopt.</p>");
+        },
+        success: "Je vier subnetten staan op papier en je weet waarom er per subnet twee adressen wegvallen.",
         xp: 10,
-        badge: { id: "ch7-vijf-stappen", label: "Vijf stappen", icon: "🪜" },
+        badge: { id: "ch7-rekenen", label: "Zelf gerekend", icon: "🧮" },
         items: [
           {
             type: "number",
-            q: "Hoeveel stappen heeft het leergesprek?",
-            answer: 5,
-            ok: "Juist. Vijf stappen, van activeren tot terug uitleggen.",
-            no: "Nog niet. Tel de rijen in de tabel hierboven."
-          },
-          {
-            type: "multi",
-            q: "Welke twee doorvragen gebruik je bijna altijd?",
-            options: ["«Waarom?»", "«Wat als…?»", "«Is dit juist?»", "«Los dit op.»"],
-            correct: [0, 1],
-            ok: "Juist. Waarom en wat als laten je de regel begrijpen en toepassen.",
-            no: "Nog niet. Kijk naar de twee doorvragen onder het schema."
-          },
-          {
-            type: "single",
-            q: "Wat doe je in stap 1?",
-            options: [
-              "Zeg eerst zelf wat je denkt, zodat de agent je vertrekpunt ziet.",
-              "Vraag meteen de volledige oplossing.",
-              "Sluit het gesprek af."
-            ],
-            correct: 0,
-            ok: "Juist. Je vertrekpunt maakt je denkfout zichtbaar.",
-            no: "Nog niet. Stap 1 heet «Activeer wat je al weet»."
-          },
-          {
-            type: "selfcheck",
-            text: "Ik kan de vijf stappen in volgorde noemen en bij elke stap één vraag formuleren."
-          }
-        ]
-      },
-      {
-        title: "1 · Theorievraag elektronica",
-        learn:
-          "Dit is een <strong>theorievraag</strong>: je moet een verschijnsel uitleggen, niet alleen een getal berekenen. De valkuil is dat een net antwoord over «inwendige weerstand» of «Thevenin» overtuigend klinkt, terwijl je zelf nog steeds niet weet waarom de belasting de deler verandert.",
-        do:
-          "<blockquote>Een spanningsdeler met R1 en R2 levert onbelast 5 V over R2. Je sluit een lamp op de uitgang aan. De spanning over R2 zakt naar 4,2 V. Verklaar waarom de spanning daalt.</blockquote>" +
-          fig(SVG_DIVIDER, "Onbelast staat er 5 V over R2; met de lamp parallel aan R2 zakt de spanning naar 4,2 V.") +
-          "<h3>Route 1 · de slechte vraag</h3>" +
-          cb(SLECHT_1) +
-          "<p>Je krijgt waarschijnlijk een alinea zoals: «De belasting staat parallel aan R2, waardoor de vervangingsweerstand daalt. Daardoor verandert de verhouding van de deler en daalt de uitgangsspanning. Dit kun je modelleren met de inwendige weerstand of de Thevenin-vervangschakeling.»</p>" +
-          "<p>Dat antwoord is niet fout. Toch leert het je weinig:</p>" +
-          "<ul>" +
-          "<li>Je ziet niet <strong>waar jouw eigen denkfout</strong> zat, want je hebt niets over je eigen redenering verteld.</li>" +
-          "<li>Je leest «vervangingsweerstand daalt» en denkt dat je het snapt, maar je kunt het waarschijnlijk niet opnieuw uitleggen.</li>" +
-          "<li>Je hebt geen idee of je dit op het examen in een <strong>andere</strong> schakeling herkent.</li>" +
-          "<li>Je hebt de uitleg niet tegen je cursus gecontroleerd.</li>" +
-          "</ul>" +
-          "<h3>Route 2 · het leergesprek</h3>" +
-          "<p><strong>Prompt 1 · rol en vertrekpunt</strong></p>" +
-          cb(E1_P1) +
-          '<p class="field-help"><em>De agent stelt vragen zoals: «Wat is de formule voor de uitgangsspanning van een onbelaste deler?», «Wat betekent het dat de lamp parallel aan R2 staat?» en «Wat gebeurt er met de totale weerstand als je twee weerstanden parallel zet?»</em></p>' +
-          "<p>Je antwoordt zelf, ook als je twijfelt. Twijfel is hier nuttig: dat is precies wat de agent moet zien.</p>" +
-          "<p><strong>Prompt 2 · laat je denkfout zoeken</strong></p>" +
-          cb(E1_P2) +
-          '<p class="field-help"><em>De agent wijst bijvoorbeeld aan dat je de lamp als een extra weerstand naast R2 vergat, en vraagt: «Als de lamp een weerstand heeft, wordt de totale weerstand tussen de uitgangsklemmen groter of kleiner dan R2 alleen?»</em></p>' +
-          "<p><strong>Prompt 3 · jij redeneert, de agent controleert</strong></p>" +
-          cb(E1_P3) +
-          '<p class="field-help"><em>De agent bevestigt of corrigeert alleen die ene stap. Jij gaat zelf verder.</em></p>' +
-          "<p><strong>Prompt 4 · vraag naar het waarom en de grens</strong></p>" +
-          cb(E1_P4) +
-          '<p class="field-help"><em>De agent legt de spanningsverhouding uit en laat je zien dat een «lichte» belasting (grote weerstand) de deler bijna niet verstoort. Dit is de «wat als»-vraag waarmee je de regel leert toepassen.</em></p>' +
-          "<p><strong>Prompt 5 · leg terug uit en laat je toetsen</strong></p>" +
-          cb(E1_P5) +
-          '<p class="field-help"><em>De agent beoordeelt je uitleg en geeft je een nieuwe oefening. Jij lost die eerst zelf op.</em></p>' +
-          '<div class="block warn"><h3>Verificatie</h3><p>Een agent kan ook in de elektronica zelfzeker fout zitten. Controleer de kern altijd tegen je cursus of handboek: de formule van de deler, de regel voor parallelle weerstanden en de conclusie over de spanningsverhouding. Klopt de uitleg van de agent niet met je bron, dan geldt je bron. Noteer het verschil.</p></div>' +
-          '<div class="block note"><h3>Controlepunt</h3><p>Je kunt zonder de AI in drie zinnen uitleggen waarom de spanning daalt, en je kunt één situatie noemen waarin de daling klein blijft. Je hebt minstens één bewering van de agent tegen je cursus gecontroleerd.</p></div>',
-        success:
-          "Je kunt de daling in eigen woorden uitleggen, een situatie met een kleine daling noemen en je hebt één bewering gecontroleerd.",
-        xp: 10,
-        badge: { id: "ch7-deler", label: "Deler doorgrond", icon: "⚡" },
-        items: [
-          {
-            type: "single",
-            q: "Waarom daalt de spanning over R2 als je de lamp aansluit?",
-            options: [
-              "De lamp staat parallel aan R2, waardoor de vervangingsweerstand daalt en dat deel een kleiner aandeel van de spanning krijgt.",
-              "De lamp verhoogt de totale weerstand, waardoor R2 meer spanning krijgt.",
-              "De bron levert plots minder spanning."
-            ],
-            correct: 0,
-            ok: "Juist. De parallelschakeling verlaagt de vervangingsweerstand en verandert de spanningsverhouding.",
-            no: "Nog niet. Denk aan wat een extra weerstand parallel doet met de vervangingsweerstand."
-          },
-          {
-            type: "single",
-            q: "Wanneer blijft de daling van de uitgangsspanning klein?",
-            options: [
-              "Als de belasting een veel grotere weerstand heeft dan R2.",
-              "Als de belasting een veel kleinere weerstand heeft dan R2.",
-              "Als je de lamp in serie met R1 zet."
-            ],
-            correct: 0,
-            ok: "Juist. Een «lichte» belasting met grote weerstand verstoort de deler bijna niet.",
-            no: "Nog niet. Een grote belastingsweerstand laat de deler bijna ongemoeid."
-          },
-          {
-            type: "selfcheck",
-            text: "Ik heb minstens één bewering van de agent tegen mijn cursus of handboek gecontroleerd."
-          }
-        ]
-      },
-      {
-        title: "2 · Theorievraag ICT/netwerken",
-        learn:
-          "Dit is opnieuw een <strong>theorievraag</strong>, maar nu over een netwerk. Veel studenten denken dat een switch broadcasts tegenhoudt. De vraag test precies dat misverstand.",
-        do:
-          "<blockquote>Een schoolnetwerk heeft twee switches die aan elkaar hangen. Op switch 1 staan pc1, pc2 en pc4. Op switch 2 staan pc3 en pc5. pc1 stuurt een ARP-broadcast. Verklaar waarom pc5 die broadcast ontvangt, en waarom je een router nodig hebt om het broadcast-domein te splitsen.</blockquote>" +
-          "<pre>   pc1 ─┐\n   pc2 ─┼── switch 1 ────── switch 2 ─┬── pc3\n   pc4 ─┘                              └── pc5</pre>" +
-          fig(SVG_BROADCAST, "Switch 1 floodt de broadcast naar alle poorten behalve de inkomende, ook over de uplink naar switch 2.") +
-          "<h3>Route 1 · de slechte vraag</h3>" +
-          cb(SLECHT_2) +
-          "<p>Je krijgt een algemeen antwoord over OSI-lagen: «Een switch werkt op laag 2 met MAC-adressen, een router op laag 3 met IP-adressen.» Dat is juist, maar het zegt niets over de broadcast in <strong>jouw</strong> tekening. Je leert niet waarom pc5 het bericht ziet, en je ontdekt je eigen misvatting niet.</p>" +
-          "<h3>Route 2 · het leergesprek</h3>" +
-          "<p><strong>Prompt 1 · rol en vertrekpunt</strong></p>" +
-          cb(N1_P1) +
-          '<p class="field-help"><em>De agent vraagt bijvoorbeeld: «Naar welke poorten stuurt een switch een broadcast?», «Wat doet een router standaard met een broadcast?» en «Wat is het broadcast-domein van switch 1 als switch 2 eraan hangt?»</em></p>' +
-          "<p><strong>Prompt 2 · laat je denkfout zoeken</strong></p>" +
-          cb(N1_P2) +
-          '<p class="field-help"><em>De agent merkt bijvoorbeeld op dat je dacht dat switch 2 de broadcast tegenhoudt, en vraagt: «Als switch 2 geen router is, weet hij dan welke pc\'s achter hem zitten voordat hij een broadcast verstuurt?»</em></p>' +
-          "<p><strong>Prompt 3 · jij redeneert, de agent controleert</strong></p>" +
-          cb(N1_P3) +
-          '<p class="field-help"><em>De agent bevestigt of corrigeert alleen die stap.</em></p>' +
-          "<p><strong>Prompt 4 · vraag naar het waarom en de grens</strong></p>" +
-          cb(N1_P4) +
-          '<p class="field-help"><em>De agent legt uit dat een router op laag 3 een broadcast standaard niet doorstuurt, en dat een VLAN een logische scheiding maakt zonder extra router. Dit is de «wat als»-vraag.</em></p>' +
-          "<p><strong>Prompt 5 · leg terug uit en laat je toetsen</strong></p>" +
-          cb(N1_P5) +
-          '<div class="block warn"><h3>Verificatie</h3><p>Controleer tegen je cursus: een switch werkt op laag 2 en <strong>floodt</strong> een broadcast naar alle poorten behalve de inkomende. Een router werkt op laag 3 en stuurt broadcasts standaard niet door. Een VLAN splitst logisch. Noteer het verschil als de agent iets anders beweert.</p></div>' +
-          '<div class="block note"><h3>Controlepunt</h3><p>Je kunt in eigen woorden uitleggen waarom pc5 de broadcast ontvangt, en je kunt twee manieren noemen om het broadcast-domein te splitsen.</p></div>',
-        success:
-          "Je kunt uitleggen waarom pc5 de broadcast ontvangt en je kent twee manieren om het broadcast-domein te splitsen.",
-        xp: 10,
-        badge: { id: "ch7-broadcast", label: "Broadcast begrepen", icon: "🌐" },
-        items: [
-          {
-            type: "single",
-            q: "Waarom ontvangt pc5 de ARP-broadcast van pc1?",
-            options: [
-              "De switch floodt de broadcast naar alle poorten behalve de inkomende, ook over de uplink naar switch 2.",
-              "Switch 2 houdt de broadcast tegen en stuurt hem alleen naar pc3.",
-              "De router stuurt de broadcast door naar switch 2."
-            ],
-            correct: 0,
-            ok: "Juist. Beide switches flooden de broadcast binnen hetzelfde broadcast-domein.",
-            no: "Nog niet. Een switch floodt een broadcast naar alle poorten behalve de inkomende."
-          },
-          {
-            type: "multi",
-            q: "Welke twee manieren splitsen het broadcast-domein?",
-            options: ["Een router", "Een VLAN", "Een extra switch", "Een hub"],
-            correct: [0, 1],
-            ok: "Juist. Een router op laag 3 of een VLAN splitst het broadcast-domein.",
-            no: "Nog niet. Een extra switch of hub blijft in hetzelfde broadcast-domein."
-          },
-          {
-            type: "selfcheck",
-            text: "Ik heb de uitleg van de agent tegen mijn cursus gecontroleerd en het verschil genoteerd."
-          }
-        ]
-      },
-      {
-        title: "3 · Kleine oefening elektronica",
-        learn:
-          "Dit is een <strong>kleine oefening</strong>: R1 staat in serie met de parallelschakeling van R2 en R3. Je moet zelf de stappen zetten: vervangingsweerstand, totale stroom, spanning over de parallelgroep, stroom per tak.",
-        do:
-          "<blockquote>Bereken de totale stroom en de stroom door R3 in de schakeling hieronder. De bron levert 12 V.</blockquote>" +
-          "<pre>          R1 = 220 Ω\n   ┌──────/\\/\\/──────┬────────────┐\n   │                 │            │\n   │               R2 = 470 Ω   R3 = 1 kΩ\n   │                 │            │\n   │                 └─────┬──────┘\n   │                       │\n  (+)                      │\n 12 V                      │\n  (−)                      │\n   └───────────────────────┘</pre>" +
-          "<h3>Route 1 · de slechte vraag</h3>" +
-          cb(SLECHT_3) +
-          "<p>Je krijgt meteen de volledige uitwerking: <code>R2 || R3</code>, dan <code>R_tot</code>, dan <code>I_tot</code>, dan de stroomdeler. Je kopieert het resultaat en leert niet waar de fout zit als je zelf rekent. Op het examen moet je die stappen alleen zetten.</p>" +
-          "<h3>Route 2 · het leergesprek</h3>" +
-          "<p><strong>Prompt 1 · rol en vertrekpunt</strong></p>" +
-          cb(E2_P1) +
-          '<p class="field-help"><em>De agent vraagt: «Welke weerstanden staan in serie en welke parallel?» en «Wat moet je eerst vervangen voordat je de totale stroom kent?»</em></p>' +
-          "<p><strong>Prompt 2 · jij zet de eerste stap</strong></p>" +
-          cb(E2_P2) +
-          '<p class="field-help"><em>De agent bevestigt de volgorde of wijst op een fout.</em></p>' +
-          "<p><strong>Prompt 3 · jij rekent, de agent controleert</strong></p>" +
-          cb(E2_P3) +
-          '<p class="field-help"><em>De agent controleert de tussenstappen en laat jou de rest doen: de spanning over de parallelgroep en de stroomdeler.</em></p>' +
-          "<p><strong>Prompt 4 · vraag naar het waarom en de grens</strong></p>" +
-          cb(E2_P4) +
-          '<p class="field-help"><em>De agent laat je de stroomdeler uitleggen: de grootste weerstand krijgt de kleinste stroom. Bij een veel grotere R3 gaat bijna alle stroom door R2.</em></p>' +
-          "<p><strong>Prompt 5 · leg terug uit en laat je toetsen</strong></p>" +
-          cb(E2_P5) +
-          '<div class="block warn"><h3>Verificatie</h3><p>Controleer je rekenwerk tegen de formules uit je cursus: <code>R_parallel = (R2·R3)/(R2+R3)</code>, <code>I = U/R</code> en de stroomdeler. Een rekenfout van de agent zie je alleen als je zelf de tussenstappen kent.</p></div>' +
-          '<div class="block note"><h3>Controlepunt</h3><p>Je kunt de vier stappen (vervangingsweerstand, totale stroom, spanning over de groep, stroomdeler) zelf uitleggen en je hebt je eigen tussenstappen gecontroleerd.</p></div>',
-        success:
-          "Je kunt de vier stappen zelf uitleggen en je hebt je eigen tussenstappen gecontroleerd.",
-        xp: 10,
-        badge: { id: "ch7-stroomdeler", label: "Stroomdeler", icon: "🔌" },
-        items: [
-          {
-            type: "single",
-            q: "Welke volgorde gebruik je om de stroom door R3 te vinden?",
-            options: [
-              "Eerst R2 en R3 parallel vervangen, dan bij R1 optellen, dan de totale stroom, dan de stroomdeler.",
-              "Eerst de totale stroom, dan R1 vervangen, dan R2 en R3 parallel.",
-              "Eerst de stroomdeler, dan de vervangingsweerstand, dan de totale stroom."
-            ],
-            correct: 0,
-            ok: "Juist. Van de parallelgroep naar de totale weerstand, dan de stroom en de stroomdeler.",
-            no: "Nog niet. Je moet eerst de parallelgroep vervangen voordat je de totale stroom kent."
-          },
-          {
-            type: "number",
-            q: "Hoeveel stappen zet je in deze oefening?",
-            answer: 4,
-            ok: "Juist. Vier stappen: vervangingsweerstand, totale stroom, spanning over de groep en stroomdeler.",
-            no: "Nog niet. Tel de vier stappen uit het controlepunt."
-          },
-          {
-            type: "selfcheck",
-            text: "Ik heb mijn eigen tussenstappen gecontroleerd en kan de vier stappen uitleggen."
-          }
-        ]
-      },
-      {
-        title: "4 · Kleine oefening ICT/netwerken",
-        learn:
-          "Dit is een <strong>kleine oefening</strong> met een vaste procedure. De valkuil is dat je de tabel van de agent overneemt zonder de stappen te begrijpen. Op het examen krijg je een ander masker.",
-        do:
-          "<blockquote>Je krijgt het netwerk 192.168.10.0/24. Je moet vier subnetten maken voor vier afdelingen met elk maximaal 50 hosts. Bepaal het subnetmasker, de netwerkadressen, de bruikbare hostrange en het broadcastadres van elk subnet.</blockquote>" +
-          "<h3>Route 1 · de slechte vraag</h3>" +
-          cb(SLECHT_4) +
-          "<p>Je krijgt een kant-en-klare tabel. Je leert niet waarom je 6 bits kiest, waarom er twee adressen per subnet wegvallen, of hoe je dit met een ander masker aanpakt.</p>" +
-          "<h3>Route 2 · het leergesprek</h3>" +
-          "<p><strong>Prompt 1 · rol en vertrekpunt</strong></p>" +
-          cb(N2_P1) +
-          '<p class="field-help"><em>De agent vraagt: «Hoeveel hosts moet een subnet aankunnen?» en «Welke macht van 2 past daarbij, en waarom trek je er twee af?»</em></p>' +
-          "<p><strong>Prompt 2 · jij onderbouwt de keuze</strong></p>" +
-          cb(N2_P2) +
-          '<p class="field-help"><em>De agent bevestigt of corrigeert. Daarna leid je zelf het masker af: /26 = 255.255.255.192.</em></p>' +
-          "<p><strong>Prompt 3 · jij rekent, de agent controleert</strong></p>" +
-          cb(N2_P3) +
-          '<p class="field-help"><em>De agent controleert de stappen en laat jou de resterende subnetten afwerken.</em></p>' +
-          "<p><strong>Prompt 4 · vraag naar het waarom en de grens</strong></p>" +
-          cb(N2_P4) +
-          '<p class="field-help"><em>De agent laat je uitleggen dat het netwerkadres en het broadcastadres niet aan een host gegeven worden, en dat 60 hosts nog steeds in /26 past (62 bruikbaar).</em></p>' +
-          "<p><strong>Prompt 5 · leg terug uit en laat je toetsen</strong></p>" +
-          cb(N2_P5) +
-          '<div class="block warn"><h3>Verificatie</h3><p>Controleer tegen je cursus: /26 geeft 64 adressen per subnet, 62 bruikbaar. De vier subnetten zijn .0, .64, .128 en .192, met broadcast .63, .127, .191 en .255. Reken één subnet volledig na.</p></div>' +
-          '<div class="block note"><h3>Controlepunt</h3><p>Je kunt uitleggen waarom je 6 hostbits koos, en je kunt met een ander masker opnieuw beginnen zonder de tabel te kopiëren.</p></div>',
-        success:
-          "Je kunt je hostbitskeuze onderbouwen en met een ander masker opnieuw beginnen.",
-        xp: 10,
-        badge: { id: "ch7-subnetten", label: "Subnetten", icon: "🧮" },
-        items: [
-          {
-            type: "number",
-            q: "Hoeveel hostbits heb je nodig voor 50 hosts?",
+            q: "Hoeveel hostbits heb je nodig voor maximaal 50 hosts per subnet?",
             answer: 6,
-            ok: "Juist. 2^6 = 64, en 64 − 2 = 62 bruikbare hosts.",
-            no: "Nog niet. Zoek de kleinste macht van 2 die minstens 50 hosts oplevert, plus twee."
+            ok: "Juist. 2⁶ = 64 adressen, 62 bruikbaar.",
+            no: "Nog niet. Zoek de kleinste macht van 2 die na aftrek van 2 adressen minstens 50 geeft."
           },
           {
             type: "single",
-            q: "Welk subnetmasker hoort bij /26?",
-            options: ["255.255.255.192", "255.255.255.224", "255.255.255.128"],
+            q: "Wat is het broadcastadres van het subnet 192.168.10.64/26?",
+            options: ["192.168.10.127", "192.168.10.128", "192.168.10.64"],
             correct: 0,
-            ok: "Juist. /26 is 255.255.255.192.",
-            no: "Nog niet. Tel 26 bits op: 24 bits plus 2 bits in het laatste octet."
-          },
-          {
-            type: "single",
-            q: "Wat is het broadcastadres van het eerste subnet?",
-            options: ["192.168.10.63", "192.168.10.64", "192.168.10.62"],
-            correct: 0,
-            ok: "Juist. Het eerste subnet loopt van .0 tot .63; .63 is het broadcastadres.",
-            no: "Nog niet. Het eerste subnet heeft 64 adressen: .0 tot en met .63."
-          },
-          {
-            type: "selfcheck",
-            text: "Ik heb één subnet volledig nagerekend en kan uitleggen waarom er twee adressen wegvallen."
+            ok: "Juist. Het blok loopt van .64 tot .127; het laatste adres is de broadcast.",
+            no: "Nog niet. Een blok van 64 dat bij .64 begint, eindigt bij .64 + 63."
           }
         ]
       },
       {
-        title: "5 · Grote taak elektronica",
-        learn:
-          "Dit is een <strong>grote taak</strong>: je moet eisen vertalen naar deelstappen, keuzes onderbouwen en het geheel controleren. De agent mag je niet het hele ontwerp geven. Jij maakt het plan en de berekeningen; hij controleert per stap.",
-        do:
-          "<blockquote>Ontwerp een eenvoudige 5 V-voeding die maximaal 500 mA levert, gevoed uit 230 V AC. Kies de transformator, de bruggelijkrichter, de afvlakcondensator en de regelaar. Onderbouw elke keuze met een berekening.</blockquote>" +
-          "<pre>┌───────────┐   ┌──────────────┐   ┌───────────────┐   ┌──────────────┐   ┌───────────┐\n│ 230 V AC  │──▶│ transformator│──▶│ bruggelijk-   │──▶│ afvlak-      │──▶│ 7805      │──▶ 5 V DC\n│           │   │ 230/9 V~     │   │ richter       │   │ condensator  │   │ regelaar  │\n└───────────┘   └──────────────┘   └───────────────┘   └──────────────┘   └───────────┘</pre>" +
-          "<p>De uitgangstrap met de regelaar ziet er zo uit:</p>" +
-          "<pre>  V_in ──┬────────┐\n         │      ┌─┴─┐\n        === C1  │IN │\n         │      │   ├──┬──── 5 V\n        GND     │GND│  │\n                └─┬─┘ === C2\n                  │    │\n                 GND   GND</pre>" +
-          "<h3>Route 1 · de slechte vraag</h3>" +
-          cb(SLECHT_5) +
-          "<p>Je krijgt een volledig schema met waarden. Je kunt het overtekenen, maar je weet niet waarom de transformator 9 V is, waarom de condensator die waarde heeft, of waarom de 7805 minstens 2 V meer nodig heeft aan de ingang. Bij een vraag op het examen of in het lab sta je vast.</p>" +
-          "<h3>Route 2 · het leergesprek</h3>" +
-          "<p><strong>Prompt 1 · rol en vertrekpunt</strong></p>" +
-          cb(E3_P1) +
-          '<p class="field-help"><em>De agent vraagt: «Welke uitgangsspanning en stroom heb je nodig?», «Welke blokken heb je minimaal?» en «Welke marge moet je regelaar hebben?»</em></p>' +
-          "<p><strong>Prompt 2 · jij maakt het plan</strong></p>" +
-          cb(E3_P2) +
-          '<p class="field-help"><em>De agent wijst bijvoorbeeld op de spanningsval over de diodes en de dropout van de 7805, en vraagt of je die hebt meegerekend.</em></p>' +
-          "<p><strong>Prompt 3 · jij rekent, de agent controleert</strong></p>" +
-          cb(E3_P3) +
-          '<p class="field-help"><em>De agent controleert de tussenstappen en laat jou de condensator en de dissipatie berekenen.</em></p>' +
-          "<p><strong>Prompt 4 · vraag naar het waarom en de grens</strong></p>" +
-          cb(E3_P4) +
-          '<p class="field-help"><em>De agent laat je de dropout en de dissipatie uitleggen, en wijst op de warmte en de transformator bij 1 A.</em></p>' +
-          "<p><strong>Prompt 5 · leg terug uit en laat je toetsen</strong></p>" +
-          cb(E3_P5) +
-          '<div class="block warn"><h3>Verificatie</h3><p>Controleer tegen je cursus: de 7805 heeft ongeveer 2 V dropout, dus de ingang moet minstens 7 V zijn. Een 9 V-transformator geeft na gelijkrichting en afvlakking genoeg marge bij 500 mA. Controleer ook de dissipatie: <code>P = (V_in − 5 V) · I</code>. Bij 1 A wordt die warmte een echt ontwerpprobleem.</p></div>' +
-          '<div class="block note"><h3>Controlepunt</h3><p>Je kunt elke gekozen waarde aan een berekening of eis koppelen, en je kunt één risico noemen dat je zelf hebt gecontroleerd.</p></div>',
-        success:
-          "Je kunt elke waarde aan een berekening of eis koppelen en je hebt één risico zelf gecontroleerd.",
+        title: "Vraag door en leg het zelf uit",
+        learn: "«Waarom?» toont de redenering. «Wat als…?» test of je de regel in een nieuwe situatie herkent.",
+        do: function (route) {
+          return opgave("<strong>Opgave 2.</strong> Switch 1 (pc1, pc2, pc4) hangt aan switch 2 (pc3, pc5). pc1 stuurt een ARP-broadcast. Waarom ontvangt pc5 die? Waarom heb je een router nodig om het broadcast-domein te splitsen?") +
+            cb(SCHEMA_OPG2) +
+            opdracht(route === "offline"
+              ? [
+                  "Schrijf eerst zelf op papier waarom pc5 de broadcast ontvangt.",
+                  "Lees antwoord D: de leraar antwoordt op «waarom?» en «wat als…?», en beoordeelt de uitleg van een student.",
+                  "Schrijf je eigen uitleg in maximaal vijf zinnen, zonder de vage zin uit D.",
+                  "Beantwoord de examenvraag uit D op papier."
+                ]
+              : [
+                  "Start een leergesprek over opgave 2 zoals in stap 3: laat de leraar eerst drie vragen stellen en antwoord zelf.",
+                  "Stuur daarna:" + cb(P_WAAROM),
+                  "Schrijf je uitleg in eigen woorden, in maximaal vijf zinnen.",
+                  "Stuur:" + cb(P_TERUG),
+                  "Beantwoord de examenvraag op papier, voor je verder chat."
+                ]) +
+            antwoord(route, "Antwoord D · doorvragen en terug uitleggen", ANTWOORD_D) +
+            hulp("Oplossing van de examenvraag uit antwoord D",
+              "<p>Twee broadcast-domeinen: één per routerinterface. Switch B en C hangen samen op interface 2 en vormen samen één domein. Switches splitsen een broadcast-domein niet.</p>" +
+              fig(SVG_BROADCAST, "Switch 1 en switch 2 sturen de broadcast naar alle poorten behalve de inkomende.")) +
+            uitleg("Terug uitleggen is de echte test",
+              "<p>Wat je niet kunt uitleggen, heb je nog niet geleerd. Laat de leraar je uitleg beoordelen op wat <strong>te vaag</strong> is voor een examinator: daar zit het verschil tussen herkennen en kennen.</p>");
+        },
+        success: "Je hebt een uitleg die beoordeeld is, en een antwoord op de examenvraag.",
         xp: 10,
-        badge: { id: "ch7-voeding", label: "Voedingsontwerp", icon: "🔋" },
+        badge: { id: "ch7-uitleggen", label: "Zelf uitgelegd", icon: "🗣️" },
         items: [
           {
-            type: "single",
-            q: "Hoeveel dropout heeft de 7805 ongeveer?",
-            options: ["Ongeveer 2 V", "Ongeveer 0,2 V", "Ongeveer 12 V"],
-            correct: 0,
-            ok: "Juist. Daarom moet de ingang minstens 7 V zijn voor een uitgang van 5 V.",
-            no: "Nog niet. De 7805 heeft ongeveer 2 V meer nodig aan de ingang."
-          },
-          {
             type: "number",
-            q: "Hoeveel volt moet de ingang van de 7805 minstens zijn?",
-            answer: 7,
-            ok: "Juist. 5 V uitgang plus ongeveer 2 V dropout geeft minstens 7 V.",
-            no: "Nog niet. Tel de uitgangsspanning en de dropout bij elkaar."
+            q: "Examenvraag uit antwoord D: hoeveel broadcast-domeinen zijn er?",
+            answer: 2,
+            ok: "Juist. Elke routerinterface is een grens; switches zijn dat niet.",
+            no: "Nog niet. Tel de routerinterfaces. Splitst de koppeling tussen switch B en C iets?"
           },
-          {
-            type: "single",
-            q: "Wat gebeurt er met de dissipatie als de stroom 1 A wordt?",
-            options: [
-              "De warmte wordt een echt ontwerpprobleem.",
-              "De dissipatie verdwijnt omdat de spanning gelijk blijft.",
-              "De 7805 levert dan vanzelf meer spanning."
-            ],
-            correct: 0,
-            ok: "Juist. P = (V_in − 5 V) · I groeit mee met de stroom.",
-            no: "Nog niet. Kijk naar de formule voor de dissipatie."
-          },
-          {
-            type: "selfcheck",
-            text: "Ik heb elke gekozen waarde aan een berekening of eis gekoppeld en één risico zelf gecontroleerd."
-          }
+          { type: "selfcheck", text: "Ik heb mijn eigen uitleg in maximaal vijf zinnen geschreven en laten beoordelen (of vergeleken met D)." }
         ]
       },
       {
-        title: "6 · Grote taak ICT/netwerken",
-        learn:
-          "Dit is een <strong>grote taak</strong>: je moet eisen verzamelen, een topologie kiezen, een IP-plan maken en je keuzes verdedigen. De agent stelt vragen en reviewt per onderdeel; jij ontwerpt.",
+        title: "Betrap de leraar",
+        learn: "Een AI klinkt even zelfzeker als hij fout zit. Bij twijfel geldt je cursus.",
         do:
-          "<blockquote>Ontwerp het netwerk voor een kleine school met drie lokalen (elk 20 pc's), een serverlokaal en wifi. Je krijgt 192.168.20.0/24 en één internetrouter. Teken de topologie, maak een IP-plan en onderbouw je keuzes.</blockquote>" +
-          "<pre>                     ┌──────────────┐\n                     │   Internet   │\n                     └──────┬───────┘\n                            │\n                     ┌──────┴───────┐\n                     │    Router    │\n                     └──────┬───────┘\n                            │\n                     ┌──────┴───────┐\n                     │ Core switch  │\n                     └─┬──┬──┬──┬──┘\n        ┌──────────────┘  │  │  └───────────────┐\n  ┌─────┴─────┐  ┌────────┴──┐  ┌──────┴─────┐  ┌──────┴───────┐\n  │ Lokaal 1  │  │ Lokaal 2  │  │ Lokaal 3   │  │ Serverlokaal │\n  │ switch    │  │ switch    │  │ switch     │  │ switch       │\n  └─────┬─────┘  └─────┬─────┘  └─────┬──────┘  └──────┬───────┘\n    20 pc's        20 pc's        20 pc's         servers + AP</pre>" +
-          "<h3>Route 1 · de slechte vraag</h3>" +
-          cb(SLECHT_6) +
-          "<p>Je krijgt een compleet ontwerp met VLAN's en adressen. Je kunt het overnemen, maar je weet niet waarom je die VLAN's koos, waarom je /27 gebruikt, of wat er gebeurt als er een lokaal bij komt. Op het examen of in een lab moet je die keuzes zelf kunnen verdedigen.</p>" +
-          "<h3>Route 2 · het leergesprek</h3>" +
-          "<p><strong>Prompt 1 · rol en vertrekpunt</strong></p>" +
-          cb(N3_P1) +
-          '<p class="field-help"><em>De agent vraagt naar het aantal hosts, de servers, de wifi en of de afdelingen gescheiden moeten blijven.</em></p>' +
-          "<p><strong>Prompt 2 · jij maakt het plan</strong></p>" +
-          cb(N3_P2) +
-          '<p class="field-help"><em>De agent wijst bijvoorbeeld op de uplink-capaciteit, de plaats van de router of het beheer-VLAN, en vraagt hoe je dat aanpakt.</em></p>' +
-          "<p><strong>Prompt 3 · jij maakt het IP-plan, de agent controleert</strong></p>" +
-          cb(N3_P3) +
-          '<p class="field-help"><em>De agent controleert of elk subnet genoeg hosts heeft (20 pc\'s passen in /27 met 30 bruikbare adressen) en of de ranges niet overlappen.</em></p>' +
-          "<p><strong>Prompt 4 · vraag naar het waarom en de grens</strong></p>" +
-          cb(N3_P4) +
-          '<p class="field-help"><em>De agent laat je de voordelen uitleggen (broadcast-domeinen, beheer, veiligheid) en laat je zien hoeveel ruimte er nog is in 192.168.20.0/24.</em></p>' +
-          "<p><strong>Prompt 5 · leg terug uit en laat je toetsen</strong></p>" +
-          cb(N3_P5) +
-          '<div class="block warn"><h3>Verificatie</h3><p>Controleer tegen je cursus: een /27 geeft 32 adressen en 30 bruikbare hosts, genoeg voor 20 pc\'s. Een /28 geeft 14 bruikbare adressen voor de servers. Controleer dat de subnetten niet overlappen en dat elk VLAN een eigen broadcast-domein is. Reken één subnet volledig na.</p></div>' +
-          '<div class="block note"><h3>Controlepunt</h3><p>Je kunt elke VLAN- en subnetkeuze aan een eis koppelen, en je kunt uitleggen wat er verandert als de school groeit.</p></div>',
-        success:
-          "Je kunt elke VLAN- en subnetkeuze aan een eis koppelen en uitleggen wat er bij groei verandert.",
+          "<p>Een medestudent vroeg een chat om uitleg over opgave 3 en schreef dit over. Er zitten <strong>twee</strong> fouten in.</p>" +
+          opdracht([
+            "Lees antwoord E hieronder.",
+            "Controleer elke bewering tegen je cursus of tegen je eigen berekening uit stap 2.",
+            "Noteer per fout het nummer van de bewering en wat er volgens je bron moet staan.",
+            "Gebruik je chat? Kies één bewering uit je eigen gesprek van stap 3, 4 of 5 en zoek ze op in je cursus."
+          ]) +
+          uitleg("Antwoord E · de uitleg van een medestudent", ANTWOORD_E) +
+          hulp("Oplossing",
+            "<ul><li><strong>Bewering 3</strong> is fout. R1 staat in serie en neemt ook spanning. Over de parallelgroep staat ongeveer 7,1 V.</li>" +
+            "<li><strong>Bewering 4</strong> is fout. Bij parallelle takken krijgt de <strong>kleinste</strong> weerstand de grootste stroom: door R3 = 1 kΩ ≈ 7,1 mA, door R2 = 470 Ω ≈ 15,1 mA.</li></ul>") +
+          uitleg("Wat geldt bij twijfel?",
+            "<p>Je cursus of handboek. Spreekt de AI je bron tegen, dan geldt je bron, en vraag je de AI waar het verschil vandaan komt. Zonder eigen kennis merk je zo'n fout niet. Daarom leer je het zelf.</p>"),
+        success: "Je vond beide fouten in E en weet welke bron het juiste antwoord geeft.",
         xp: 10,
-        badge: { id: "ch7-netwerkplan", label: "Netwerkplan", icon: "🗺️" },
-        items: [
-          {
-            type: "single",
-            q: "Hoeveel bruikbare hosts geeft een /27?",
-            options: ["30", "14", "62"],
-            correct: 0,
-            ok: "Juist. 32 adressen min netwerk- en broadcastadres geeft 30 bruikbare hosts.",
-            no: "Nog niet. Een /27 heeft 32 adressen; twee daarvan zijn niet bruikbaar."
-          },
-          {
-            type: "number",
-            q: "Hoeveel lokalen heeft de school in de opgave?",
-            answer: 3,
-            ok: "Juist. Drie lokalen van elk 20 pc's, plus een serverlokaal.",
-            no: "Nog niet. Lees de opgave opnieuw."
-          },
-          {
-            type: "single",
-            q: "Waarom kies je een VLAN per lokaal?",
-            options: [
-              "Elk lokaal krijgt een eigen broadcast-domein en je kunt het verkeer beter beheren en beveiligen.",
-              "Omdat een VLAN de uplink sneller maakt.",
-              "Omdat je dan geen router meer nodig hebt."
-            ],
-            correct: 0,
-            ok: "Juist. VLAN's scheiden broadcast-domeinen en maken beheer en veiligheid eenvoudiger.",
-            no: "Nog niet. Denk aan broadcast-domeinen, beheer en veiligheid."
-          },
-          {
-            type: "selfcheck",
-            text: "Ik heb één subnet volledig nagerekend en kan uitleggen wat er verandert als de school groeit."
-          }
-        ]
-      },
-      {
-        title: "Herbruikbare prompt",
-        learn:
-          "Bewaar deze opdracht als startpunt. Vervang de delen tussen vierkante haken. Zo hoef je de vijf stappen niet elke keer opnieuw uit te leggen.",
-        do:
-          "<p>Kopieer de prompt en vul je vak, je opgave en je eigen eerste idee in.</p>" +
-          cb(HERBRUIKBAAR) +
-          "<p>De prompt vraagt meteen om geen volledige oplossing te geven, om eerst vragen te stellen en om je denkfout aan te wijzen. Daarna stel je zelf nog de twee doorvragen: <strong>«Waarom?»</strong> en <strong>«Wat als…?»</strong>.</p>" +
-          '<div class="block note"><h3>Controlepunt</h3><p>Je kunt deze prompt invullen zonder de agent als antwoordenmachine te gebruiken, en je weet welke twee doorvragen («waarom?» en «wat als…?») je daarna zeker stelt.</p></div>',
-        success:
-          "Je hebt de prompt ingevuld met je eigen vak en opgave, en je weet welke doorvragen je daarna stelt.",
-        xp: 10,
-        badge: { id: "ch7-eigen-prompt", label: "Eigen prompt", icon: "📋" },
+        badge: { id: "ch7-betrapt", label: "Leraar betrapt", icon: "🔎" },
         items: [
           {
             type: "multi",
-            q: "Welke regels horen in de herbruikbare prompt?",
+            q: "Welke twee beweringen in antwoord E zijn fout?",
             options: [
-              "Geef nog geen volledige oplossing.",
-              "Stel eerst vragen om te peilen wat ik al weet.",
-              "Geef meteen het volledige antwoord.",
-              "Sluit af met één examenvraag zonder het antwoord te geven."
+              "1 · R2 ∥ R3 ≈ 320 Ω.",
+              "2 · R_tot ≈ 540 Ω en I_tot ≈ 22,2 mA.",
+              "3 · Over de parallelgroep staat de volle 12 V.",
+              "4 · De grootste weerstand krijgt de grootste stroom.",
+              "5 · De stromen door R2 en R3 samen zijn gelijk aan I_tot."
             ],
-            correct: [0, 1, 3],
-            ok: "Juist. De prompt houdt de oplossing tegen en sluit af met een toetsvraag.",
-            no: "Nog niet. Kijk welke regel de agent meteen laat antwoorden; die hoort er niet bij."
-          },
-          {
-            type: "single",
-            q: "Welke twee doorvragen stel je daarna zeker?",
-            options: [
-              "«Waarom?» en «Wat als…?»",
-              "«Is dit juist?» en «Klaar?»",
-              "«Los dit op.» en «Maak geen fouten.»"
-            ],
-            correct: 0,
-            ok: "Juist. Waarom en wat als laten je de regel begrijpen en toepassen.",
-            no: "Nog niet. Het zijn de twee doorvragen uit het leergesprek."
-          },
-          {
-            type: "selfcheck",
-            text: "Ik heb de herbruikbare prompt ingevuld met mijn eigen vak, opgave en eerste idee."
+            correct: [2, 3],
+            ok: "Juist. Bewering 3 vergeet dat R1 ook spanning neemt, en bewering 4 draait de stroomdeler om.",
+            no: "Nog niet. Leg elke bewering naast je eigen berekening uit stap 2 of naast antwoord A. Reken de spanning over R1 uit."
           }
         ]
       },
       {
-        title: "Afronden en procesbewijs",
-        learn:
-          "In je procesbewijs leg je vast welke keuzes en controles je zelf maakte. Zo kun je later uitleggen waarom je resultaat klopt.",
+        title: "Bewaar je studieprompt",
+        learn: "Je legt het leergesprek vast in een prompt die je bij elk vak opnieuw gebruikt.",
         do:
-          "<p>Noteer in je procesbewijs kort:</p>" +
-          cb(PROCESBEWIJS) +
-          "<p>Een concreet controlebewijs is bijvoorbeeld: «De agent zei dat de lamp de totale weerstand verhoogt. Mijn cursus zegt dat een parallelle weerstand de vervangingsweerstand verlaagt. Ik heb de uitleg van de agent gecorrigeerd.» Noteer wat jij in jouw versie werkelijk deed.</p>" +
-          '<div class="block success"><h3>Eindcontrole</h3><p>Je kunt één voorbeeld tonen waarin je eerst zelf dacht, daarna een hint kreeg, je fout vond en het op het einde zelf uitlegde. Je kunt ook één bewering van de agent aan je cursus koppelen. Lukt dat niet, dan heb je vooral een antwoord gekopieerd en nog niet geleerd.</p></div>' +
-          "<p>In Ch8 leg je je terugkerende studieprompts vast in een persoonlijke repo, zodat je ze niet elke keer opnieuw hoeft te typen.</p>" +
-          '<div class="block note"><h3>Controlepunt</h3><p>Je procesbewijs bevat je eerste idee, de denkfout die je vond, één broncontrole en je eigen uitleg met de examenvraag.</p></div>',
-        success:
-          "Je procesbewijs is ingevuld en je kunt één volledig leergesprek als bewijs tonen.",
+          opdracht([
+            "Maak in <code>studie</code> een bestand <code>studiePrompt.md</code>.",
+            "Kopieer dit skelet erin:" + cb(STUDIEPROMPT),
+            "Vervang <code>[Jouw eigen regel]</code> door iets wat je vandaag miste, bijvoorbeeld «Zeg bij elke regel of formule welk begrip ik in mijn cursus moet opzoeken.»",
+            "Sla op."
+          ]) +
+          uitleg("Waar gaat deze prompt naartoe?",
+            "<p>In de uitdaging test je hem op een grote taak. In Ch8 zet je hem in je persoonlijke repo, zodat je hem niet elke keer hoeft op te zoeken. Vergelijk eventueel met de " + dl("studiePrompt.md", "referentieversie") + ".</p>"),
+        success: "<code>studiePrompt.md</code> staat in <code>studie</code>, met een eigen regel.",
         xp: 10,
-        badge: { id: "ch7-procesbewijs", label: "Procesbewijs", icon: "📝" },
+        badge: { id: "ch7-prompt", label: "Studieprompt bewaard", icon: "💾" },
         items: [
-          {
-            type: "selfcheck",
-            text: "Ik heb het procesbewijs ingevuld met mijn eerste idee, de denkfout, één broncontrole en mijn eigen uitleg."
-          },
-          {
-            type: "single",
-            q: "Wat bewijs je met het procesbewijs?",
-            options: [
-              "Dat je eerst zelf dacht, een hint kreeg, je fout vond en het op het einde zelf uitlegde.",
-              "Dat je het snelste antwoord van de agent hebt gekopieerd.",
-              "Dat je de chatgeschiedenis hebt bewaard."
-            ],
-            correct: 0,
-            ok: "Juist. Het procesbewijs toont je eigen denkwerk en controle.",
-            no: "Nog niet. Het gaat om je eigen denkstappen en je broncontrole."
-          }
+          { type: "selfcheck", text: "studie/studiePrompt.md bestaat en bevat een eigen regel." }
         ]
       }
     ],
     bonus: {
-      title: "Baasuitdaging · De leermeester in je hoofd",
-      intro: "Zet het leergesprek in de juiste volgorde, koppel elk vraagttype aan de juiste aanpak en bewijs dat je eerst zelf denkt. Versla de baas en word Leerstrateg.",
+      title: "Bonus · Antwoordenmachine of privéleraar?",
+      intro: "Sorteer de vragen die studenten aan een AI stuurden.",
       xp: 25,
-      badge: { id: "ch7-baas", label: "Leerstrateg", icon: "🧠" },
+      badge: { id: "ch7-baas", label: "Privéleraar-expert", icon: "🎓" },
       items: [
         {
-          type: "order",
-          q: "Zet het leergesprek in de juiste volgorde.",
+          type: "bucket",
+          q: "Maakt deze vraag van de AI een antwoordenmachine of een privéleraar?",
           items: [
-            "Vraag één gerichte hint",
-            "Probeer eerst zelf een antwoord",
-            "Controleer met een nieuwe oefening",
-            "Leg de oplossing in eigen woorden uit",
-            "Zoek je eigen denkfout"
+            "«Bereken de subnetten voor 192.168.10.0/24.»",
+            "«Ik denk 6 hostbits. Klopt dat? Geef alleen een hint als ik fout zit.»",
+            "«Maak dit ontwerp.»",
+            "«Wat als R3 veel groter wordt? Laat mij eerst raden.»",
+            "«Is mijn antwoord juist? Ja of nee.»"
           ],
-          correct: [1, 0, 4, 3, 2],
-          hint: "Eerst zelf proberen, dan één hint, dan je denkfout zoeken, dan zelf uitleggen en ten slotte controleren.",
-          ok: "Juist. Je leert actief: zelf denken, hint, denkfout, uitleggen en controleren.",
-          no: "Nog niet. Je begint niet met een hint; je probeert eerst zelf en zoekt daarna gericht je fout."
-        },
-        {
-          type: "match",
-          q: "Koppel elk vraagttype aan de juiste aanpak.",
-          left: ["Theorievraag", "Kleine oefening", "Grote taak"],
-          right: [
-            "Vraag om een plan en controleer elke tussenstap",
-            "Vraag om een korte uitleg en test met een voorbeeld",
-            "Vraag om één tussenstap per keer"
-          ],
-          correct: [1, 2, 0],
-          hint: "Bij theorie vraag je om uitleg, bij een kleine oefening om één stap, bij een grote taak om een plan.",
-          ok: "Juist. Je past de vraagvorm aan de grootte van de taak aan.",
-          no: "Nog niet. Een grote taak vraagt een plan, een kleine oefening vraagt één tussenstap en theorie vraagt uitleg."
-        },
-        {
-          type: "single",
-          q: "Wat is de beste eerste stap als je AI om hulp vraagt bij een oefening?",
-          options: [
-            "Zelf eerst proberen en je eigen aanpak opschrijven.",
-            "Meteen de volledige oplossing vragen.",
-            "De oefening zonder nadenken in de chat plakken."
-          ],
-          correct: 0,
-          hint: "Je wil eerst weten wat je zelf al begrijpt, zodat je de hint of fout gericht kunt gebruiken.",
-          ok: "Juist. Eerst zelf denken maakt de hulp van AI veel gerichter.",
-          no: "Nog niet. Als je meteen de oplossing vraagt, verlies je het leereffect en weet je niet waar je fout zit."
+          categories: ["Antwoordenmachine", "Privéleraar"],
+          correct: [0, 1, 0, 1, 0],
+          hint: "Wie doet het denkwerk na deze vraag: jij of de AI?",
+          ok: "Juist. Bij een privéleraar doe jij het denkwerk en controleert de AI.",
+          no: "Nog niet. Vraag je af wie na deze vraag denkt: jij, of de AI."
         }
       ]
     },
     final: {
-      title: "Eindcontrole",
+      title: "Uitdaging · een grote taak in twintig minuten",
       body:
-        '<p class="lead">Controleer of je het leergesprek echt zelf doorlopen hebt. Wijs één voorbeeld aan waarin je eerst zelf dacht, een hint kreeg, je fout vond en het op het einde zelf uitlegde.</p>' +
-        '<div class="block note"><h3>Checklist</h3><ul>' +
-        "<li>Je hebt bij minstens één opgave eerst je eigen idee opgeschreven.</li>" +
-        "<li>Je hebt om een hint gevraagd in plaats van om de volledige oplossing.</li>" +
-        "<li>Je hebt je denkfout gevonden en begrepen waarom die stap fout was.</li>" +
-        "<li>Je hebt minstens één bewering van de agent tegen je cursus gecontroleerd.</li>" +
-        "<li>Je kunt de redenering in eigen woorden uitleggen zonder de AI.</li>" +
-        "</ul></div>",
+        '<p class="lead">Nu blijkt of je prompt werkt, op een taak die te groot is om te gokken. Kies er één.</p>' +
+        opgave("<strong>A · Voeding.</strong> Ontwerp een 5 V-voeding voor maximaal 500 mA uit 230 V AC: transformator, bruggelijkrichter, afvlakcondensator en 7805. Onderbouw elke keuze met een berekening.<br><br>" +
+          "<strong>B · Schoolnetwerk.</strong> Drie lokalen met elk 20 pc's, een serverlokaal en wifi. Je krijgt 192.168.20.0/24 en één router. Maak een topologie en een IP-plan, en onderbouw je keuzes.") +
+        opdracht([
+          "Zet een timer op 20 minuten.",
+          "Schrijf op papier je eigen plan: de blokken of subnetten, met een eerste berekening.",
+          "Open een nieuw gesprek, plak je prompt uit <code>studiePrompt.md</code> en vul de opgave en je plan in.",
+          "Laat de leraar elke tussenstap controleren. Pas aan wat hij aanwijst.",
+          "Controleer minstens één bewering van de leraar tegen je cursus.",
+          "Beantwoord de examenvraag waarmee hij afsluit, en bewaar je plan als <code>studie/uitdaging.md</code>."
+        ]) +
+        '<p class="field-help">Zonder chat (oefenroute): lees antwoord F of G hieronder in plaats van handelingen 3 en 4. De leraar geeft feedback op een plan, maar maakt <strong>twee</strong> fouten. Heb je een echte opgave uit een ander vak die je mag delen? Gebruik die gerust, met een toegelaten dienst.</p>' +
+        uitleg("Antwoord F · uitdaging A, voeding", ANTWOORD_F) +
+        uitleg("Antwoord G · uitdaging B, schoolnetwerk", ANTWOORD_G) +
+        hulp("Hulp bij problemen",
+          '<div class="table-wrap"><table><tr><th>Situatie</th><th>Wat doe je?</th></tr>' +
+          "<tr><td>De AI geeft toch meteen de hele oplossing</td><td>Stuur: «Stop. Stel me nu alleen één vraag.» Zet die regel bovenaan je prompt.</td></tr>" +
+          "<tr><td>De AI zegt dat alles juist is</td><td>Vraag: «Welke tussenstap is het zwakst, en waarom?»</td></tr>" +
+          "<tr><td>De AI spreekt je cursus tegen</td><td>Je cursus geldt. Vraag de AI waar het verschil vandaan komt.</td></tr>" +
+          "<tr><td>Je raakt niet voorbij de eerste vraag</td><td>Vraag één hint en schrijf je gok op. Een fout antwoord is bruikbaar, geen antwoord niet.</td></tr>" +
+          "</table></div>") +
+        '<p class="field-help">Uitwerkingen om achteraf te vergelijken: ' + dl("voeding.md") + " · " + dl("schoolnetwerk.md") + "</p>",
       xp: 50,
-      badge: { id: "ch7-meester", label: "Privéleraar", icon: "🏆" },
+      badge: { id: "ch7-meester", label: "Grote taak onderbouwd", icon: "🏆" },
       completionHtml:
-        "<p>Je hebt alle stappen en de eindcontrole afgerond. Je kunt nu een AI-agent als privéleraar inzetten: eerst zelf denken, om hints vragen, je denkfout zoeken en het op het einde zelf uitleggen.</p>" +
-        "<p>Bewaar je procesbewijs. In Ch8 leg je je terugkerende studieprompts vast in een persoonlijke repo.</p>",
+        "<p>Je onderbouwde een grote taak zelf, met de AI als leraar en niet als antwoordenmachine, en je ving fouten die zelfzeker klonken. Dat is de vaardigheid: sneller leren, en toch zelf kunnen.</p>" +
+        "<p>Bewaar <code>studiePrompt.md</code>. In Ch8 zet je hem in je persoonlijke repo.</p>",
       items: [
         {
           type: "multi",
-          q: "Welke elementen horen bij een leergesprek met de AI als privéleraar?",
+          q: "A · Voeding: welke twee beweringen in antwoord F zijn fout? (Koos je B? De voeding kost je nog twee minuten.)",
           options: [
-            "Eerst zelf denken.",
-            "Om hints vragen.",
-            "De denkfout zoeken.",
-            "Zelf uitleggen.",
-            "Meteen de volledige oplossing kopiëren."
+            "Na de bruggelijkrichter verlies je één diodespanning, dus ongeveer 12,0 V.",
+            "Een 7805 heeft maar ongeveer 0,5 V marge nodig.",
+            "9 V RMS geeft ongeveer 12,7 V piek.",
+            "Bij ongeveer 5 V verschil en 0,5 A heb je een koelprofiel nodig."
           ],
-          correct: [0, 1, 2, 3],
-          ok: "Juist. Alleen de volledige oplossing meteen kopiëren hoort er niet bij.",
-          no: "Nog niet. Eén optie maakt van de AI weer een antwoordenmachine."
+          correct: [0, 1],
+          ok: "Juist. In een brug geleiden twee diodes (≈ 11,3 V), en een 7805 heeft ≈ 2 V marge nodig.",
+          no: "Nog niet. Tel de diodes die in een brug tegelijk geleiden. En zoek de dropout van de 7805 op in je cursus of het datablad."
         },
         {
-          type: "single",
-          q: "Wat doe je als de uitleg van de agent niet met je cursus klopt?",
+          type: "multi",
+          q: "B · Schoolnetwerk: welke twee beweringen in antwoord G zijn fout? (Koos je A? Het netwerk kost je nog twee minuten.)",
           options: [
-            "Ik volg mijn bron en noteer het verschil.",
-            "Ik volg de agent, want die klinkt zelfzeker.",
-            "Ik stop met leren."
+            "Een /27 geeft 32 bruikbare hostadressen.",
+            "Met deze vier subnetten is de /24 vol; een vierde lokaal past niet.",
+            "Een /28 geeft 14 bruikbare adressen.",
+            "De subnetten .0/27, .32/27, .64/27 en .96/28 overlappen niet."
           ],
-          correct: 0,
-          ok: "Juist. Je bron telt; noteer het verschil.",
-          no: "Nog niet. Een agent kan zelfzeker fout zitten."
+          correct: [0, 1],
+          ok: "Juist. Een /27 heeft 30 bruikbare adressen, en vanaf .112 is alles nog vrij: een vierde lokaal past op .192/27.",
+          no: "Nog niet. Trek bij elk subnet het netwerk- en broadcastadres af. En tot welk adres gebruiken de vier subnetten de /24?"
         },
-        {
-          type: "selfcheck",
-          text: "Ik kan één voorbeeld tonen waarin ik eerst zelf dacht, een hint kreeg, mijn fout vond en het zelf uitlegde."
-        }
+        { type: "selfcheck", text: "studie/uitdaging.md bestaat, elke waarde hangt aan een eis of berekening, en ik beantwoordde de examenvraag zelf." }
       ]
     }
   };
